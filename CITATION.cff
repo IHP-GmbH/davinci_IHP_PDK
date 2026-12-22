@@ -10,12 +10,12 @@ authors:
   - name: "Mabrains LLC"
   - name: "IHP GmbH"
 contact:
-  - name: "Mabrains LLC"
-    website: "https://github.com/mabrains"
+  - name: "IHP GmbH"
+    website: "https://github.com/IHP-GmbH"
 version: 1.4.0
 date-released: 2026-12-16
 license: Apache-2.0
-repository-code: "https://github.com/mabrains/davinci_IHP_PDK"
+repository-code: "https://github.com/IHP-GmbH/davinci_IHP_PDK"
 keywords:
   - design rule checking
   - DRC

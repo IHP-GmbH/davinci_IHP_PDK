@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: A problem in the Davinci engine
-    url: https://github.com/mabrains/davinci/issues/new/choose
+    url: https://github.com/IHP-GmbH/davinci/issues/new/choose
     about: Crashes or wrong answers in the engine itself, outside this deck's rules.

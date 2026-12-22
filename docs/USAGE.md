@@ -15,13 +15,13 @@ Install a Davinci release in that range before installing the deck.
 
 | route | commands | what you need |
 |---|---|---|
-| **pip, from the git tags** (https) | `pip install "davinci @ git+https://github.com/mabrains/davinci@v1.4.0#subdirectory=python"`<br>`pip install "davinci-drc-ihp @ git+https://github.com/mabrains/davinci_IHP_PDK@v1.4.0"` | Git, Python 3.10+ with development headers, a C++20 toolchain with zlib headers and OpenMP, and, while the repositories are private, a GitHub token with read access (git asks for it) |
-| **pip, from the git tags** (ssh) | run `export GIT_SSH_COMMAND="ssh -l git"` and use the same pip commands with `git+ssh://github.com/mabrains/davinci.git@v1.4.0#subdirectory=python` and `git+ssh://github.com/mabrains/davinci_IHP_PDK.git@v1.4.0` | an ssh key that GitHub accepts for both repositories |
-| **the engine's installers** | `git clone --branch v1.4.0 https://github.com/mabrains/davinci.git`<br>`git clone --branch v1.4.0 https://github.com/mabrains/davinci_IHP_PDK.git`<br>`cd davinci`<br>`./install.sh`<br>`./install_pdk.sh ../davinci_IHP_PDK`<br>`source ~/davinci/activate` | a checkout of both repositories; `install.sh` installs Davinci with Python into `~/davinci`, `install_pdk.sh` adds this deck |
+| **pip, from the git tags** (https) | `pip install "davinci @ git+https://github.com/IHP-GmbH/davinci@v1.4.0#subdirectory=python"`<br>`pip install "davinci-drc-ihp @ git+https://github.com/IHP-GmbH/davinci_IHP_PDK@v1.4.0"` | Git, Python 3.10+ with development headers, a C++20 toolchain with zlib headers and OpenMP, and, while the repositories are private, a GitHub token with read access (git asks for it) |
+| **pip, from the git tags** (ssh) | run `export GIT_SSH_COMMAND="ssh -l git"` and use the same pip commands with `git+ssh://github.com/IHP-GmbH/davinci.git@v1.4.0#subdirectory=python` and `git+ssh://github.com/IHP-GmbH/davinci_IHP_PDK.git@v1.4.0` | an ssh key that GitHub accepts for both repositories |
+| **the engine's installers** | `git clone --branch v1.4.0 https://github.com/IHP-GmbH/davinci.git`<br>`git clone --branch v1.4.0 https://github.com/IHP-GmbH/davinci_IHP_PDK.git`<br>`cd davinci`<br>`./install.sh`<br>`./install_pdk.sh ../davinci_IHP_PDK`<br>`source ~/davinci/activate` | a checkout of both repositories; `install.sh` installs Davinci with Python into `~/davinci` (`~/davinci-env` when the clone is `~/davinci`; source that folder's `activate`), `install_pdk.sh` adds this deck |
 | **a checkout, into your environment** | `cd davinci_IHP_PDK && pip install .` | Davinci already installed in that environment |
 
 For another installation prefix, pass the same `--prefix` to both installers and source that prefix’s `activate` file. More install options are in the engine's
-[docs/INSTALLING.md](https://github.com/mabrains/davinci/blob/main/docs/INSTALLING.md).
+[docs/INSTALLING.md](https://github.com/IHP-GmbH/davinci/blob/main/docs/INSTALLING.md).
 
 ```bash
 davinci-drc-ihp --version
@@ -245,7 +245,7 @@ plan; `--max_threads` and `--max_memory_gb` are accepted and named in the `[PLAN
 before 1.4.0 they are the ceilings, and when neither is given Davinci sizes itself). To bound a run, bound what the
 process may use: its CPU affinity (`taskset`) and a cgroup's CPU quota and memory limit (`systemd-run --scope -p
 MemoryMax=...`), which the plan reads. The engine's own settings, and the environment variables it reads, are in its
-[settings guide](https://github.com/mabrains/davinci/blob/main/docs/guide/settings.rst).
+[settings guide](https://github.com/IHP-GmbH/davinci/blob/main/docs/guide/settings.rst).
 
 The unit and cell harnesses still hand each active run a share of their thread and memory budgets; each run's auto
 setup names them as overridden and plans from what its process may use. The maximal harness passes `--max_threads`

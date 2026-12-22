@@ -58,7 +58,7 @@ Add each new rule to `testing/rule_inventory.csv`. The inventory checker flags l
 
 ## Checks
 
-Run the rule-style and inventory checks with Python alone. For the regression also install Davinci, the packages in `requirements-test.txt` and the KLayout CLI (minimum 0.29.11). CI checks the KLayout 0.30.14 executable provisioned on its runner and the matching 0.30.14 Python package.
+Run the rule-style and inventory checks with Python alone. For the regression also install Davinci, the packages in `requirements-test.txt` and the KLayout CLI (minimum 0.29.11). The reference is KLayout 0.30.9, for both the executable and the Python package. CI runs only the style and inventory checks; run the regression by hand before a release.
 
 ```bash
 python3 testing/check_rule_style.py       # every rule well-formed; counts the live ones

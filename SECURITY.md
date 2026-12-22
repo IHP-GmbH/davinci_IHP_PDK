@@ -3,10 +3,10 @@
 ## Reporting a vulnerability
 
 Report a security problem by opening an issue in this repository with the **Security report** form
-([new issue](https://github.com/mabrains/davinci_IHP_PDK/issues/new/choose)). Include what you found, the deck version
+([new issue](https://github.com/IHP-GmbH/davinci_IHP_PDK/issues/new/choose)). Include what you found, the deck version
 (`davinci-drc-ihp --version`) or commit, and the steps or input (a layout, a `--drc_json` file, a command) that show
 it. The maintainers answer in the issue. A problem in the Davinci engine itself goes to the
-[engine's issues](https://github.com/mabrains/davinci/issues/new/choose).
+[engine's issues](https://github.com/IHP-GmbH/davinci/issues/new/choose).
 
 ## What is in scope
 

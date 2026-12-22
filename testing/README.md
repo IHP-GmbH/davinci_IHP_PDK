@@ -19,7 +19,7 @@ python3 testing/check_rule_inventory.py   # every rule the deck must implement, 
 python3 testing/run_regression.py --mp=8  # mutual marker contact and density verdicts
 ```
 
-The style and inventory commands need Python alone. For the regression install Davinci, the packages in `requirements-test.txt` and the KLayout CLI (minimum 0.29.11). CI verifies the KLayout 0.30.14 executable provisioned on its runner and the matching 0.30.14 Python package. Record both versions when reproducing a run. The v.0.4.0 port at `a55e3ed` produced the following results with Davinci 1.3.1 on 2026-11-23.
+The style and inventory commands need Python alone. For the regression install Davinci, the packages in `requirements-test.txt` and the KLayout CLI (minimum 0.29.11). The reference is KLayout 0.30.9, for both the executable and the Python package. CI runs only the style and inventory checks; run the regression by hand before a release. Record both versions when reproducing a run. The v.0.4.0 port at `a55e3ed` produced the following results with Davinci 1.3.1 on 2026-11-23.
 
 ```text
 23-Nov-2026 09:38:52 | INFO    | ## THREE-COLUMN SUMMARY (one row per live rule, worst status wins)

@@ -12,15 +12,19 @@
 **Check IHP SG13G2 layouts against the IHP-Open-PDK v.0.4.0 main rule tables and inspect the markers in KLayout.** The inventory contains 633 main, density and antenna rule IDs. Use `--antenna --density_sanity` for the 31 antenna and three density-boundary IDs, and `--maximal` for 231 additional manual-derived IDs. Applicability depends on the layout.
 <!-- END generated:headline -->
 
-[![DRC](https://github.com/mabrains/davinci_IHP_PDK/actions/workflows/drc.yml/badge.svg)](https://github.com/mabrains/davinci_IHP_PDK/actions/workflows/drc.yml)
-[![Rule style](https://github.com/mabrains/davinci_IHP_PDK/actions/workflows/style.yml/badge.svg)](https://github.com/mabrains/davinci_IHP_PDK/actions/workflows/style.yml)
+[![Rule style](https://github.com/IHP-GmbH/davinci_IHP_PDK/actions/workflows/style.yml/badge.svg)](https://github.com/IHP-GmbH/davinci_IHP_PDK/actions/workflows/style.yml)
 [![Release](https://img.shields.io/badge/release-v1.4.0-blue.svg)](CHANGELOG.md)
-[![Davinci](https://img.shields.io/badge/Davinci-%E2%89%A51.4.0%2C%20%3C2.0.0-blue.svg)](https://github.com/mabrains/davinci)
+[![Davinci](https://img.shields.io/badge/Davinci-%E2%89%A51.4.0%2C%20%3C2.0.0-blue.svg)](https://github.com/IHP-GmbH/davinci)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 [Install](#install) · [First run](#first-run) · [Rules](#what-it-checks) · [Maximal rules](#maximal-rules-off-by-default) · [Performance](#performance) · [Usage](docs/USAGE.md) · [Testing](testing/README.md) · [Changelog](CHANGELOG.md)
 
 </div>
+
+> [!IMPORTANT]
+> **This repository is temporary.** The Davinci deck will soon be part of
+> [IHP-Open-PDK](https://github.com/IHP-GmbH/IHP-Open-PDK), organised like the KLayout and Magic decks there.
+> Until then it is maintained here.
 
 ---
 
@@ -39,15 +43,15 @@ the slower and heavier cases and the largest designs: [Performance](#performance
 
 ```bash
 # the engine first, then this deck
-pip install "davinci @ git+https://github.com/mabrains/davinci@v1.4.0#subdirectory=python"
-pip install "davinci-drc-ihp @ git+https://github.com/mabrains/davinci_IHP_PDK@v1.4.0"
+pip install "davinci @ git+https://github.com/IHP-GmbH/davinci@v1.4.0#subdirectory=python"
+pip install "davinci-drc-ihp @ git+https://github.com/IHP-GmbH/davinci_IHP_PDK@v1.4.0"
 ```
 
 Building the engine from source requires Git, Python 3.10+ with development headers, and a C++20 toolchain with zlib headers and OpenMP. Keep this order: PyPI's `davinci` is another project.
 Other routes (the engine's `install.sh`, a checkout): [docs/USAGE.md](docs/USAGE.md#install).
 
 > [!NOTE]
-> For private repositories, HTTPS requires a token with read access. To use your SSH key, set `GIT_SSH_COMMAND="ssh -l git"` in the environment and use `git+ssh://github.com/mabrains/davinci_IHP_PDK.git@v1.4.0` for the deck.
+> For private repositories, HTTPS requires a token with read access. To use your SSH key, set `GIT_SSH_COMMAND="ssh -l git"` in the environment and use `git+ssh://github.com/IHP-GmbH/davinci_IHP_PDK.git@v1.4.0` for the deck.
 
 ## First run
 
@@ -156,7 +160,7 @@ dfpad and NoMetFiller, which it exempts (section 3.1). Tables and rule ids: [doc
 
 On six designs, each point used one run alone with a 50 GiB budget. With the combined runner settings, 12 to 24 physical cores gave 1.07×–1.60× speed-up, and 12 to 48 CPUs 1.14×–1.88×. `basilisk` and `FMD_QNC_tetrisc_top` peak at 47.9–50.3 GiB from 24 CPUs on, at the 50 GiB budget that sets how many tables are admitted at once, so more CPUs gain less there.
 The table-worker cap rose from 12 to 24 as physical cores rose from 12 to 24. The cap stayed at 24 for the 48-CPU runs, where the extra CPUs were second hardware threads; small neighbouring differences may be run-to-run noise.
-[Core scaling](https://github.com/mabrains/davinci/blob/main/docs/RESULTS.md#core-scaling) has every CPU point, peak memory, the same-CPU budget trade and the unequal-CPU KLayout comparison.
+[Core scaling](https://github.com/IHP-GmbH/davinci/blob/main/docs/RESULTS.md#core-scaling) has every CPU point, peak memory, the same-CPU budget trade and the unequal-CPU KLayout comparison.
 
 <!-- END generated:scaling -->
 
@@ -329,13 +333,15 @@ The rule-by-rule comparison has two steps, with KLayout 0.30.9's report tools: o
 tool must touch a marker of the other, both ways; then, on the rules whose answer is an exact shape (sizes, areas,
 booleans, selections, density, antenna, edges), each report must cover no area the other lacks, beyond 1 dbu. Marker
 counts are not compared. The known, classified differences and their causes are listed in the engine's
-[results](https://github.com/mabrains/davinci/blob/v1.3.1/docs/RESULTS.md).
+[results](https://github.com/IHP-GmbH/davinci/blob/v1.3.1/docs/RESULTS.md).
 
 <!-- BEGIN generated:method -->
-<sub>**Method.** Davinci 1.3.1, measured on the engine commit `b9e163bc` (the release's later engine commits change docs, tests, the version and text only, plus a fix: a property-constrained check against the nets of a layer the design does not draw answers instead of stopping the run; no run measured here stopped there), this deck at `835c7f2` (v1.3.1 rule set); deep (hierarchical) mode, the whole deck with antenna: `--run_mode=deep --max_threads=12 --table_jobs=12 --max_memory_gb=30 --antenna`, one run per design, every run pinned to **12 physical cores**; 114 of the 115 designs ran in the packed setup: two lanes at the same time on the machine's two 12-core halves (each with its own cores, sharing the memory and the disk), each lane running its designs one after another, the other one alone; the four largest also ran alone on all 48 CPUs (`--thr=48 --table_jobs=24 --max_memory_gb=50`). **KLayout 0.30.9** ran IHP's own KLayout deck (IHP-Open-PDK `22f2a25`) as two parts, the main deck with `--mp=12` and antenna, deep mode, one tool at a time on 12 physical cores: its time is its **longest part**, its peak its largest part's (a whole KLayout run is at least as long). **Machine:** an x86-64 virtual machine, 24 cores / 48 threads (3 × 8-core Intel Xeon, Skylake class), 62 GiB. Peak memory: the whole process tree. The averages hold the 102 designs of this PDK that ran on 12 cores and whose KLayout run finished with its longest part recorded; kept out of them, of the designs run on 12 cores, 4: the four largest designs (their own table) (`FMD_QNC_06_tt_ihp25a_ae4d2f9e`, `FMD_QNC_tetrisc_top`, `basilisk`, `fortalesa_chip_final`); 1: KLayout did not finish (an "at least" table) (`FMD_QNC_OpenTestChip_R1`); 8: KLayout's main deck ran only in its thread mode, another setup; every design: [the engine's results CSV](https://github.com/mabrains/davinci/blob/v1.3.1/docs/results/davinci-1.3.1-vs-klayout-0.30.9.csv).</sub>
+<sub>**Method.** Davinci 1.3.1, measured on the engine commit `b9e163bc` (the release's later engine commits change docs, tests, the version and text only, plus a fix: a property-constrained check against the nets of a layer the design does not draw answers instead of stopping the run; no run measured here stopped there), this deck at `835c7f2` (v1.3.1 rule set); deep (hierarchical) mode, the whole deck with antenna: `--run_mode=deep --max_threads=12 --table_jobs=12 --max_memory_gb=30 --antenna`, one run per design, every run pinned to **12 physical cores**; 114 of the 115 designs ran in the packed setup: two lanes at the same time on the machine's two 12-core halves (each with its own cores, sharing the memory and the disk), each lane running its designs one after another, the other one alone; the four largest also ran alone on all 48 CPUs (`--thr=48 --table_jobs=24 --max_memory_gb=50`). **KLayout 0.30.9** ran IHP's own KLayout deck (IHP-Open-PDK `22f2a25`) as two parts, the main deck with `--mp=12` and antenna, deep mode, one tool at a time on 12 physical cores: its time is its **longest part**, its peak its largest part's (a whole KLayout run is at least as long). **Machine:** an x86-64 virtual machine, 24 cores / 48 threads (3 × 8-core Intel Xeon, Skylake class), 62 GiB. Peak memory: the whole process tree. The averages hold the 102 designs of this PDK that ran on 12 cores and whose KLayout run finished with its longest part recorded; kept out of them, of the designs run on 12 cores, 4: the four largest designs (their own table) (`FMD_QNC_06_tt_ihp25a_ae4d2f9e`, `FMD_QNC_tetrisc_top`, `basilisk`, `fortalesa_chip_final`); 1: KLayout did not finish (an "at least" table) (`FMD_QNC_OpenTestChip_R1`); 8: KLayout's main deck ran only in its thread mode, another setup; every design: [the engine's results CSV](https://github.com/IHP-GmbH/davinci/blob/v1.3.1/docs/results/davinci-1.3.1-vs-klayout-0.30.9.csv).</sub>
 <!-- END generated:method -->
 
 The per-rule time of each tool was not measured for 1.3.1.
+
+The timings above are for 1.3.1; 1.4.0 has no published timings yet.
 
 ## More
 
@@ -347,7 +353,7 @@ The per-rule time of each tool was not measured for 1.3.1.
 | [CHANGELOG.md](CHANGELOG.md) | what each release changed |
 
 **Support:** questions, bugs and unexpected main or maximal rule results go to
-[the issues](https://github.com/mabrains/davinci_IHP_PDK/issues/new/choose); a security problem goes there too,
+[the issues](https://github.com/IHP-GmbH/davinci_IHP_PDK/issues/new/choose); a security problem goes there too,
 with the Security report form ([SECURITY.md](SECURITY.md)). Contributors follow the [code of conduct](CODE_OF_CONDUCT.md). To cite the deck:
 [CITATION.cff](CITATION.cff).
 

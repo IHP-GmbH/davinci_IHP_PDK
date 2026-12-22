@@ -447,8 +447,8 @@ def main(argv=None):
     for code, path, line, msg in errors:
         print(f"{path}:{line}: {code} {msg}", file=sys.stderr)
 
-    failing_txt = ("not checked here -- the DRC workflow runs the regression "
-                   "and fails on it" if failing is None else str(failing))
+    failing_txt = ("not checked here -- testing/run_regression.py checks them "
+                   "and fails on one" if failing is None else str(failing))
     # A FENCED rule is in the deck; it is just switched off. It counts as
     # missing (it is not being checked) but saying so without saying which
     # reads as "the deck never had it" -- and one fenced templated rule can

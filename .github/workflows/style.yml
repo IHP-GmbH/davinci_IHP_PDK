@@ -1,5 +1,5 @@
 # Lint the deck, check rule form and its self-tests, and check the rule inventory.
-# Dispatch and same-repository pull requests run on the shared runner.
+# Dispatch and same-repository pull requests, on GitHub-hosted runners.
 name: Style
 
 on:
@@ -21,7 +21,7 @@ jobs:
   flake8:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     name: flake8
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -46,14 +46,14 @@ jobs:
   # deck's defining document names -- parsed ONCE, committed, and never
   # re-parsed here -- and this job fails on any of its rules with no live
   # block in rule_decks/, and on any rule that is switched off. Failing
-  # rules are the DRC workflow's finding: it runs the regression and
+  # rules are testing/run_regression.py's finding, run by hand: it
   # exits non-zero on one, so this job reads no run and says so. Stdlib
   # only, seconds, and NO waiver list: a red run here is a list of rules
   # to write, which is the point of it.
   rule-inventory:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     name: rule inventory
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -67,7 +67,7 @@ jobs:
   rule-style:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     name: rule style
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -114,7 +114,7 @@ jobs:
       always() && (github.event_name != 'pull_request' ||
       github.event.pull_request.head.repo.full_name == github.repository)
     needs: [flake8, rule-style, rule-inventory]
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-24.04
     steps:
       - name: Verify every job succeeded
         env:
