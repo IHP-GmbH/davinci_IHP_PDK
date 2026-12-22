@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import davinci
 
+from rule_decks import process
 from rule_decks.layers_def import pwell_block, thickgateox_drw
 
 
@@ -95,7 +96,9 @@ def run(
         logger.info("Executing rule PWB.f1")
         pwb_f1_value = float(drc_rules["PWB_f1"])
         pwb_f1_l1 = ptap & thickgateox_drw
-        pwb_f1_l2 = pwell_block.outside(schottky_nbl1)
+        # SG13CMOS5L has no Schottky diode to exclude.
+        cmos5l = process.current().is_cmos5l
+        pwb_f1_l2 = pwell_block if cmos5l else pwell_block.outside(schottky_nbl1)
         pwb_f1_l = pwb_f1_l2.separation(
             pwb_f1_l1, pwb_f1_value, metric=davinci.euclidean
         )
@@ -104,6 +107,7 @@ def run(
             f"5.2. PWB.f1 Min. PWell:block space to (P+Activ inside ThickGateOx) in PWell {pwb_f1_value} um",
         )
         pwb_f1_l1.forget()
-        pwb_f1_l2.forget()
+        if not cmos5l:
+            pwb_f1_l2.forget()
         pwb_f1_l.forget()
         # ----------------------------------------------------------------------- end of rule PWB.f1

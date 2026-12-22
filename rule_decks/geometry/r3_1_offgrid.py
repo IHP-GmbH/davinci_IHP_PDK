@@ -16,6 +16,7 @@
 
 from __future__ import annotations
 
+from rule_decks import process
 from rule_decks.layers_def import (
     activ_drw,
     activ_filler,
@@ -387,7 +388,7 @@ def run(
     # all features are on a drawing grid of 5 nm
     # Executing Offgrid rules
     # ----------------------------------------------------------------------------------------------
-    for name, layer_polys in OFFGRID_LAYERS.items():
+    for name, layer_polys in process.current().geometry_scope(OFFGRID_LAYERS).items():
         logger.info(f"Executing rule {name}_Offgrid")
         offgrid_check(layer_polys, name, GRID)
     # ----------------------------------------------------------------------- end of rule {}_Offgrid

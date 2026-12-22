@@ -9,6 +9,12 @@ major), MINOR when rules, tables or options are added, PATCH for fixes only. Cha
 made since the latest release are listed under **Unreleased** until the next release
 takes them.
 
+## Unreleased
+
+- `--process=sg13cmos5l` checks IHP SG13CMOS5L (Metal1 to Metal4 and TopMetal1), following the `ihp-sg13cmos5l`
+  KLayout deck of IHP-Open-PDK. The default is `sg13g2`, whose reports are unchanged. What differs is listed in
+  [docs/USAGE.md](docs/USAGE.md#sg13cmos5l).
+
 ## 1.4.0 (2026-12-16)
 
 - **KLayout 0.30.9 is the reference** (Davinci 1.4.0): every rule of this deck was compared with the IHP-Open-PDK

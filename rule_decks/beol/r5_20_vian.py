@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import davinci
 
+from rule_decks import process
 from rule_decks.layers_def import (
     edgeseal_drw,
     metal2_drw,
@@ -43,7 +44,10 @@ def run(
     vias_lay = [via2_drw, via3_drw, via4_drw]
     metals_lay = [metal2_drw, metal3_drw, metal4_drw]
     via_start_index = 2
-    for index, (via_lay, metal_lay) in enumerate(zip(vias_lay, metals_lay)):
+    proc = process.current()
+    for index, (via_lay, metal_lay) in enumerate(
+        zip(vias_lay[: proc.metals - 2], metals_lay)
+    ):
         # Derivations shared by Vn.a, Vn.b and Vn.c
         via_no = via_start_index + index
         # Vian derivations
@@ -94,7 +98,9 @@ def run(
         # ------------------------------------------------------------------------------------------
         logger.info(f"Executing rule V{via_no}.c")
         vn_c_value = float(drc_rules["Vn_c"])
-        vn_c_l = vian_nseal.enclosed(metal_lay, vn_c_value, metric=davinci.euclidean)
+        # SG13CMOS5L checks the vias of the edge seal too.
+        vn_c_via = via_lay if proc.is_cmos5l else vian_nseal
+        vn_c_l = vn_c_via.enclosed(metal_lay, vn_c_value, metric=davinci.euclidean)
         vn_c_l.output(
             f"V{via_no}.c",
             f"5.20. V{via_no}.c : Min. Metal{via_no} enclosure of Via{via_no} is {vn_c_value} µm",

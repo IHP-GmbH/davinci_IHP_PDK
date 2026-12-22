@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import davinci
 
+from rule_decks import process
 from rule_decks.layers_def import edgeseal_drw, metal1_drw, via1_drw
 
 
@@ -42,7 +43,7 @@ def run(
     # ----------------------------------------------------------------------------------------------
     logger.info("Executing rule V1.a")
     v1_a_value = float(drc_rules["V1_a"])
-    via1_nseal_a = via1_nseal - npn13g2l
+    via1_nseal_a = via1_nseal if process.current().is_cmos5l else via1_nseal - npn13g2l
     v1a_l1 = via1_nseal_a.without_bbox_min(v1_a_value)
     v1a_l2 = via1_nseal_a.without_bbox_max(v1_a_value)
     v1a_l = v1a_l1.join(v1a_l2)
@@ -50,7 +51,8 @@ def run(
     v1a_l1.forget()
     v1a_l2.forget()
     v1a_l.forget()
-    via1_nseal_a.forget()
+    if via1_nseal_a is not via1_nseal:
+        via1_nseal_a.forget()
     # ----------------------------------------------------------------------------- end of rule V1.a
 
     # ----------------------------------------------------------------------------------------------

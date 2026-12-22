@@ -20,6 +20,7 @@ import time
 
 import davinci
 
+from rule_decks import process
 from rule_decks.layers_def import cont_drw, edgeseal_drw, metal1_drw
 from rule_decks.perf_logging import layer_count
 
@@ -38,7 +39,9 @@ def run(
     # ==============================================================================================
     logger.info("Starting 5.15. ContBar table")
 
-    if not (PRECHECK_DRC):
+    cmos5l = process.current().is_cmos5l
+    # The SG13CMOS5L KLayout deck has CntB.a and CntB.a1 in its maximal set only.
+    if not (PRECHECK_DRC or cmos5l):
         # ------------------------------------------------------------------------------------------
         # Rule CntB.a
         # Min. and max. ContBar width is 0.16 um
@@ -79,6 +82,7 @@ def run(
         cntb_a1_l.forget()
         # ---------------------------------------------------------------------- end of rule CntB.a1
 
+    if not (PRECHECK_DRC):
         # ------------------------------------------------------------------------------------------
         # Rule CntB.b1
         # Min. ContBar space with common run > 5 µm is 0.36 um
@@ -103,14 +107,14 @@ def run(
         logger.info("Executing rule CntB.h1")
         cntb_h1_value = float(drc_rules["CntB_h1"])
         cntb_h1_inner_started = time.perf_counter()
-        cntb_h1_inner = contbar - npn13g2
+        cntb_h1_inner = contbar if cmos5l else contbar - npn13g2
         logger.info(
             f"[PERF] rule=CntB.h1 phase=inner_derivation "
             f"seconds={time.perf_counter() - cntb_h1_inner_started:.3f} "
             # Counts only when switched on (layer_count); off, each field
             # is "-" and no layer is built for this line.
             f"contbar_paths={layer_count(contbar)} "
-            f"npn_paths={layer_count(npn13g2)} "
+            f"npn_paths={'-' if cmos5l else layer_count(npn13g2)} "
             f"inner_paths={layer_count(cntb_h1_inner)} "
             f"outer_paths={layer_count(metal1_drw)}"
         )

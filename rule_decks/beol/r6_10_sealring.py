@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import davinci
 
-from rule_decks import layers_def
+from rule_decks import layers_def, process
 from rule_decks.layers_def import (
     activ_drw,
     edgeseal_bound,
@@ -108,6 +108,8 @@ def run(
         # EdgeSeal-TopMetal1, EdgeSeal-TopMetal2 is 4.90 um
         # ------------------------------------------------------------------------------------------
         for seal_b_lay, lay in zip(seal_b_names, seal_b_lays):
+            if process.current().is_cmos5l and seal_b_lay in ("metal5", "topmetal2"):
+                continue
             logger.info(f"Executing rule seal.b_{seal_b_lay}")
             seal_b_l1 = lay & edgeseal_drw
             seal_b_l = activ_drw.separation(

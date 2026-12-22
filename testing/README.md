@@ -206,7 +206,7 @@ the rule groups keep the report's order.
 `test_check_rule_style.py` tests `check_rule_style.py` itself
 (`python3 testing/test_check_rule_style.py`, stdlib only).
 
-Style runs `python3 testing/test_deprecated_options.py` for the ignored size option, both minimum spellings, the deprecated precheck alias and incompatible scope combinations. It checks case-insensitive device label patterns with `python3 testing/test_label_case.py`.
+Style runs `python3 testing/test_deprecated_options.py` for the ignored size option, both minimum spellings, the deprecated precheck alias and incompatible scope combinations. It checks case-insensitive device label patterns with `python3 testing/test_label_case.py` and the SG13CMOS5L selection with `python3 testing/test_process.py`.
 
 </details>
 

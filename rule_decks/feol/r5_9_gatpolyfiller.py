@@ -20,6 +20,7 @@ import time
 
 import davinci
 
+from rule_decks import process
 from rule_decks.layers_def import (
     activ_drw,
     cont_drw,
@@ -76,7 +77,9 @@ def run(
         f"salblock_paths={layer_count(salblock_drw)} "
         f"joined_paths={layer_count(gfil_d_g)}"
     )
-    gfil_e_g = nwell_drw.join(nbulay_drw)
+    cmos5l = process.current().is_cmos5l
+    # SG13CMOS5L has no nBuLay.
+    gfil_e_g = nwell_drw if cmos5l else nwell_drw.join(nbulay_drw)
 
     # ----------------------------------------------------------------------------------------------
     # Rule GFil.d
@@ -92,10 +95,12 @@ def run(
         f"subject_paths={layer_count(gfil_d_g)} "
         f"partner_paths={layer_count(gatpoly_filler)} markers={len(gfil_d)}"
     )
-    gfil_d.output(
-        "GFil.d",
-        f"5.9. GFil.d : Min. GatPoly:filler space to Activ, GatPoly, Cont, pSD, nSD:block, SalBlock is {gfil_d_value} um",
-    )
+    gfil_d_text = f"5.9. GFil.d : Min. GatPoly:filler space to Activ, GatPoly, Cont, pSD, nSD:block, SalBlock is {gfil_d_value} um"
+    gfil_d.output("GFil.d", gfil_d_text)
+    if cmos5l:
+        # The spacing check does not see filler drawn over the layers.
+        gfil_d_ovl = gfil_d_g & gatpoly_filler
+        gfil_d_ovl.output("GFil.d", gfil_d_text)
     # --------------------------------------------------------------------------- end of rule GFil.d
 
     # Release the layers kept for GFil.d
@@ -111,9 +116,10 @@ def run(
         gfil_e_l = gfil_e_g.separation(
             gatpoly_filler, gfil_e_value, metric=davinci.euclidean
         )
+        gfil_e_wells = "NWell" if cmos5l else "NWell, nBuLay"
         gfil_e_l.output(
             "GFil.e",
-            f"5.9. GFil.e Min. GatPoly:filler space to NWell, nBuLay is {gfil_e_value} um",
+            f"5.9. GFil.e Min. GatPoly:filler space to {gfil_e_wells} is {gfil_e_value} um",
         )
         gfil_e_l.forget()
         # ----------------------------------------------------------------------- end of rule GFil.e
