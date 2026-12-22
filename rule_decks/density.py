@@ -39,6 +39,7 @@ if str(ROOT_DIR) not in sys.path:
 
 # after the sys.path line above, which is what makes it importable
 from rule_decks.logging_utils import memory_formatter  # noqa: E402
+from rule_decks import process  # noqa: E402
 from rule_decks import run_support  # noqa: E402
 from rule_decks.perf_logging import layer_count  # noqa: E402
 
@@ -111,6 +112,9 @@ def _parse_args(argv=None) -> argparse.Namespace:
     parser.add_argument("--log", default=None)
     parser.add_argument(
         "--precheck_drc", nargs="?", const=True, default=False, type=_flag
+    )
+    parser.add_argument(
+        "--process", choices=sorted(process.PROCESSES), default=process.SG13G2.name
     )
     parser.add_argument("--python_version", default=None)
     parser.add_argument("--report", default=None)
@@ -194,12 +198,12 @@ def _load_drc_values(
     default_path = (
         Path(str(drc_json_default))
         if drc_json_default
-        else SCRIPT_DIR / "sg13g2_tech_default.json"
+        else process.current().default_json(SCRIPT_DIR)
     )
     tech_path = (
         Path(str(drc_json))
         if drc_json
-        else SCRIPT_DIR / "../../../python/sg13g2_pycell_lib/sg13g2_tech_mod.json"
+        else process.current().tech_json(SCRIPT_DIR)
     )
 
     tech_rules: dict[str, Any] = {}
@@ -561,6 +565,7 @@ def main(argv=None, auto=False) -> None:
         the main deck, which keeps the main deck's plan.
     """
     args = _parse_args(argv)
+    proc = process.select(args.process)
     exec_start_time = time.time()
 
     log = args.log
@@ -591,7 +596,7 @@ def main(argv=None, auto=False) -> None:
 
     logger = _setup_logger(log)
     logger.info(
-        f"Starting running IHP-SG13G2 Davinci DRC Density runset on {input_path}"
+        f"Starting running {proc.label} Davinci DRC Density runset on {input_path}"
     )
     logger.info(f"Python Version for Davinci: {python_version}")
     if auto:
@@ -615,13 +620,13 @@ def main(argv=None, auto=False) -> None:
 
     if report:
         report_path = Path(str(report))
-        logger.info(f"IHP-SG13G2 Davinci DRC Density runset output at: {report_path}")
+        logger.info(f"{proc.label} Davinci DRC Density runset output at: {report_path}")
     else:
         report_path = (
-            Path(str(input_path)).parent.resolve() / "sg13g2_drc_density.lyrdb"
+            Path(str(input_path)).parent.resolve() / f"{proc.name}_drc_density.lyrdb"
         )
         logger.info(
-            f"IHP-SG13G2 Davinci DRC Density runset output at default location: {report_path}"
+            f"{proc.label} Davinci DRC Density runset output at default location: {report_path}"
         )
     report_channel = davinci_report(
         str(report_path), layout, description="Density DRC Run Report at"
@@ -811,13 +816,13 @@ def main(argv=None, auto=False) -> None:
         )
     logger.info(f"Total area of the design is {chip_area} um^2.")
 
-    logger.info("Starting density IHP-SG13G2 derivations.")
+    logger.info(f"Starting density {proc.label} derivations.")
     activ = activ_drw | activ_filler | activ_mask
     activ_drw.forget()
     activ_filler.forget()
     activ_mask.forget()
 
-    logger.info("Starting IHP-SG13G2 DENSITY DRC rules.")
+    logger.info(f"Starting {proc.label} DENSITY DRC rules.")
 
     logger.info("Computing activ area and density...")
     act_area = _layer_area(activ)
@@ -938,7 +943,7 @@ def main(argv=None, auto=False) -> None:
     metal_local_violations: list[tuple[str, str, davinci.PolygonSet]] = []
     slit_violations: list[tuple[str, str, davinci.PolygonSet]] = []
 
-    for metal_no, metal_name, metal_abbrev, drawn, filler, slit in metal_specs:
+    for metal_no, metal_name, metal_abbrev, drawn, filler, slit in metal_specs[: proc.metals]:
         # Derivations shared by MFil.h and MFil.k
         material = (drawn | filler) - slit
         filler.forget()
@@ -1045,15 +1050,6 @@ def main(argv=None, auto=False) -> None:
         drawn.forget()
         slit.forget()
 
-    m1_area, m2_area, m3_area, m4_area, m5_area = metal_areas
-    (
-        m1_dens_ratio,
-        m2_dens_ratio,
-        m3_dens_ratio,
-        m4_dens_ratio,
-        m5_dens_ratio,
-    ) = metal_dens_ratios
-
     for rule_name, description, violations in metal_local_violations:
         if int(violations.size) > 0:
             violations.output(rule_name, description)
@@ -1102,48 +1098,49 @@ def main(argv=None, auto=False) -> None:
     topmetal1_drw.forget()
     topmetal1_slit.forget()
 
-    topmetal2 = (topmetal2_drw | topmetal2_filler) - topmetal2_slit
-    topmetal2_filler.forget()
-    logger.info("Computing TopMetal2 area and density...")
-    tm2_area = _layer_area(topmetal2)
-    tm2_dens_ratio = tm2_area / chip_area
-    tm2_c_val = _as_float(drc_rules, "TM2_c")
-    tm2_d_val = _as_float(drc_rules, "TM2_d")
-    _run_global_check(
-        logger,
-        rule_name="TM2.c",
-        description=f"5.25. TM2.c: Min. global TopMetal2 density [%]: {_format_percent(tm2_c_val)}.",
-        area=tm2_area,
-        chip_area=chip_area,
-        chip_bbox=chip_bbox,
-        limit=tm2_c_val,
-        mode="min",
-    )
-    _run_global_check(
-        logger,
-        rule_name="TM2.d",
-        description=f"5.25. TM2.d: Max. global TopMetal2 density [%]: {_format_percent(tm2_d_val)}.",
-        area=tm2_area,
-        chip_area=chip_area,
-        chip_bbox=chip_bbox,
-        limit=tm2_d_val,
-        mode="max",
-    )
-    topmetal2.forget()
-    if not precheck_drc:
-        slit_violations.append(
-            _slit_density_violation(
-                logger,
-                layout,
-                drc_rules=drc_rules,
-                metal_slit=topmetal2_slit,
-                metal_drawn=topmetal2_drw,
-                metal_name="topmetal2",
-                metal_abbrev="TM2",
-            )
+    if not proc.is_cmos5l:
+        topmetal2 = (topmetal2_drw | topmetal2_filler) - topmetal2_slit
+        topmetal2_filler.forget()
+        logger.info("Computing TopMetal2 area and density...")
+        tm2_area = _layer_area(topmetal2)
+        tm2_dens_ratio = tm2_area / chip_area
+        tm2_c_val = _as_float(drc_rules, "TM2_c")
+        tm2_d_val = _as_float(drc_rules, "TM2_d")
+        _run_global_check(
+            logger,
+            rule_name="TM2.c",
+            description=f"5.25. TM2.c: Min. global TopMetal2 density [%]: {_format_percent(tm2_c_val)}.",
+            area=tm2_area,
+            chip_area=chip_area,
+            chip_bbox=chip_bbox,
+            limit=tm2_c_val,
+            mode="min",
         )
-    topmetal2_drw.forget()
-    topmetal2_slit.forget()
+        _run_global_check(
+            logger,
+            rule_name="TM2.d",
+            description=f"5.25. TM2.d: Max. global TopMetal2 density [%]: {_format_percent(tm2_d_val)}.",
+            area=tm2_area,
+            chip_area=chip_area,
+            chip_bbox=chip_bbox,
+            limit=tm2_d_val,
+            mode="max",
+        )
+        topmetal2.forget()
+        if not precheck_drc:
+            slit_violations.append(
+                _slit_density_violation(
+                    logger,
+                    layout,
+                    drc_rules=drc_rules,
+                    metal_slit=topmetal2_slit,
+                    metal_drawn=topmetal2_drw,
+                    metal_name="topmetal2",
+                    metal_abbrev="TM2",
+                )
+            )
+        topmetal2_drw.forget()
+        topmetal2_slit.forget()
 
     logger.info("Computing LBE area and density...")
     lbe_area = _layer_area(lbe_drw)
@@ -1195,17 +1192,24 @@ def main(argv=None, auto=False) -> None:
         logger, "Activ", act_area, act_dens_ratio, afil_g_val, afil_g1_val
     )
     _log_layer_density(logger, "GatPoly", poly_area, poly_dens_ratio, gfil_g_val)
-    _log_layer_density(logger, "Metal1", m1_area, m1_dens_ratio, m1_j_val, m1_k_val)
-    _log_layer_density(logger, "Metal2", m2_area, m2_dens_ratio, mn_j_val, mn_k_val)
-    _log_layer_density(logger, "Metal3", m3_area, m3_dens_ratio, mn_j_val, mn_k_val)
-    _log_layer_density(logger, "Metal4", m4_area, m4_dens_ratio, mn_j_val, mn_k_val)
-    _log_layer_density(logger, "Metal5", m5_area, m5_dens_ratio, mn_j_val, mn_k_val)
+    for metal_no, (metal_area, metal_ratio) in enumerate(
+        zip(metal_areas, metal_dens_ratios), start=1
+    ):
+        _log_layer_density(
+            logger,
+            f"Metal{metal_no}",
+            metal_area,
+            metal_ratio,
+            m1_j_val if metal_no == 1 else mn_j_val,
+            m1_k_val if metal_no == 1 else mn_k_val,
+        )
     _log_layer_density(
         logger, "TopMetal1", tm1_area, tm1_dens_ratio, tm1_c_val, tm1_d_val
     )
-    _log_layer_density(
-        logger, "TopMetal2", tm2_area, tm2_dens_ratio, tm2_c_val, tm2_d_val
-    )
+    if not proc.is_cmos5l:
+        _log_layer_density(
+            logger, "TopMetal2", tm2_area, tm2_dens_ratio, tm2_c_val, tm2_d_val
+        )
     _log_layer_density(logger, "LBE", lbe_area, lbe_dens_ratio, None, lbe_i_val)
 
     run_time = time.time() - exec_start_time

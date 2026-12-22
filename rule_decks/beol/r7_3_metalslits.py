@@ -16,6 +16,7 @@
 
 from __future__ import annotations
 
+from rule_decks import process
 from rule_decks.layers_def import (
     metal1_slit,
     metal2_slit,
@@ -55,6 +56,8 @@ def run(
         # No slits required on MIM
         # ------------------------------------------------------------------------------------------
         for met_slit_lay, met_abbrev in zip(metals_slit_lays, metals_abbrev):
+            if process.current().is_cmos5l and met_abbrev in ("M5", "TM2"):
+                continue
             logger.info(f"Executing rule Slt.e1_{met_abbrev}")
             slt_e1_l = mim_drw & met_slit_lay
             slt_e1_l.output(

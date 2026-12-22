@@ -35,6 +35,7 @@ if str(ROOT_DIR) not in sys.path:
 
 # after the sys.path line above, which is what makes it importable
 from rule_decks.logging_utils import memory_formatter  # noqa: E402
+from rule_decks import process  # noqa: E402
 from rule_decks import run_support  # noqa: E402
 from rule_decks.perf_logging import COUNT_OFF, layer_count  # noqa: E402
 from rule_decks.run_support import case_insensitive_glob  # noqa: E402
@@ -66,6 +67,9 @@ def _parse_args(argv=None) -> argparse.Namespace:
     parser.add_argument("--density_only", action="store_true")
     parser.add_argument("--input", default=None)
     parser.add_argument("--log", default=None)
+    parser.add_argument(
+        "--process", choices=sorted(process.PROCESSES), default=process.SG13G2.name
+    )
     parser.add_argument("--python_version", default=None)
     parser.add_argument("--report", default=None)
     parser.add_argument(
@@ -109,6 +113,7 @@ def _setup_logger(log_path: object) -> logging.Logger:
 
 
 ARGS = _parse_args()
+PROCESS = process.select(ARGS.process)
 log = ARGS.log
 input_path = ARGS.input
 
@@ -138,7 +143,7 @@ if input_path:
     report = run_support.resolve_path(report, topcell)
     run_support.announce_topcell(ARGS.topcell_fd, topcell)
 logger = _setup_logger(log)
-logger.info(f"Starting running IHP-SG13G2 Davinci DRC antenna runset on {input_path}")
+logger.info(f"Starting running {PROCESS.label} Davinci DRC antenna runset on {input_path}")
 logger.info(f"Python Version for Davinci: {python_version}")
 if ARGS.run_mode:
     logger.info(f"Run mode: {ARGS.run_mode}")
@@ -157,8 +162,8 @@ if __name__ == "__main__":
 if report:
     report_path = report
 else:
-    report_path = str(Path(input_path).parent.resolve() / "sg13g2_drc_antenna.lyrdb")
-logger.info(f"IHP-SG13G2 Davinci DRC antenna runset output at: {report_path}")
+    report_path = str(Path(input_path).parent.resolve() / f"{PROCESS.name}_drc_antenna.lyrdb")
+logger.info(f"{PROCESS.label} Davinci DRC antenna runset output at: {report_path}")
 writer = davinci_report(report_path, layout, description="DRC Run Report at")
 # ==================================================================================================
 # SWITCHES
@@ -232,12 +237,12 @@ def _load_drc_values(logger, *, drc_json, drc_json_default):
     default_path = (
         Path(str(drc_json_default))
         if drc_json_default
-        else SCRIPT_DIR / "sg13g2_tech_default.json"
+        else process.current().default_json(SCRIPT_DIR)
     )
     tech_path = (
         Path(str(drc_json))
         if drc_json
-        else SCRIPT_DIR / "../../../python/sg13g2_pycell_lib/sg13g2_tech_mod.json"
+        else process.current().tech_json(SCRIPT_DIR)
     )
 
     tech_rules = {}
@@ -303,7 +308,7 @@ drc_rules = _load_drc_values(
 # END DISABLED-DEP
 
 # === General Derivations ===
-logger.info("Starting general IHP-SG13G2 derivations.")
+logger.info(f"Starting general {PROCESS.label} derivations.")
 
 # Base
 gate = gatpoly_drw & activ_drw
@@ -330,7 +335,7 @@ isolbox = isolbox_2.interacting(
 # ==================================================================================================
 # MAIN RUNSET
 # ==================================================================================================
-logger.info("Starting IHP-SG13G2 DRC rules.")
+logger.info(f"Starting {PROCESS.label} DRC rules.")
 # ==================================================================================================
 # 7.1 Antenna Rules
 # ==================================================================================================
@@ -396,19 +401,32 @@ layers = [
     (topvia2_drw, "tv2_ratio", "v"),
     (topmetal2_drw, "tm2_ratio", "m"),
 ]
+# The steps SG13CMOS5L has no layer for.
+_NOT_IN_CMOS5L = {"m5_ratio", "v4_ratio", "tv2_ratio", "tm2_ratio"}
+if PROCESS.is_cmos5l:
+    layers = [entry for entry in layers if entry[1] not in _NOT_IN_CMOS5L]
 ar_all_layers = None
 # Start with contact → metal1
 previous = cont_drw
 # Connect each layer to the previous one and record its per-net antenna ratio
 # (this layer's area on the net / connected gate area).
+# SG13CMOS5L follows its KLayout deck and looks for the diode at every layer: only
+# a diode connected by the layers made so far protects the gate. SG13G2 looks for
+# it once, on the finished net.
 for layer, ratio_name, var in layers:
     logger.info(f"Evaluating {ratio_name} ratio")
     connectivity.connect(previous, layer)
     connectivity.extract()
+    secondary_layers = {var: layer}
+    expression = f"put('{ratio_name}', area({var}) / area)"
+    if PROCESS.is_cmos5l:
+        secondary_layers["d"] = diode
+        diode_name = ratio_name.replace("_ratio", "_has_diode")
+        expression += f"; put('{diode_name}', area(d) > 0.16 ? 1 : 0)"
     ar_all_layers = connectivity.evaluate_nets(
         primary_layer=gate,
-        secondary_layers={var: layer},
-        expression=f"put('{ratio_name}', area({var}) / area)",
+        secondary_layers=secondary_layers,
+        expression=expression,
         into=ar_all_layers,
     )
     previous = layer
@@ -418,16 +436,17 @@ for layer, ratio_name, var in layers:
 # dead weight from this point onward.
 connectivity.cache_rule_pairs(False)
 
-# diode existence flag, accumulated onto the same layer
-logger.info("Evaluating diode presence")
-connectivity.extract()
-logger.info("Creating base layer with all individual ratios and diode flag")
-ar_all_layers = connectivity.evaluate_nets(
-    primary_layer=gate,
-    secondary_layers={"d": diode},
-    expression="put('has_diode', area(d) > 0.16 ? 1 : 0)",
-    into=ar_all_layers,
-)
+if not PROCESS.is_cmos5l:
+    # diode existence flag, accumulated onto the same layer
+    logger.info("Evaluating diode presence")
+    connectivity.extract()
+    logger.info("Creating base layer with all individual ratios and diode flag")
+    ar_all_layers = connectivity.evaluate_nets(
+        primary_layer=gate,
+        secondary_layers={"d": diode},
+        expression="put('has_diode', area(d) > 0.16 ? 1 : 0)",
+        into=ar_all_layers,
+    )
 # The accumulator's polygons carry their source vertex order, where the old
 # join-and-merge path emitted whatever the boolean union canonicalized to. The
 # geometry is the same either way, but markers are compared verbatim, so one
@@ -454,11 +473,21 @@ steps = [
     {"met_name": "TopMetal1", "ratio": "sum_m1_tm1", "add": "tm1_ratio"},
     {"met_name": "TopMetal2", "ratio": "sum_m1_tm2", "add": "tm2_ratio"},
 ]
+if PROCESS.is_cmos5l:
+    steps = [step for step in steps if step.get("add") not in _NOT_IN_CMOS5L]
+
+
+def _diode_flag(ratio_name):
+    """The property holding the diode flag that goes with `ratio_name`."""
+    return ratio_name.replace("_ratio", "_has_diode") if PROCESS.is_cmos5l else "has_diode"
+
+
 # Loop through each step
 for idx, step in enumerate(steps):
     # Derivations shared by Ant.b_{} and Ant.e_{}
     met_name = step["met_name"]
     ratio = step["ratio"]
+    has_diode = _diode_flag(step.get("add", "m1_ratio"))
     if step.get("add"):
         prev_ratio = steps[idx - 1]["ratio"]
         logger.info(f"Evaluating cumulative ratio after {met_name}")
@@ -476,7 +505,7 @@ for idx, step in enumerate(steps):
     # ----------------------------------------------------------------------------------------------
     logger.info(f"Executing Ant.b_{met_name}")
     ant_b = ar_all_layers.selected_if(
-        f"(value('has_diode') == 0 && value('{ratio}') >= {ant_b_ratio})"
+        f"(value('{has_diode}') == 0 && value('{ratio}') >= {ant_b_ratio})"
     )
     ant_b.output(
         f"Ant.b_{met_name}",
@@ -493,7 +522,7 @@ for idx, step in enumerate(steps):
     # ----------------------------------------------------------------------------------------------
     logger.info(f"Executing Ant.e_{met_name}")
     ant_e = ar_all_layers.selected_if(
-        f"(value('has_diode') == 1 && value('{ratio}') >= {ant_e_ratio})"
+        f"(value('{has_diode}') == 1 && value('{ratio}') >= {ant_e_ratio})"
     )
     ant_e.output(
         f"Ant.e_{met_name}",
@@ -518,11 +547,14 @@ via_steps = [
     {"via_name": "TopVia1", "ratio": "sum_v1_tv1", "add": "tv1_ratio"},
     {"via_name": "TopVia2", "ratio": "sum_v1_tv2", "add": "tv2_ratio"},
 ]
+if PROCESS.is_cmos5l:
+    via_steps = [step for step in via_steps if step["add"] not in _NOT_IN_CMOS5L]
 # Loop through each via step
 for idx, step in enumerate(via_steps):
     # Derivations shared by Ant.d_{} and Ant.f_{}
     via_name = step["via_name"]
     ratio = step["ratio"]
+    has_diode = _diode_flag(step["add"])
     if step.get("first"):
         logger.info(f"Evaluating cumulative ratio after {via_name}")
         ar_all_layers.evaluate(
@@ -547,7 +579,7 @@ for idx, step in enumerate(via_steps):
     # ----------------------------------------------------------------------------------------------
     logger.info(f"Executing Ant.d_{via_name}")
     ant_d = ar_all_layers.selected_if(
-        f"(value('has_diode') == 0 && value('{ratio}') >= {ant_d_ratio})"
+        f"(value('{has_diode}') == 0 && value('{ratio}') >= {ant_d_ratio})"
     )
     ant_d.output(
         f"Ant.d_{via_name}",
@@ -564,7 +596,7 @@ for idx, step in enumerate(via_steps):
     # ----------------------------------------------------------------------------------------------
     logger.info(f"Executing Ant.f_{via_name}")
     ant_f = ar_all_layers.selected_if(
-        f"(value('has_diode') == 1 && value('{ratio}') >= {ant_f_ratio})"
+        f"(value('{has_diode}') == 1 && value('{ratio}') >= {ant_f_ratio})"
     )
     ant_f.output(
         f"Ant.f_{via_name}",

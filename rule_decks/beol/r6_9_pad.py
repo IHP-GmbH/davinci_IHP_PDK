@@ -16,6 +16,7 @@
 
 from __future__ import annotations
 
+from rule_decks import process
 from rule_decks.layers_def import (
     dfpad_drw,
     metal1_drw,
@@ -59,6 +60,7 @@ def run(
     # ---------------------------------------------------------------------------- end of rule Pad.m
 
     if not (PRECHECK_DRC):
+        proc = process.current()
         if RECOMMENDED:
             # metal list with names, for Pad.fR_{}.
             metals = [
@@ -70,6 +72,8 @@ def run(
                 [topmetal1_drw, "TM1"],
                 [topmetal2_drw, "TM2"],
             ]
+            if proc.is_cmos5l:
+                metals = [met for met in metals if met[1] not in ("M5", "TM2")]
 
             # --------------------------------------------------------------------------------------
             # Rule Pad.fR_{}
@@ -102,11 +106,13 @@ def run(
 
         # ------------------------------------------------------------------------------------------
         # Rule Pad.i
-        # dfpad without TopMetal2 not allowed
+        # dfpad without TopMetal2 (SG13CMOS5L: TopMetal1) not allowed
         # ------------------------------------------------------------------------------------------
         logger.info("Executing rule Pad.i")
-        pad_i_l = dfpad_drw - topmetal2_drw
-        pad_i_l.output("Pad.i", "6.9. Pad.i : dfpad without TopMetal2 not allowed")
+        pad_i_l = dfpad_drw - (topmetal1_drw if proc.is_cmos5l else topmetal2_drw)
+        pad_i_l.output(
+            "Pad.i", f"6.9. Pad.i : dfpad without {proc.top_metal_text} not allowed"
+        )
         # pad_i_l is a boolean-subtraction ("generation") result: it owns its
         # own arrays (USAGE.md S16), unlike a `with_*`/relation selection.
         # `.forget()` on it raises NotImplementedError; Python's own GC

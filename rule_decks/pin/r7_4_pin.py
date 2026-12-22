@@ -16,6 +16,7 @@
 
 from __future__ import annotations
 
+from rule_decks import process
 from rule_decks.layers_def import (
     activ_drw,
     activ_pin,
@@ -90,6 +91,8 @@ def run(
         lay_drw = drw_lay[index]
         pin_rule = rule_names[index]
         layer_name = layer_names[index]
+        if process.current().is_cmos5l and layer_name in ("metal5", "topmetal2"):
+            continue
         logger.info(f"Executing rule Pin.{pin_rule}")
         # Only the drawing polygons that touch a pin can cover part of one,
         # so the subtraction takes those alone: the same pin area is left

@@ -16,6 +16,7 @@
 
 from __future__ import annotations
 
+from rule_decks import process
 from rule_decks.layers_def import (
     activ_drw,
     activ_filler,
@@ -513,13 +514,14 @@ def run(
         )
 
     circle_cache = {}
+    scope = process.current().geometry_scope
 
     # ----------------------------------------------------------------------------------------------
     # Rule {}_Acute
     # no corner may be sharper than 87 degree
     # 1) Global acute-angle checks.
     # ----------------------------------------------------------------------------------------------
-    for name, layer_polys in ACUTE_SCOPE_LAYERS.items():
+    for name, layer_polys in scope(ACUTE_SCOPE_LAYERS).items():
         logger.info(f"Executing rule {name}_Acute")
         acute_angle_check(layer_polys, name, ACUTE_LIMIT_DEG, circle_cache)
     # ------------------------------------------------------------------------- end of rule {}_Acute
@@ -529,7 +531,7 @@ def run(
     # only orthogonal edges (0/90 degree) are allowed
     # 2) Edge-angle restrictions for orthogonal-only layers.
     # ----------------------------------------------------------------------------------------------
-    for name, layer_polys in ORTHO_ONLY_LAYERS.items():
+    for name, layer_polys in scope(ORTHO_ONLY_LAYERS).items():
         logger.info(f"Executing rule {name}_Angle90")
         orthogonal_edge_angle_check(layer_polys, name, circle_cache)
     # ----------------------------------------------------------------------- end of rule {}_Angle90
@@ -539,7 +541,7 @@ def run(
     # only 0/45/90 degree edges are allowed
     # 3) Edge-angle restrictions for 0/45/90 layers.
     # ----------------------------------------------------------------------------------------------
-    for name, layer_polys in ORTHO_45_LAYERS.items():
+    for name, layer_polys in scope(ORTHO_45_LAYERS).items():
         logger.info(f"Executing rule {name}_Angle45")
         orthogonal_45_edge_angle_check(layer_polys, name, circle_cache)
     # ----------------------------------------------------------------------- end of rule {}_Angle45

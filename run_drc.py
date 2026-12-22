@@ -62,6 +62,7 @@ import uuid
 import warnings
 
 import deck_version
+from rule_decks import process
 from rule_decks import table_runner
 
 
@@ -472,6 +473,7 @@ def resolve_tables(args, drc_dir) -> List[str]:
     """
     valid = (set(get_list_of_tables(str(drc_dir), _ALL_TABLES_SWITCHES))
              | {"main"} | set(MAXIMAL_TABLES))
+    valid -= process.PROCESSES[args.process].tables_off
     resolved, unknown, unswitched = [], [], []
     for name in args.table:
         got = normalize_table_name(name)
@@ -658,9 +660,9 @@ def generate_klayout_switches(arguments, layout_path: str) -> dict:
     Turn the parsed options into the switches the check process receives.
 
     Chooses the rule-value file: ``--drc_json`` when given (what happens when
-    it is not a file: see the body); else ``sg13g2_tech_mod.json`` of an
+    it is not a file: see the body); else ``<process>_tech_mod.json`` of an
     enclosing IHP-Open-PDK tree, when there is one; else
-    ``rule_decks/sg13g2_tech_default.json``, which is also always passed as
+    ``rule_decks/<process>_tech_default.json``, which is also always passed as
     ``drc_json_default`` (the check process takes a value the chosen file
     lacks from it). With ``--table``, the offgrid and angle tables are
     switched off unless named.
@@ -695,11 +697,11 @@ def generate_klayout_switches(arguments, layout_path: str) -> dict:
     if arguments.device is not None:
         os.environ["DAVINCI_DEVICE"] = arguments.device
 
-    script_dir = Path(__file__).resolve().parent
-    tech_rule_path = (
-        script_dir / "../../python/sg13g2_pycell_lib/sg13g2_tech_mod.json"
-    ).resolve()
-    default_rule_path = (script_dir / "rule_decks/sg13g2_tech_default.json").resolve()
+    switches["process"] = arguments.process
+    proc = process.PROCESSES[arguments.process]
+    rule_decks_dir = Path(__file__).resolve().parent / "rule_decks"
+    tech_rule_path = proc.tech_json(rule_decks_dir).resolve()
+    default_rule_path = proc.default_json(rule_decks_dir).resolve()
     switches["drc_json_default"] = str(default_rule_path)
 
     if arguments.drc_json:
@@ -933,14 +935,15 @@ def run_check(
         stem = f"{layout_name}_{name_top}_{tag}"
         return run_dir / f"{stem}.lyrdb", run_dir / f"{stem}.log"
 
+    label = process.PROCESSES[sws["process"]].label
     report_path, log_path = run_files("_".join(drc_tables))
     shown_top = topcell or "(settled by the read)"
     logging.info(
-        f"Running IHP-SG13G2 {' '.join(drc_tables)} checks on design {layout_path}, topcell: {shown_top}"
+        f"Running {label} {' '.join(drc_tables)} checks on design {layout_path}, topcell: {shown_top}"
     )
     for name in followups:
         logging.info(
-            f"Running IHP-SG13G2 {name} checks in the same process, on the same layout."
+            f"Running {label} {name} checks in the same process, on the same layout."
         )
 
     new_sws = sws.copy()
@@ -1354,11 +1357,11 @@ def parse_args(argv=None):
             [--auto] [--device=<auto|gpu|cpu>] [--max_threads=<threads>] [--max_memory_gb=<gigabytes>]
             [--table_jobs=<tables>] [--small_run_points=<points>] [--density_only] [--antenna]
             [--antenna_only] [--no_offgrid] [--no_angle] [--no_recommended]
-            [--maximal]
+            [--maximal] [--process=<sg13g2|sg13cmos5l>]
     """
 
     parser = argparse.ArgumentParser(
-        description="Run IHP SG13G2 OpenSource DRC checks",
+        description="Run IHP SG13G2 or SG13CMOS5L OpenSource DRC checks",
         usage=USAGE,
         epilog="Exit status 0 means a completed clean run. For status 1, check this "
         "invocation's log for a violations verdict or an input/setup error. Use a "
@@ -1379,6 +1382,14 @@ def parse_args(argv=None):
         type=str,
         required=True,
         help="The input layout: .gds, .gds.gz, .gds2, .gds2.gz or .oas.",
+    )
+
+    parser.add_argument(
+        "--process",
+        choices=sorted(process.PROCESSES),
+        default=process.SG13G2.name,
+        help="The process to check: sg13g2, or sg13cmos5l with the metal stack "
+        "Metal1-Metal4 and TopMetal1. [default: sg13g2]",
     )
 
     parser.add_argument(
@@ -1494,7 +1505,7 @@ def parse_args(argv=None):
         "--drc_json",
         type=str,
         help="Path to a JSON file of rule values (its drc_rules object); a "
-        "value it lacks is taken from rule_decks/sg13g2_tech_default.json.",
+        "value it lacks is taken from rule_decks/<process>_tech_default.json.",
     )
 
     parser.add_argument(
@@ -1561,6 +1572,8 @@ def parse_args(argv=None):
     )
 
     args = parser.parse_args(argv)
+    if args.maximal and process.PROCESSES[args.process].is_cmos5l:
+        parser.error("--maximal holds SG13G2 rules only; run it without --process=sg13cmos5l")
     if args.precheck_drc:
         args.minimum_drc = True
     _warn_deprecated_options(args)

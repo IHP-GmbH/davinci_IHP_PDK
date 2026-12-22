@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import davinci
 
+from rule_decks import process
 from rule_decks.layers_def import (
     metal1_drw,
     metal1_filler,
@@ -54,7 +55,7 @@ def run(
     metal_lay = [metal1_drw, metal2_drw, metal3_drw, metal4_drw, metal5_drw]
     metalfiller_start_index = 1
     for index, (metalfiller_lay, metal_layer) in enumerate(
-        zip(metalfillers_lay, metal_lay)
+        zip(metalfillers_lay[: process.current().metals], metal_lay)
     ):
         # Derivations shared by MFil.c and MFil.a2
         metalfiller_no = metalfiller_start_index + index
@@ -68,10 +69,12 @@ def run(
         mnfil_c_l = metal_layer.separation(
             metalfiller_lay, mfil_c_value, metric=davinci.euclidean
         )
-        mnfil_c_l.output(
-            f"M{metalfiller_no}Fil.c",
-            f"5.18. M{metalfiller_no}Fil.c : Min. Metal{metalfiller_no}:filler space to Metal{metalfiller_no} is {mfil_c_value} um",
-        )
+        mnfil_c_text = f"5.18. M{metalfiller_no}Fil.c : Min. Metal{metalfiller_no}:filler space to Metal{metalfiller_no} is {mfil_c_value} um"
+        mnfil_c_l.output(f"M{metalfiller_no}Fil.c", mnfil_c_text)
+        if process.current().is_cmos5l:
+            # The spacing check does not see filler drawn over the layer.
+            mnfil_c_ovl = metal_layer & metalfiller_lay
+            mnfil_c_ovl.output(f"M{metalfiller_no}Fil.c", mnfil_c_text)
         mnfil_c_l.forget()
         # ----------------------------------------------------------------------- end of rule MFil.c
 

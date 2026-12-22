@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import davinci
 
+from rule_decks import process
 from rule_decks.layers_def import topmetal1_drw, topmetal1_filler
 
 
@@ -41,10 +42,12 @@ def run(
     tm1fil_c_l = topmetal1_drw.separation(
         topmetal1_filler, tm1fil_c_value, metric=davinci.euclidean
     )
-    tm1fil_c_l.output(
-        "TM1Fil.c",
-        f"5.23. TM1Fil.c : Min. TopMetal1:filler space to TopMetal1 is {tm1fil_c_value} um",
-    )
+    tm1fil_c_text = f"5.23. TM1Fil.c : Min. TopMetal1:filler space to TopMetal1 is {tm1fil_c_value} um"
+    tm1fil_c_l.output("TM1Fil.c", tm1fil_c_text)
+    if process.current().is_cmos5l:
+        # The spacing check does not see filler drawn over the layer.
+        tm1fil_c_ovl = topmetal1_drw & topmetal1_filler
+        tm1fil_c_ovl.output("TM1Fil.c", tm1fil_c_text)
     tm1fil_c_l.forget()
     # ------------------------------------------------------------------------- end of rule TM1Fil.c
 

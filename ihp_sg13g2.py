@@ -69,6 +69,7 @@ from davinci.report import report as davinci_report
 from rule_decks.logging_utils import memory_formatter
 from rule_decks.perf_logging import layer_count
 from rule_decks.run_support import case_insensitive_glob
+from rule_decks import process
 from rule_decks import run_support
 from rule_decks import table_runner
 
@@ -170,6 +171,10 @@ def _parse_args(argv=None) -> argparse.Namespace:
     # Handed to the engine's own setting (run_support.apply_run_mode), which
     # accepts or refuses it; an engine with no flat mode refuses "flat".
     parser.add_argument("--run_mode", choices=("deep", "flat"), default=None)
+    # The process to check (rule_decks/process.py).
+    parser.add_argument(
+        "--process", choices=sorted(process.PROCESSES), default=process.SG13G2.name
+    )
     for name in _FLAG_ARGS:
         parser.add_argument(f"--{name}", action="store_true")
     args, _unknown = parser.parse_known_args(argv)
@@ -203,6 +208,7 @@ def _setup_logger(log_path: object) -> logging.Logger:
 
 
 _args = _parse_args()
+PROCESS = process.select(_args.process)
 drc_json = _args.drc_json
 drc_json_default = _args.drc_json_default
 input_path = _args.input
@@ -246,7 +252,7 @@ if input_path:
     # a table that runs no net rule must not need the subsystem at all.
     connectivity = None
 logger = _setup_logger(log)
-logger.info(f"Starting running IHP-SG13G2 Davinci DRC runset on {input_path}")
+logger.info(f"Starting running {PROCESS.label} Davinci DRC runset on {input_path}")
 logger.info(f"Python Version for Davinci: {python_version}")
 if _args.run_mode:
     logger.info(f"Run mode: {_args.run_mode}")
@@ -290,8 +296,8 @@ if _GPU_SWITCH is not None:
 if report:
     report_path = report
 else:
-    report_path = str(Path(input_path).parent.resolve() / "sg13g2_drc_main.lyrdb")
-logger.info(f"IHP-SG13G2 Davinci DRC runset output at: {report_path}")
+    report_path = str(Path(input_path).parent.resolve() / f"{PROCESS.name}_drc_main.lyrdb")
+logger.info(f"{PROCESS.label} Davinci DRC runset output at: {report_path}")
 # Nothing an earlier run left under this run's report names -- a part list
 # and its parts above all, which would otherwise be merged into this run --
 # survives into it. Before any report is declared, so no live file is hit.
@@ -338,7 +344,8 @@ PRECHECK_DRC = precheck_drc
 # The maximal rules (rule_decks/maximal/): the SG13G2 layout rules this deck
 # implements beyond the main rule set. Off unless --maximal is given, and
 # never part of a precheck run (the foundry's minimal subset).
-MAXIMAL = _args.maximal and not PRECHECK_DRC
+# Written for SG13G2 only (run_drc.py refuses them for another process).
+MAXIMAL = _args.maximal and not PRECHECK_DRC and not PROCESS.is_cmos5l
 for _name, _value in (
     ("FEOL", FEOL),
     ("BEOL", BEOL),
@@ -388,7 +395,7 @@ def get_drc_values(logger):
     -------
     dict
         Rule name -> value: the ``drc_rules`` object of ``--drc_json_default``
-        (``rule_decks/sg13g2_tech_default.json``) merged with that of
+        (``rule_decks/<process>_tech_default.json``) merged with that of
         ``--drc_json`` (run_drc.py's choice), the latter winning.
 
     Raises
@@ -396,13 +403,11 @@ def get_drc_values(logger):
     RuntimeError
         When a file cannot be read or parsed.
     """
-    script_dir = Path(__file__).resolve().parent
+    rule_decks_dir = Path(__file__).resolve().parent / "rule_decks"
     default_json = drc_json_default or str(
-        (script_dir / "rule_decks/sg13g2_tech_default.json").resolve()
+        PROCESS.default_json(rule_decks_dir).resolve()
     )
-    tech_json = drc_json or str(
-        (script_dir / "../../python/sg13g2_pycell_lib/sg13g2_tech_mod.json").resolve()
-    )
+    tech_json = drc_json or str(PROCESS.tech_json(rule_decks_dir).resolve())
 
     tech_rules = {}
     if tech_json and tech_json != default_json:
@@ -496,7 +501,7 @@ npn13g2 = npn13g2l = schottky_nbl_rec = schottky_nbl1 = schottky_nbl1_or_schottk
 nwell_nets = None
 
 # === General Derivations ===
-logger.info("Starting general IHP-SG13G2 derivations.")
+logger.info(f"Starting general {PROCESS.label} derivations.")
 # Pwell
 if TABLES & _PWELL_TABLES:
     logger.info("Starting Pwell derivations")
@@ -538,8 +543,8 @@ def _in_pwell(layer):
 
 ACTIV_INSIDE_CHIP = pwell is not None and _activ_inside_chip()
 
-# nBulay
-if TABLES & {"main", "nbulay", "nwell", "activfiller", "schottkydiode"}:
+# nBulay (a forbidden layer of SG13CMOS5L)
+if not PROCESS.is_cmos5l and TABLES & {"main", "nbulay", "nwell", "activfiller", "schottkydiode"}:
     nbulay_gen_sized = L.nwell_drw.sized(-1.495).sized(0.495)
     nbuLay_gen = nbulay_gen_sized - L.nbulay_block.join(L.res_drw)
     nbuLay_gen_nbulay = nbuLay_gen.join(L.nbulay_drw)
@@ -607,13 +612,14 @@ if TABLES & {"main", "gatpoly", "nwell", "nbulay"}:
 # Pad derivations
 if TABLES & {"main", "pad", "solderbump", "copperpillar"}:
     logger.info("Starting pad general derivations")
-    cu_pillarpad = L.passiv_pillar & L.dfpad_pillar & L.topmetal2_drw
-    sbumppad = L.dfpad_sbump & L.passiv_sbump & L.topmetal2_drw
-    pad = L.passiv_drw & L.dfpad_drw & L.topmetal2_drw
+    top_metal = getattr(L, PROCESS.top_metal)
+    cu_pillarpad = L.passiv_pillar & L.dfpad_pillar & top_metal
+    sbumppad = L.dfpad_sbump & L.passiv_sbump & top_metal
+    pad = L.passiv_drw & L.dfpad_drw & top_metal
 
 
-# schottky_nbl derivations
-if TABLES & {"main", "schottkydiode", "pwellblock", "contbar"}:
+# schottky_nbl derivations (no Schottky diode in SG13CMOS5L)
+if not PROCESS.is_cmos5l and TABLES & {"main", "schottkydiode", "pwellblock", "contbar"}:
     logger.info("Starting schottky_nbl general derivations")
     schottky_nbl_mk = L.recog_diode & L.thickgateox_drw & L.salblock_drw & L.nsd_block
     schottky_nbl_rec = (L.nbulay_drw - L.nwell_drw).not_outside(schottky_nbl_mk)
@@ -636,7 +642,12 @@ if TABLES & {"main", "schottkydiode", "pwellblock", "contbar"}:
 
 if TABLES & {"main", "cont", "nbulay", "nwell"}:
     logger.info("Starting SVaricap general derivations")
-    svaricap_gate = L.gatpoly_drw & L.nwell_drw & L.nbulay_drw
+    if PROCESS.is_cmos5l:
+        # ThickGateOx marks the device in place of nBuLay. It is on every HV
+        # device, so the n-Activ term is what keeps the HV PMOS out.
+        svaricap_gate = L.gatpoly_drw & nactiv & L.nwell_drw & L.thickgateox_drw
+    else:
+        svaricap_gate = L.gatpoly_drw & L.nwell_drw & L.nbulay_drw
     # The reference matches the label case-insensitively and interacts the
     # labels themselves; `as_boxes` is its own Texts-to-polygons conversion.
     svaricap_text = L.text_drw.texts(
@@ -645,11 +656,11 @@ if TABLES & {"main", "cont", "nbulay", "nwell"}:
     svaricap_recog = L.activ_drw.not_outside(svaricap_gate).interacting(svaricap_text)
     svaricap = L.nwell_drw.not_outside(svaricap_recog)
 
-# HBT derivations
-if TABLES & {"main", "npnsubstratetie", "contbar", "via1"}:
+# HBT derivations (no HBT in SG13CMOS5L)
+if not PROCESS.is_cmos5l and TABLES & {"main", "npnsubstratetie", "contbar", "via1"}:
     logger.info("Starting HBT general derivations")
     npn_mk = L.trans_drw & ptap.holes()
-if TABLES & {"main", "contbar", "via1"}:
+if not PROCESS.is_cmos5l and TABLES & {"main", "contbar", "via1"}:
     npn13g2 = npn_mk.interacting(
         L.text_drw.texts(case_insensitive_glob("npn13G2"), davinci.as_boxes)
     ).covering(L.emwind_drw & L.activ_mask & L.nsd_block)
@@ -722,18 +733,27 @@ def _build_connectivity():
     connectivity = layout.connectivity()
     connectivity.cache_rule_pairs(False)
     connectivity_derivations_started = time.perf_counter()
-    logger.info("Starting IHP-SG13G2 DRC connectivity related derivations.")
+    logger.info(f"Starting {PROCESS.label} DRC connectivity related derivations.")
     # Wells
-    nwell_ring_niso = _timed_connectivity_layer(
-        "nwell_ring_niso", lambda: L.nwell_drw.with_holes() - L.nbulay_drw
-    )
-    nwell_holes = _timed_connectivity_layer(
-        "nwell_holes", lambda: L.nwell_drw.holes() - L.nwell_drw
-    )
-    isoPWell = _timed_connectivity_layer("isoPWell", lambda: L.nbulay_drw & nwell_holes)
-    pwell_sub = _timed_connectivity_layer(
-        "pwell_sub", lambda: (pwell - isoPWell).join(nwell_ring_niso)
-    )
+    if PROCESS.is_cmos5l:
+        # No nBuLay, so no isolated PWell.
+        nwell_ring_niso = _timed_connectivity_layer(
+            "nwell_ring_niso", lambda: L.nwell_drw.with_holes()
+        )
+        pwell_sub = _timed_connectivity_layer(
+            "pwell_sub", lambda: pwell.join(nwell_ring_niso)
+        )
+    else:
+        nwell_ring_niso = _timed_connectivity_layer(
+            "nwell_ring_niso", lambda: L.nwell_drw.with_holes() - L.nbulay_drw
+        )
+        nwell_holes = _timed_connectivity_layer(
+            "nwell_holes", lambda: L.nwell_drw.holes() - L.nwell_drw
+        )
+        isoPWell = _timed_connectivity_layer("isoPWell", lambda: L.nbulay_drw & nwell_holes)
+        pwell_sub = _timed_connectivity_layer(
+            "pwell_sub", lambda: (pwell - isoPWell).join(nwell_ring_niso)
+        )
     # conn layers
     poly_con = _timed_connectivity_layer(
         "poly_con", lambda: _conductor(L.gatpoly_drw, res_mk)
@@ -750,29 +770,34 @@ def _build_connectivity():
     metal4_con = _timed_connectivity_layer(
         "metal4_con", lambda: _conductor(L.metal4_drw, L.metal4_res)
     )
-    metal5_con = _timed_connectivity_layer(
-        "metal5_con", lambda: _conductor(L.metal5_drw, L.metal5_res)
-    )
-    topmetal1_con = _timed_connectivity_layer(
-        "topmetal1_con",
-        lambda: _conductor(L.topmetal1_drw, L.topmetal1_res, L.ind_drw),
-    )
-    topmetal2_con = _timed_connectivity_layer(
-        "topmetal2_con",
-        lambda: _conductor(L.topmetal2_drw, L.topmetal2_res, L.ind_drw),
-    )
-    # Mimcap
-    mim_via = _timed_connectivity_layer(
-        "mim_via", lambda: L.vmim_drw.join(L.topvia1_drw) & L.mim_drw
-    )
-    topvia1_n_cap = _timed_connectivity_layer(
-        "topvia1_n_cap", lambda: L.topvia1_drw - mim_via
-    )
+    if PROCESS.is_cmos5l:
+        topmetal1_con = _timed_connectivity_layer(
+            "topmetal1_con", lambda: _conductor(L.topmetal1_drw, L.topmetal1_res)
+        )
+    else:
+        metal5_con = _timed_connectivity_layer(
+            "metal5_con", lambda: _conductor(L.metal5_drw, L.metal5_res)
+        )
+        topmetal1_con = _timed_connectivity_layer(
+            "topmetal1_con",
+            lambda: _conductor(L.topmetal1_drw, L.topmetal1_res, L.ind_drw),
+        )
+        topmetal2_con = _timed_connectivity_layer(
+            "topmetal2_con",
+            lambda: _conductor(L.topmetal2_drw, L.topmetal2_res, L.ind_drw),
+        )
+        # Mimcap
+        mim_via = _timed_connectivity_layer(
+            "mim_via", lambda: L.vmim_drw.join(L.topvia1_drw) & L.mim_drw
+        )
+        topvia1_n_cap = _timed_connectivity_layer(
+            "topvia1_n_cap", lambda: L.topvia1_drw - mim_via
+        )
     logger.info(
         f"[PERF] area=connectivity phase=derive_total "
         f"seconds={time.perf_counter() - connectivity_derivations_started:.3f}"
     )
-    logger.info("Starting IHP-SG13G2 DRC connectivity setup")
+    logger.info(f"Starting {PROCESS.label} DRC connectivity setup")
     # Inter-layer connections
     connectivity_registration_started = time.perf_counter()
     connectivity.connect(pwell_sub, pwell)
@@ -780,8 +805,9 @@ def _build_connectivity():
     connectivity.connect(L.nwell_drw, ntap)
     connectivity.connect(L.cont_drw, nactiv)
     connectivity.connect(L.cont_drw, pactiv)
-    connectivity.connect(L.nbulay_drw, nbuLay_gen_nbulay)
-    connectivity.connect(nbuLay_gen_nbulay, L.nwell_drw)
+    if not PROCESS.is_cmos5l:
+        connectivity.connect(L.nbulay_drw, nbuLay_gen_nbulay)
+        connectivity.connect(nbuLay_gen_nbulay, L.nwell_drw)
     connectivity.connect(ntap, L.cont_drw)
     connectivity.connect(ptap, L.cont_drw)
     connectivity.connect(poly_con, L.cont_drw)
@@ -794,12 +820,16 @@ def _build_connectivity():
     connectivity.connect(L.via2_drw, metal3_con)
     connectivity.connect(metal3_con, L.via3_drw)
     connectivity.connect(L.via3_drw, metal4_con)
-    connectivity.connect(metal4_con, L.via4_drw)
-    connectivity.connect(L.via4_drw, metal5_con)
-    connectivity.connect(metal5_con, topvia1_n_cap)
-    connectivity.connect(topvia1_n_cap, topmetal1_con)
-    connectivity.connect(topmetal1_con, L.topvia2_drw)
-    connectivity.connect(L.topvia2_drw, topmetal2_con)
+    if PROCESS.is_cmos5l:
+        connectivity.connect(metal4_con, L.topvia1_drw)
+        connectivity.connect(L.topvia1_drw, topmetal1_con)
+    else:
+        connectivity.connect(metal4_con, L.via4_drw)
+        connectivity.connect(L.via4_drw, metal5_con)
+        connectivity.connect(metal5_con, topvia1_n_cap)
+        connectivity.connect(topvia1_n_cap, topmetal1_con)
+        connectivity.connect(topmetal1_con, L.topvia2_drw)
+        connectivity.connect(L.topvia2_drw, topmetal2_con)
     logger.info(
         f"[PERF] area=connectivity phase=register_connections "
         f"seconds={time.perf_counter() - connectivity_registration_started:.3f}"
@@ -953,7 +983,7 @@ def get_octagon(polygon_check):
 # ================================================
 # ----------------- MAIN RUNSET ------------------
 # ================================================
-logger.info("Starting IHP-SG13G2 DRC rules.")
+logger.info(f"Starting {PROCESS.label} DRC rules.")
 if FEOL:
     logger.info("Running all FEOL rules")
 if BEOL:
@@ -985,7 +1015,8 @@ def _table(name, enabled, group=None):
     name : str
         The table's name (``--table`` value, part report and log label).
     enabled : bool
-        Whether this run runs the table.
+        Whether this run runs the table (never, for a table the process
+        does not have).
     group : str, optional
         Steps of one group run in one worker after the group's setup
         (`GROUP_SETUP`).
@@ -999,7 +1030,8 @@ def _table(name, enabled, group=None):
 
     def register(body):
         """Append the table's step to STEPS; return `body`."""
-        STEPS.append(table_runner.TableStep(name, enabled, body, group=group))
+        runs = enabled and name not in PROCESS.tables_off
+        STEPS.append(table_runner.TableStep(name, runs, body, group=group))
         return body
 
     return register
@@ -2149,7 +2181,7 @@ def _measured_costs():
     variant = "precheck" if PRECHECK_DRC else ("maximal" if MAXIMAL else "")
     if not FEOL or not BEOL or TABLES != {"main"}:
         variant += f"+{'feol' if FEOL else ''}{'beol' if BEOL else ''}:{','.join(sorted(TABLES))}"
-    return table_runner.MeasuredCosts.for_design("ihp_sg13g2", input_path, variant, logger)
+    return table_runner.MeasuredCosts.for_design(f"ihp_{PROCESS.name}", input_path, variant, logger)
 
 
 def _run_tables_in_workers():

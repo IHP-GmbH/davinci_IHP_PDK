@@ -18,7 +18,14 @@ from __future__ import annotations
 
 import davinci
 
-from rule_decks.layers_def import edgeseal_drw, metal5_drw, topmetal1_drw, topvia1_drw
+from rule_decks import process
+from rule_decks.layers_def import (
+    edgeseal_drw,
+    metal4_drw,
+    metal5_drw,
+    topmetal1_drw,
+    topvia1_drw,
+)
 
 
 def run(
@@ -67,19 +74,25 @@ def run(
     # ---------------------------------------------------------------------------- end of rule TV1.b
 
     if not (PRECHECK_DRC):
+        # Derivations used by TV1.c and TV1.d
+        proc = process.current()
+        metal_below = metal4_drw if proc.is_cmos5l else metal5_drw
+
         # ------------------------------------------------------------------------------------------
         # Rule TV1.c
-        # Min. Metal5 enclosure of TopVia is 0.10 um
+        # Min. Metal5 (SG13CMOS5L: Metal4) enclosure of TopVia is 0.10 um
         # ------------------------------------------------------------------------------------------
         logger.info("Executing rule TV1.c")
         tv1_c_value = float(drc_rules["TV1_c"])
         tv1_c_l = topvia1_nseal.enclosed(
-            metal5_drw, tv1_c_value, metric=davinci.euclidean
+            metal_below, tv1_c_value, metric=davinci.euclidean
         )
-        tv1_c_l.output(
-            "TV1.c",
-            f"5.21. TV1.c : Min. Metal5 enclosure of TopVia1 is {tv1_c_value} um",
-        )
+        tv1_c_text = f"5.21. TV1.c : Min. Metal{proc.metals} enclosure of TopVia1 is {tv1_c_value} um"
+        tv1_c_l.output("TV1.c", tv1_c_text)
+        if proc.is_cmos5l:
+            # The enclosure check does not see the part of a via outside the metal.
+            tv1_c_miss = topvia1_nseal - metal_below
+            tv1_c_miss.output("TV1.c", tv1_c_text)
         tv1_c_l.forget()
         # ------------------------------------------------------------------------ end of rule TV1.c
 
@@ -92,9 +105,13 @@ def run(
         tv1_d_l = topvia1_nseal.enclosed(
             topmetal1_drw, tv1_d_value, metric=davinci.euclidean
         )
-        tv1_d_l.output(
-            "TV1.d",
-            f"5.21. TV1.d : Min. TopMetal1 enclosure of TopVia1 is {tv1_d_value} um",
+        tv1_d_text = (
+            f"5.21. TV1.d : Min. TopMetal1 enclosure of TopVia1 is {tv1_d_value} um"
         )
+        tv1_d_l.output("TV1.d", tv1_d_text)
+        if proc.is_cmos5l:
+            # As for TV1.c.
+            tv1_d_miss = topvia1_nseal - topmetal1_drw
+            tv1_d_miss.output("TV1.d", tv1_d_text)
         tv1_d_l.forget()
         # ------------------------------------------------------------------------ end of rule TV1.d

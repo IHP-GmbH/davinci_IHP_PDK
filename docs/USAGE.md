@@ -1,7 +1,7 @@
 # Running the IHP SG13G2 deck
 
 [Install](#install) · [Every option](#every-option) · [Exit status](#exit-status) · [Rule tables](#rule-tables) ·
-[Rule values](#rule-values) · [Deep runs](#deep-runs-the-hierarchy-is-kept) ·
+[SG13CMOS5L](#sg13cmos5l) · [Rule values](#rule-values) · [Deep runs](#deep-runs-the-hierarchy-is-kept) ·
 [The auto setup](#the-auto-setup-tables-in-parallel) · [Resource ceilings](#resource-ceilings) ·
 [Versions](#versions)
 
@@ -39,6 +39,7 @@ IHP SG13G2 DRC deck 1.4.0 -- Davinci 1.4.0 (supported: >=1.4.0, <2.0.0)
 |---|---|
 | `--version` | print the deck version, the Davinci version found and the range this deck supports, then exit |
 | `--path PATH` | the layout: `.gds`, `.gds.gz`, `.gds2`, `.gds2.gz` or `.oas` |
+| `--process {sg13g2,sg13cmos5l}` | the process to check, default `sg13g2`; see [SG13CMOS5L](#sg13cmos5l) |
 | `--table NAME` | run this rule table; repeat it for several. Omit for full-run defaults. `main` selects the main front-end, back-end, forbidden and pin tables |
 | `--topcell NAME` | the top cell to check; needed only when the layout has more than one |
 | `--run_dir DIR` | where the report and logs go. Omitted, empty, or the literal `pwd` selects a UTC-timestamped `drc_run_<date>_<time>` folder here |
@@ -117,6 +118,27 @@ other       forbidden  offgrid  angle  pin
 `metaln` covers Metal2 to Metal5 and `vian` Via2 to Via4. A layer name (`--table=metal4`, `--table=via3`,
 `--table=metal3filler`) runs its family's table. A name that is no table stops the run before the layout is read.
 Density and antenna are decks, not tables: `--density_only` and `--antenna_only` run them.
+
+## SG13CMOS5L
+
+`--process=sg13cmos5l` checks the CMOS-only process with the metal stack Metal1 to Metal4 and TopMetal1. It follows the
+`ihp-sg13cmos5l` KLayout deck and takes its rule values from `rule_decks/sg13cmos5l_tech_default.json`, or from
+`sg13cmos5l_tech_mod.json` of an enclosing IHP-Open-PDK tree.
+
+```bash
+davinci-drc-ihp --process=sg13cmos5l --path=design.gds --antenna --run_dir=drc_out
+```
+
+| | against SG13G2 |
+|---|---|
+| tables that do not exist | `nbulay` `npnsubstratetie` `schottkydiode` `topvia2` `topmetal2` `topmetal2filler` `copperpillar` `solderbump` `mim` |
+| rules added | `CMOS5L.FORB.*` in the `forbidden` table: Metal5, Via4, TopVia2, TopMetal2 and their fillers, TRANS, nBuLay, MIM, Vmim |
+| rules left out | `AFil.e`, and `CntB.a` and `CntB.a1` (maximal rules of the KLayout deck) |
+| top metal | TopMetal1 in the pad, passivation and seal ring rules; Metal4 below TopVia1 |
+| `Mn.b` | drawn metal only, without the filler |
+| overlaps | filler drawn over its layer (`AFil.c1`, `GFil.d`, `MnFil.c`, `TM1Fil.c`) and vias outside the metal (`TV1.c`, `TV1.d`) are reported too |
+| antenna | the diode counts at a layer only when the layers up to it connect it; SG13G2 looks at the finished net |
+| `--maximal` | refused (exit 2): those rules are written for SG13G2 |
 
 ## Maximal rules (off by default)
 

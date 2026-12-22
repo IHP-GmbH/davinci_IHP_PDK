@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import davinci
 
+from rule_decks import process
 from rule_decks.layers_def import (
     metal2_drw,
     metal2_filler,
@@ -56,8 +57,9 @@ def run(
     mets_filler_lay = [metal2_filler, metal3_filler, metal4_filler, metal5_filler]
     vias_lay = [via1_drw, via2_drw, via3_drw, via4_drw]
     metal_start_index = 2
+    proc = process.current()
     for index, (met_lay, met_filler_lay, via_lay) in enumerate(
-        zip(mets_lay, mets_filler_lay, vias_lay)
+        zip(mets_lay[: proc.metals - 1], mets_filler_lay, vias_lay)
     ):
         # this file's loop body is now disabled -- see below).
         met_no = index + metal_start_index
@@ -83,19 +85,20 @@ def run(
 
         # ------------------------------------------------------------------------------------------
         # Rule Mn.b
-        # Min. Metaln (drawing + filler) space or notch is 0.21 µm
+        # Min. Metaln (drawing + filler) space or notch is 0.21 µm (SG13CMOS5L: drawing only)
         # ------------------------------------------------------------------------------------------
         logger.info(f"Executing rule M{met_no}.b")
         mn_b_value = float(drc_rules["Mn_b"])
         mn_b_l = timed_space(
             logger=logger,
             rule_name=f"M{met_no}.b",
-            layer=met_lay.join(met_filler_lay),
+            layer=met_lay if proc.is_cmos5l else met_lay.join(met_filler_lay),
             value=mn_b_value,
         )
+        mn_b_scope = "" if proc.is_cmos5l else " (drawing + filler)"
         mn_b_l.output(
             f"M{met_no}.b",
-            f"5.17. M{met_no}.b: Min. Metal{met_no} (drawing + filler) space or notch: {mn_b_value} μm.",
+            f"5.17. M{met_no}.b: Min. Metal{met_no}{mn_b_scope} space or notch: {mn_b_value} μm.",
         )
         mn_b_l.forget()
         # ------------------------------------------------------------------------- end of rule Mn.b

@@ -15,10 +15,12 @@ rule_decks/
   maximal/                  the maximal rules (--maximal), one module per table, and their shared checks
   antenna.py  density.py    the antenna and density decks
   layers_def.py             every layer the rules use
+  process.py                what SG13G2 and SG13CMOS5L differ in (--process)
   table_runner.py           serial and parallel table runs (--table_jobs)
   run_support.py            what the tables share in one check process
   perf_logging.py  logging_utils.py   the log lines
   sg13g2_tech_default.json  the default rule values
+  sg13cmos5l_tech_default.json  the same for SG13CMOS5L
 testing/                    the checks, the regression and its test layouts
 docs/                       these pages and the pictures on the front page
 ```

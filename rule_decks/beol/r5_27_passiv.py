@@ -18,7 +18,13 @@ from __future__ import annotations
 
 import davinci
 
-from rule_decks.layers_def import edgeseal_drw, passiv_drw, topmetal2_drw
+from rule_decks import process
+from rule_decks.layers_def import (
+    edgeseal_drw,
+    passiv_drw,
+    topmetal1_drw,
+    topmetal2_drw,
+)
 
 
 def run(
@@ -59,19 +65,21 @@ def run(
     if not (PRECHECK_DRC):
         # ------------------------------------------------------------------------------------------
         # Rule Pas.c
-        # Min. TopMetal2 enclosure of Passiv is 2.10 um
+        # Min. TopMetal2 (SG13CMOS5L: TopMetal1) enclosure of Passiv is 2.10 um
         # ------------------------------------------------------------------------------------------
         logger.info("Executing rule Pas.c")
         pas_c_value = float(drc_rules["Pas_c"])
+        proc = process.current()
+        top_metal = topmetal1_drw if proc.is_cmos5l else topmetal2_drw
         pas_c_l1 = passiv_drw & edgeseal_drw.holes()
         pas_c_l2 = pas_c_l1.enclosed(
-            topmetal2_drw, pas_c_value, metric=davinci.euclidean
+            top_metal, pas_c_value, metric=davinci.euclidean
         ).polygons()
-        pas_c_l3 = pas_c_l1 - topmetal2_drw
+        pas_c_l3 = pas_c_l1 - top_metal
         pas_c_l = pas_c_l2.join(pas_c_l3)
         pas_c_l.output(
             "Pas.c",
-            f"5.27. Pas.c : Min. TopMetal2 enclosure of Passiv [Not checked outside of sealring (edge-seal-passive)] is {pas_c_value} um ",
+            f"5.27. Pas.c : Min. {proc.top_metal_text} enclosure of Passiv [Not checked outside of sealring (edge-seal-passive)] is {pas_c_value} um ",
         )
         pas_c_l1.forget()
         pas_c_l2.forget()

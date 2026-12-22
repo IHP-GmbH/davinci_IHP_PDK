@@ -104,6 +104,9 @@ jobs:
       - name: Device label case
         run: python testing/test_label_case.py
 
+      - name: Process selection
+        run: python testing/test_process.py
+
   # One name for branch protection to require, rather than one per job.
   style:
     name: Style
