@@ -50,9 +50,6 @@ pip install "davinci-drc-ihp @ git+https://github.com/IHP-GmbH/davinci_IHP_PDK@v
 Building the engine from source requires Git, Python 3.10+ with development headers, and a C++20 toolchain with zlib headers and OpenMP. Keep this order: PyPI's `davinci` is another project.
 Other routes (the engine's `install.sh`, a checkout): [docs/USAGE.md](docs/USAGE.md#install).
 
-> [!NOTE]
-> For private repositories, HTTPS requires a token with read access. To use your SSH key, set `GIT_SSH_COMMAND="ssh -l git"` in the environment and use `git+ssh://github.com/IHP-GmbH/davinci_IHP_PDK.git@v1.4.0` for the deck.
-
 ## First run
 
 ```bash

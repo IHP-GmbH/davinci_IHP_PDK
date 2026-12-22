@@ -15,8 +15,8 @@ Install a Davinci release in that range before installing the deck.
 
 | route | commands | what you need |
 |---|---|---|
-| **pip, from the git tags** (https) | `pip install "davinci @ git+https://github.com/IHP-GmbH/davinci@v1.4.0#subdirectory=python"`<br>`pip install "davinci-drc-ihp @ git+https://github.com/IHP-GmbH/davinci_IHP_PDK@v1.4.0"` | Git, Python 3.10+ with development headers, a C++20 toolchain with zlib headers and OpenMP, and, while the repositories are private, a GitHub token with read access (git asks for it) |
-| **pip, from the git tags** (ssh) | run `export GIT_SSH_COMMAND="ssh -l git"` and use the same pip commands with `git+ssh://github.com/IHP-GmbH/davinci.git@v1.4.0#subdirectory=python` and `git+ssh://github.com/IHP-GmbH/davinci_IHP_PDK.git@v1.4.0` | an ssh key that GitHub accepts for both repositories |
+| **pip, from the git tags** (https) | `pip install "davinci @ git+https://github.com/IHP-GmbH/davinci@v1.4.0#subdirectory=python"`<br>`pip install "davinci-drc-ihp @ git+https://github.com/IHP-GmbH/davinci_IHP_PDK@v1.4.0"` | Git, Python 3.10+ with development headers, and a C++20 toolchain with zlib headers and OpenMP |
+| **pip, from the git tags** (ssh) | run `export GIT_SSH_COMMAND="ssh -l git"` and use the same pip commands with `git+ssh://github.com/IHP-GmbH/davinci.git@v1.4.0#subdirectory=python` and `git+ssh://github.com/IHP-GmbH/davinci_IHP_PDK.git@v1.4.0` | an ssh key registered with GitHub |
 | **the engine's installers** | `git clone --branch v1.4.0 https://github.com/IHP-GmbH/davinci.git`<br>`git clone --branch v1.4.0 https://github.com/IHP-GmbH/davinci_IHP_PDK.git`<br>`cd davinci`<br>`./install.sh`<br>`./install_pdk.sh ../davinci_IHP_PDK`<br>`source ~/davinci/activate` | a checkout of both repositories; `install.sh` installs Davinci with Python into `~/davinci` (`~/davinci-env` when the clone is `~/davinci`; source that folder's `activate`), `install_pdk.sh` adds this deck |
 | **a checkout, into your environment** | `cd davinci_IHP_PDK && pip install .` | Davinci already installed in that environment |
 
