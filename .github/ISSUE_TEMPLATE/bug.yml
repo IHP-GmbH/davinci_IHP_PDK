@@ -1,0 +1,45 @@
+name: Bug report
+description: The deck crashed, refused a valid command line, or ended with an unexpected exit status.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. A security problem has its own form, "Security report" (see SECURITY.md).
+        For main or maximal rule differences, use the "Unexpected rule result" form.
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: The output of `davinci-drc-ihp --version` (or `python3 run_drc.py --version` in a checkout).
+      placeholder: "IHP SG13G2 DRC deck 1.4.0 -- Davinci 1.4.0 (supported: >=1.4.0, <2.0.0)"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: Operating system, Python version, and how you installed the deck (pip from the git tag, install_pdk.sh, pip install . in a checkout).
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command line
+      description: The exact command you ran.
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what you expected
+      description: The exit status (`echo $?`), and the end of the run's log (the `.log` files in the run folder).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: layout
+    attributes:
+      label: Layout
+      description: Can you share the layout, or a small cut of it that shows the problem? Attach it or say where it is public.

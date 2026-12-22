@@ -1,0 +1,128 @@
+# Lint the deck, check rule form and its self-tests, and check the rule inventory.
+# Dispatch and same-repository pull requests run on the shared runner.
+name: Style
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+# A newer run on the same ref makes the previous run pointless.
+concurrency:
+  group: style-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  flake8:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    name: flake8
+    runs-on: [self-hosted, linux, x64]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install flake8
+
+      # Config is .flake8 at the repository root. It says
+      # `extend-ignore = E501`, not `ignore` -- a bare `ignore` REPLACES
+      # flake8's defaults and turns W503 back on, which this deck breaks
+      # against throughout.
+      - name: flake8
+        run: flake8 .
+
+  # THE INVENTORY GATE. check_rule_style.py counts the rules that are
+  # switched off and the regression counts the rules that fail; NOTHING
+  # counted the rules that were never written, and a deck can be at zero
+  # disabled and zero failing while simply not having a rule at all.
+  # testing/rule_inventory.csv is the reviewed list of every rule the
+  # deck's defining document names -- parsed ONCE, committed, and never
+  # re-parsed here -- and this job fails on any of its rules with no live
+  # block in rule_decks/, and on any rule that is switched off. Failing
+  # rules are the DRC workflow's finding: it runs the regression and
+  # exits non-zero on one, so this job reads no run and says so. Stdlib
+  # only, seconds, and NO waiver list: a red run here is a list of rules
+  # to write, which is the point of it.
+  rule-inventory:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    name: rule inventory
+    runs-on: [self-hosted, linux, x64]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rule inventory
+        run: python testing/check_rule_inventory.py
+
+  rule-style:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    name: rule style
+    runs-on: [self-hosted, linux, x64]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # NO DEPENDENCIES. The checker is stdlib-only on purpose: a style
+      # gate that needs an install is a style gate people skip.
+      #
+      # --max-warnings is a RATCHET, not a waiver. The count is ZERO and
+      # the gate sits on its floor. Every live rule carries its banner (a
+      # `# Rule <id>` header and an `end of rule <id>` marker), and a rule
+      # added or un-fenced without one is an ERROR (E-RULE-HEADER,
+      # E-RULE-END), which fails this job whatever the ratchet says. The
+      # number here can fall and cannot rise; raising it needs a reason
+      # written down -- and a header that cannot name the rule without
+      # contradicting the upstream IHP deck belongs in
+      # testing/rule_style_waivers.json, not here.
+      - name: Rule-deck style
+        run: python testing/check_rule_style.py --max-warnings 0
+
+      # The gate's own tests, where the gate runs.
+      - name: Rule-deck style self-test
+        run: python testing/test_check_rule_style.py
+
+      # The runner's deprecated options stay accepted (stdlib only, no Davinci).
+      - name: Deprecated runner options
+        run: python testing/test_deprecated_options.py
+
+      - name: Package manifest and runner contracts
+        run: python testing/test_release_contracts.py
+
+      - name: Device label case
+        run: python testing/test_label_case.py
+
+  # One name for branch protection to require, rather than one per job.
+  style:
+    name: Style
+    # `always()` so a failed job still reports -- but never for a FORK PR
+    # (audit I04): the guard composes with it, and the runner stays
+    # closed to outside code.
+    if: >-
+      always() && (github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository)
+    needs: [flake8, rule-style, rule-inventory]
+    runs-on: [self-hosted, linux, x64]
+    steps:
+      - name: Verify every job succeeded
+        env:
+          LINT: ${{ needs.flake8.result }}
+          RULES: ${{ needs['rule-style'].result }}
+          INVENTORY: ${{ needs['rule-inventory'].result }}
+        run: |
+          echo "flake8: $LINT"
+          echo "rule style: $RULES"
+          echo "rule inventory: $INVENTORY"
+          [ "$LINT" = "success" ] && [ "$RULES" = "success" ] && [ "$INVENTORY" = "success" ]

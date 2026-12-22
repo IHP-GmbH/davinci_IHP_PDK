@@ -1,0 +1,152 @@
+# expectations for maximal_6_1_6_7_devices.gds, top cell maximal_6_1_6_7_devices; 6.1 npn, 6.2 Rsil, 6.3 Rppd, 6.4 Rhigh, 6.5 nmosi, 6.7 Schottky diode
+# coordinates in um, top-cell frame; format: testing/README.md (maximal rules)
+structure,rule,expect,x0,y0,x1,y1,note
+npn13G2.a_FAIL_LE0.895,-,EXTENT,0.000,0.000,5.200,5.695,"npn13G2, WE 0.07, LE 0.895, p.47-48"
+npn13G2.a_FAIL_LE0.895,npn13G2.a,FAIL,2.400,2.400,2.470,3.295,
+npn13G2.a_FAIL_LE0.905,-,EXTENT,15.200,0.000,20.400,5.705,"npn13G2, WE 0.07, LE 0.905, p.47-48"
+npn13G2.a_FAIL_LE0.905,npn13G2.a,FAIL,17.600,2.400,17.670,3.305,
+npn13G2.a_PASS_LE0.9,-,EXTENT,30.400,0.000,35.600,5.700,"npn13G2, WE 0.07, LE 0.9, p.47-48"
+npn13G2.a_PASS_LE0.9,npn13G2.a,PASS,30.400,0.000,35.600,5.700,
+npn13G2L.a_FAIL_LE0.995,-,EXTENT,45.600,0.000,50.800,5.795,"npn13G2L, WE 0.07, LE 0.995, p.47-48"
+npn13G2L.a_FAIL_LE0.995,npn13G2L.a,FAIL,48.000,2.400,48.070,3.395,
+npn13G2L.a_PASS_LE1.0,-,EXTENT,60.800,0.000,66.000,5.800,"npn13G2L, WE 0.07, LE 1.0, p.47-48"
+npn13G2L.a_PASS_LE1.0,npn13G2L.a,PASS,60.800,0.000,66.000,5.800,
+npn13G2L.b_FAIL_LE2.505,-,EXTENT,76.000,0.000,81.200,7.305,"npn13G2L, WE 0.07, LE 2.505, p.47-48"
+npn13G2L.b_FAIL_LE2.505,npn13G2L.b,FAIL,78.400,2.400,78.470,4.905,
+npn13G2L.b_PASS_LE2.5,-,EXTENT,91.200,0.000,96.400,7.300,"npn13G2L, WE 0.07, LE 2.5, p.47-48"
+npn13G2L.b_PASS_LE2.5,npn13G2L.b,PASS,91.200,0.000,96.400,7.300,
+npn13G2V.a_FAIL_LE0.995,-,EXTENT,106.400,0.000,111.600,5.795,"npn13G2V, WE 0.12, LE 0.995, p.47-48"
+npn13G2V.a_FAIL_LE0.995,npn13G2V.a,FAIL,108.800,2.400,108.920,3.395,
+npn13G2V.a_PASS_LE1.0,-,EXTENT,0.000,17.305,5.200,23.105,"npn13G2V, WE 0.12, LE 1.0, p.47-48"
+npn13G2V.a_PASS_LE1.0,npn13G2V.a,PASS,0.000,17.305,5.200,23.105,
+npn13G2V.b_FAIL_LE5.005,-,EXTENT,15.200,17.305,20.400,27.110,"npn13G2V, WE 0.12, LE 5.005, p.47-48"
+npn13G2V.b_FAIL_LE5.005,npn13G2V.b,FAIL,17.600,19.705,17.720,24.710,
+npn13G2V.b_PASS_LE5.0,-,EXTENT,30.400,17.305,35.600,27.105,"npn13G2V, WE 0.12, LE 5.0, p.47-48"
+npn13G2V.b_PASS_LE5.0,npn13G2V.b,PASS,30.400,17.305,35.600,27.105,
+Rsil.a_FAIL,-,EXTENT,45.600,17.305,46.455,19.525,"Rsil GatPoly 0.495 wide, p.50"
+Rsil.a_FAIL,Rsil.a,FAIL,45.780,17.915,46.275,18.915,
+Rsil.a_PASS,-,EXTENT,56.455,17.305,57.315,19.525,"Rsil GatPoly 0.5 wide, p.50"
+Rsil.a_PASS,Rsil.a,PASS,56.455,17.305,57.315,19.525,
+Rsil.b_FAIL,-,EXTENT,67.315,17.305,68.175,19.440,"RES 0.115 from the lower contact, p.50"
+Rsil.b_FAIL,Rsil.b,FAIL,67.665,17.715,67.825,17.830,
+Rsil.b_PASS,-,EXTENT,78.175,17.305,79.035,19.445,"RES 0.12 from the lower contact, p.50"
+Rsil.b_PASS,Rsil.b,PASS,78.175,17.305,79.035,19.445,
+Rsil.c_FAIL,-,EXTENT,89.035,17.305,89.895,19.525,"RES 0.005 short of the GatPoly's right edge (negative extension), p.50"
+Rsil.c_FAIL,Rsil.c,FAIL,89.710,17.915,89.715,18.915,
+Rsil.c_PASS,-,EXTENT,99.895,17.305,100.755,19.525,"RES flush with the GatPoly (extension 0), p.50"
+Rsil.c_PASS,Rsil.c,PASS,99.895,17.305,100.755,19.525,
+Rsil.c_PASS,Rsil.a,PASS,99.895,17.305,100.755,19.525,
+Rsil.c_PASS,Rsil.b,PASS,99.895,17.305,100.755,19.525,
+Rsil.c_PASS,Rsil.d,PASS,99.895,17.305,100.755,19.525,
+Rsil.c_PASS,Rsil.e,PASS,99.895,17.305,100.755,19.525,
+Rsil.c_PASS,Rsil.f,PASS,99.895,17.305,100.755,19.525,
+Rsil.c_PASS,pSD.m,PASS,99.895,17.305,100.755,19.525,
+Rsil.e_FAIL,-,EXTENT,110.755,17.305,111.610,19.525,"EXTBlock encloses the GatPoly by 0.175 on the right, p.50"
+Rsil.e_FAIL,Rsil.e,FAIL,111.435,17.485,111.610,19.345,
+Rsil.e_PASS,-,EXTENT,0.000,37.110,0.860,39.330,"EXTBlock encloses the GatPoly by 0.18 on the right, p.50"
+Rsil.e_PASS,Rsil.e,PASS,0.000,37.110,0.860,39.330,
+Rsil.f_FAIL,-,EXTENT,10.860,37.110,11.720,38.825,"RES 0.495 long, p.50"
+Rsil.f_FAIL,Rsil.f,FAIL,11.040,37.720,11.540,38.215,
+Rsil.f_PASS,-,EXTENT,21.720,37.110,22.580,38.830,"RES 0.5 long, p.50"
+Rsil.f_PASS,Rsil.f,PASS,21.720,37.110,22.580,38.830,
+Rppd.a_FAIL,-,EXTENT,32.580,37.110,33.475,39.330,"Rppd GatPoly 0.495 wide, p.51"
+Rppd.a_FAIL,EXTB.c,MAY,32.580,37.110,33.475,39.330,the Rppd's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rppd.a_FAIL,Rppd.a,FAIL,32.780,37.720,33.275,38.720,
+Rppd.a_PASS,-,EXTENT,43.475,37.110,44.375,39.330,"Rppd GatPoly 0.5 wide, p.51"
+Rppd.a_PASS,EXTB.c,MAY,43.475,37.110,44.375,39.330,the Rppd's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rppd.a_PASS,Rppd.a,PASS,43.475,37.110,44.375,39.330,
+Rppd.c_FAIL_min,-,EXTENT,54.375,37.110,55.275,39.325,"Rppd: SalBlock 0.195 from the lower contact (min and max 0.20), p.51"
+Rppd.c_FAIL_min,EXTB.c,MAY,54.375,37.110,55.275,39.325,the Rppd's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rppd.c_FAIL_min,Rppd.c,FAIL,54.745,37.520,54.905,37.715,
+Rppd.c_FAIL_min,Sal.e,FAIL,54.745,37.520,54.905,37.715,
+Rppd.c_FAIL_max,-,EXTENT,65.275,37.110,66.175,39.335,"Rppd: SalBlock 0.205 from the lower contact (min and max 0.20), p.51"
+Rppd.c_FAIL_max,EXTB.c,MAY,65.275,37.110,66.175,39.335,the Rppd's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rppd.c_FAIL_max,Rppd.c,FAIL,65.645,37.520,65.805,37.725,
+Rppd.c_PASS,-,EXTENT,76.175,37.110,77.075,39.330,"Rppd: SalBlock 0.2 from the lower contact (min and max 0.20), p.51"
+Rppd.c_PASS,EXTB.c,MAY,76.175,37.110,77.075,39.330,the Rppd's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rppd.c_PASS,Rppd.c,PASS,76.175,37.110,77.075,39.330,
+Rppd.c_PASS,Sal.e,PASS,76.175,37.110,77.075,39.330,
+Rppd.e_FAIL,-,EXTENT,87.075,37.110,87.975,38.825,"Rppd: SalBlock 0.495 long, p.51"
+Rppd.e_FAIL,EXTB.c,MAY,87.075,37.110,87.975,38.825,the Rppd's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rppd.e_FAIL,Rppd.e,FAIL,87.075,37.720,87.975,38.215,
+Rppd.e_PASS,-,EXTENT,97.975,37.110,98.875,38.830,"Rppd: SalBlock 0.5 long, p.51"
+Rppd.e_PASS,EXTB.c,MAY,97.975,37.110,98.875,38.830,the Rppd's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rppd.e_PASS,Rppd.e,PASS,97.975,37.110,98.875,38.830,
+Rppd.b_FAIL,-,EXTENT,108.875,37.110,109.775,39.330,"Rppd: pSD encloses the GatPoly by 0.175 on the right, p.51"
+Rppd.b_FAIL,EXTB.c,MAY,108.875,37.110,109.775,39.330,the Rppd's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rppd.b_FAIL,Rppd.b,FAIL,109.575,37.290,109.750,39.150,
+Rppd.b_FAIL,pSD.n,FAIL,109.575,37.290,109.750,39.150,
+Rppd.b_PASS,-,EXTENT,0.000,49.335,0.900,51.555,"Rppd: pSD encloses the GatPoly by 0.18 on the right, p.51"
+Rppd.b_PASS,EXTB.c,MAY,0.000,49.335,0.900,51.555,the Rppd's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rppd.b_PASS,Rppd.b,PASS,0.000,49.335,0.900,51.555,
+Rppd.b_PASS,pSD.n,PASS,0.000,49.335,0.900,51.555,
+Rhi.a_FAIL,-,EXTENT,10.900,49.335,11.795,51.555,"Rhigh GatPoly 0.495 wide, p.52"
+Rhi.a_FAIL,EXTB.c,MAY,10.900,49.335,11.795,51.555,the Rhigh's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rhi.a_FAIL,Rhi.a,FAIL,11.100,49.945,11.595,50.945,
+Rhi.a_PASS,-,EXTENT,21.795,49.335,22.695,51.555,"Rhigh GatPoly 0.5 wide, p.52"
+Rhi.a_PASS,EXTB.c,MAY,21.795,49.335,22.695,51.555,the Rhigh's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rhi.a_PASS,Rhi.a,PASS,21.795,49.335,22.695,51.555,
+Rhi.d_FAIL_min,-,EXTENT,32.695,49.335,33.595,51.550,"Rhigh: SalBlock 0.195 from the lower contact (min and max 0.20), p.52"
+Rhi.d_FAIL_min,EXTB.c,MAY,32.695,49.335,33.595,51.550,the Rhigh's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rhi.d_FAIL_min,Rhi.d,FAIL,33.065,49.745,33.225,49.940,
+Rhi.d_FAIL_min,Sal.e,FAIL,33.065,49.745,33.225,49.940,
+Rhi.d_FAIL_max,-,EXTENT,43.595,49.335,44.495,51.560,"Rhigh: SalBlock 0.205 from the lower contact (min and max 0.20), p.52"
+Rhi.d_FAIL_max,EXTB.c,MAY,43.595,49.335,44.495,51.560,the Rhigh's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rhi.d_FAIL_max,Rhi.d,FAIL,43.965,49.745,44.125,49.950,
+Rhi.d_PASS,-,EXTENT,54.495,49.335,55.395,51.555,"Rhigh: SalBlock 0.2 from the lower contact (min and max 0.20), p.52"
+Rhi.d_PASS,EXTB.c,MAY,54.495,49.335,55.395,51.555,the Rhigh's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rhi.d_PASS,Rhi.d,PASS,54.495,49.335,55.395,51.555,
+Rhi.d_PASS,Sal.e,PASS,54.495,49.335,55.395,51.555,
+Rhi.f_FAIL,-,EXTENT,65.395,49.335,66.295,51.050,"Rhigh: SalBlock 0.495 long, p.52"
+Rhi.f_FAIL,EXTB.c,MAY,65.395,49.335,66.295,51.050,the Rhigh's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rhi.f_FAIL,Rhi.f,FAIL,65.395,49.945,66.295,50.440,
+Rhi.f_PASS,-,EXTENT,76.295,49.335,77.195,51.055,"Rhigh: SalBlock 0.5 long, p.52"
+Rhi.f_PASS,EXTB.c,MAY,76.295,49.335,77.195,51.055,the Rhigh's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rhi.f_PASS,Rhi.f,PASS,76.295,49.335,77.195,51.055,
+Rhi.c_FAIL,-,EXTENT,87.195,49.335,88.095,51.555,"Rhigh: pSD and nSD enclose the GatPoly by 0.175 on the right, p.52"
+Rhi.c_FAIL,EXTB.c,MAY,87.195,49.335,88.095,51.555,the Rhigh's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rhi.c_FAIL,Rhi.c,FAIL,87.895,49.515,88.070,51.375,
+Rhi.c_PASS,-,EXTENT,98.095,49.335,98.995,51.555,"Rhigh: pSD and nSD enclose the GatPoly by 0.18 on the right, p.52"
+Rhi.c_PASS,EXTB.c,MAY,98.095,49.335,98.995,51.555,the Rhigh's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rhi.c_PASS,Rhi.c,PASS,98.095,49.335,98.995,51.555,
+Rhi.c_PASS,Rhi.b,PASS,98.095,49.335,98.995,51.555,
+Rhi.b_FAIL_not_identical,-,EXTENT,108.995,49.335,109.895,51.555,"Rhigh: nSD 0.005 wider than the pSD on the right, p.52"
+Rhi.b_FAIL_not_identical,EXTB.c,MAY,108.995,49.335,109.895,51.555,the Rhigh's pSD and EXTBlock coincide by design (Fig. 6.4 / 6.5)
+Rhi.b_FAIL_not_identical,Rhi.b,FAIL,109.875,49.515,109.880,51.375,
+Rhi.b_FAIL_lone_nSD,-,EXTENT,0.000,61.560,1.000,62.560,"nSD:drawing outside any Rhigh (Note 1: only permitted within Rhigh), p.52"
+Rhi.b_FAIL_lone_nSD,Rhi.b,FAIL,0.000,61.560,1.000,62.560,
+nmosi_PASS_all,-,EXTENT,11.000,61.560,17.400,65.560,"isolated NMOS at every value: s 0.5, nBuLay 1.3, band 0.62, SalBlock over it, p.53"
+nmosi_PASS_all,nmosi.b,PASS,11.000,61.560,17.400,65.560,
+nmosi_PASS_all,nmosi.c,PASS,11.000,61.560,17.400,65.560,
+nmosi_PASS_all,nmosi.d,PASS,11.000,61.560,17.400,65.560,
+nmosi_PASS_all,nmosi.f,PASS,11.000,61.560,17.400,65.560,
+nmosi_PASS_all,nmosi.g,PASS,11.000,61.560,17.400,65.560,
+nmosi.b_FAIL,-,EXTENT,27.400,61.560,33.800,65.560,"nBuLay encloses the Iso-PWell-Activ by 1.235, p.53"
+nmosi.b_FAIL,nmosi.b,FAIL,27.865,62.025,33.335,65.095,
+nmosi.b_PASS,-,EXTENT,43.800,61.560,50.200,65.560,"nBuLay encloses the Iso-PWell-Activ by 1.24, p.53"
+nmosi.b_PASS,nmosi.b,PASS,43.800,61.560,50.200,65.560,
+nmosi.c_FAIL,-,EXTENT,60.200,61.560,66.370,65.330,"NWell 0.385 from the Iso-PWell-Activ, p.53"
+nmosi.c_FAIL,nmosi.c,FAIL,61.400,62.760,65.170,64.130,
+nmosi.c_PASS,-,EXTENT,76.370,61.560,82.550,65.340,"NWell 0.39 from the Iso-PWell-Activ, p.53"
+nmosi.c_PASS,nmosi.c,PASS,76.370,61.560,82.550,65.340,
+nmosi.d_FAIL,-,EXTENT,92.550,61.560,99.210,65.820,"NWell AND nBuLay ring 0.615 wide (s 0.63, nBuLay 1.245), p.53"
+nmosi.d_FAIL,nmosi.d,FAIL,93.135,62.145,98.625,65.235,
+nmosi.d_PASS,-,EXTENT,109.210,61.560,115.850,65.800,"NWell AND nBuLay ring 0.62 wide (s 0.62, nBuLay 1.24), p.53"
+nmosi.d_PASS,nmosi.d,PASS,109.210,61.560,115.850,65.800,
+nmosi.f_FAIL,-,EXTENT,0.000,75.820,6.400,79.820,"nSD:block 0.615 wide between the N+ part and the ptap, p.53"
+nmosi.f_FAIL,nmosi.f,FAIL,2.900,77.520,3.515,78.120,
+nmosi.f_PASS,-,EXTENT,16.400,75.820,22.800,79.820,"nSD:block 0.62 wide between the N+ part and the ptap, p.53"
+nmosi.f_PASS,nmosi.f,PASS,16.400,75.820,22.800,79.820,
+nmosi.g_FAIL,-,EXTENT,32.800,75.820,39.200,79.820,"SalBlock overlaps the nSD:block over Activ by 0.145, p.53 / Fig. 4.1"
+nmosi.g_FAIL,nmosi.g,FAIL,35.700,77.520,35.845,78.120,
+nmosi.g_PASS,-,EXTENT,49.200,75.820,55.600,79.820,"SalBlock overlaps the nSD:block over Activ by 0.15, p.53 / Fig. 4.1"
+nmosi.g_PASS,nmosi.g,PASS,49.200,75.820,55.600,79.820,
+Sdiod.a_FAIL_min,-,EXTENT,65.600,75.820,68.900,79.820,"schottky_nbl1, PWell:block encloses the ContBar by 0.245 on the left, p.55"
+Sdiod.a_FAIL_min,nSDB.e,MAY,65.600,75.820,68.900,79.820,"nSD:block encloses the ContBar by design (Sdiod.b, p.55) although nSDB.e Note 1 (p.30) forbids the overlap and 6.7 does not exempt it"
+Sdiod.a_FAIL_min,Sdiod.a,FAIL,66.855,77.320,67.100,78.320,
+Sdiod.a_FAIL_max,-,EXTENT,78.900,75.820,82.200,79.820,"schottky_nbl1, PWell:block encloses the ContBar by 0.255 on the left, p.55"
+Sdiod.a_FAIL_max,nSDB.e,MAY,78.900,75.820,82.200,79.820,"nSD:block encloses the ContBar by design (Sdiod.b, p.55) although nSDB.e Note 1 (p.30) forbids the overlap and 6.7 does not exempt it"
+Sdiod.a_FAIL_max,Sdiod.a,FAIL,80.145,77.320,80.400,78.320,
+Sdiod.a_PASS,-,EXTENT,92.200,75.820,95.500,79.820,"schottky_nbl1, PWell:block encloses the ContBar by 0.25 on the left, p.55"
+Sdiod.a_PASS,nSDB.e,MAY,92.200,75.820,95.500,79.820,"nSD:block encloses the ContBar by design (Sdiod.b, p.55) although nSDB.e Note 1 (p.30) forbids the overlap and 6.7 does not exempt it"
+Sdiod.a_PASS,Sdiod.a,PASS,92.200,75.820,95.500,79.820,

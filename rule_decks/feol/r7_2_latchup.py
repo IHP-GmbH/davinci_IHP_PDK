@@ -1,0 +1,54 @@
+# =========================================================================================
+# Copyright 2025 IHP PDK Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# =========================================================================================
+
+from __future__ import annotations
+
+from davinci import octagon_limit
+
+
+def run(
+    *,
+    PRECHECK_DRC,
+    drc_rules,
+    logger,
+    nact_fet,
+    ptap,
+) -> None:
+    # ==============================================================================================
+    # 7.2 Latch-up
+    # ==============================================================================================
+    logger.info("Starting 7.2 Latch-up table")
+    # Latch-up derivations
+    if not (PRECHECK_DRC):
+        # ------------------------------------------------------------------------------------------
+        # Rule LU.b
+        # Max. space from any portion of N+Activ inside PWell to an pSD-PWell tie is 20.00 um
+        # ------------------------------------------------------------------------------------------
+        logger.info("Executing rule LU.b")
+        # sizing of ptap in rule LU.b
+        lu_b_value = float(drc_rules["LU_b"])
+        lu_b_ptap_sized = ptap
+        sz = 0.0
+        while sz < lu_b_value:
+            lu_b_ptap_sized = lu_b_ptap_sized.sized(0.5, octagon_limit)
+            sz = sz + 0.5
+        lu_b = nact_fet - lu_b_ptap_sized
+        lu_b.output(
+            "LU.b",
+            f"7.2. LU.b : Max. space from any portion of N+Activ inside PWell to an pSD-PWell tie is {lu_b_value} um",
+        )
+        lu_b.forget()
+        # ------------------------------------------------------------------------- end of rule LU.b

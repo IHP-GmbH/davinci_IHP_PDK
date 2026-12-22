@@ -1,0 +1,84 @@
+# expectations for maximal_5_1_5_4_wells.gds, top cell maximal_5_1_5_4_wells; 5.1 NWell, 5.2 PWell:block, 5.3 nBuLay, 5.4 nBuLay:block, 8.1.1 NW.d1 in DigiBnd
+# coordinates in um, top-cell frame; format: testing/README.md (maximal rules)
+structure,rule,expect,x0,y0,x1,y1,note
+NW.a_FAIL_width,-,EXTENT,0.000,0.000,0.615,2.000,"NWell 0.615 wide, p.18"
+NW.a_FAIL_width,NW.a,FAIL,0.000,0.000,0.615,2.000,
+NW.a_PASS_width,-,EXTENT,12.615,0.000,13.235,2.000,"NWell 0.62 wide, p.18"
+NW.a_PASS_width,NW.a,PASS,12.615,0.000,13.235,2.000,
+NW.a_FAIL_neck,-,EXTENT,25.235,0.000,29.235,1.500,"two NWell pads joined by a 0.615 neck, p.18"
+NW.a_FAIL_neck,NW.a,FAIL,26.735,0.500,27.735,1.115,
+NW.a_PASS_neck,-,EXTENT,41.235,0.000,45.235,1.500,"two NWell pads joined by a 0.62 neck, p.18"
+NW.a_PASS_neck,NW.a,PASS,41.235,0.000,45.235,1.500,
+NW.d1_FAIL,-,EXTENT,57.235,0.000,61.250,2.000,"N+Activ in TGO 0.615 from NWell, p.18"
+NW.d1_FAIL,NW.d1,FAIL,59.235,0.500,59.850,1.500,
+NW.d1_PASS,-,EXTENT,73.250,0.000,77.270,2.000,"N+Activ in TGO 0.62 from NWell, p.18"
+NW.d1_PASS,NW.d1,PASS,73.250,0.000,77.270,2.000,
+NW.d1_PASS_noTGO,-,EXTENT,89.270,0.000,92.885,2.000,"N+Activ NOT in TGO 0.615 from NWell: NW.d (0.31) applies, not NW.d1, p.18"
+NW.d1_PASS_noTGO,NW.d1,PASS,89.270,0.000,92.885,2.000,
+NW.d1_PASS_internal,-,EXTENT,104.885,0.000,107.485,2.600,"NWell tie inside NWell, in TGO: not 'external', p.18"
+NW.d1_PASS_internal,NW.d1,PASS,104.885,0.000,107.485,2.600,
+NW.d1.dig_FAIL,-,EXTENT,0.000,14.600,5.705,18.600,"in DigiBnd, N+Activ in TGO 0.305 from NWell, p.71"
+NW.d1.dig_FAIL,NW.d1.dig,FAIL,3.000,16.100,3.305,17.100,
+NW.d1.dig_FAIL,NW.d1,MAY,0.000,14.600,5.705,18.600,"DigiBnd replaces NW.d1 by NW.d1.dig (p.71); tolerated here, decided by NW.d1.dig_PASS_0.40"
+NW.d1.dig_PASS,-,EXTENT,17.705,14.600,23.415,18.600,"in DigiBnd, 0.31, p.71"
+NW.d1.dig_PASS,NW.d1.dig,PASS,17.705,14.600,23.415,18.600,
+NW.d1.dig_PASS,NW.d1,MAY,17.705,14.600,23.415,18.600,DigiBnd replaces NW.d1 by NW.d1.dig (p.71); decided by NW.d1.dig_PASS_0.40
+NW.d1.dig_PASS_0.40,-,EXTENT,35.415,14.600,41.215,18.600,"in DigiBnd, 0.40: legal by NW.d1.dig, and NW.d1 (0.62) is replaced inside DigiBnd, p.71"
+NW.d1.dig_PASS_0.40,NW.d1.dig,PASS,35.415,14.600,41.215,18.600,
+NW.d1.dig_PASS_0.40,NW.d1,PASS,35.415,14.600,41.215,18.600,
+NW.d1.dig_PASS_outside,-,EXTENT,53.215,14.600,56.920,16.600,"NOT in DigiBnd, 0.305: NW.d1 applies, not NW.d1.dig, p.71"
+NW.d1.dig_PASS_outside,NW.d1.dig,PASS,53.215,14.600,56.920,16.600,
+NW.d1.dig_PASS_outside,NW.d1,FAIL,55.215,15.100,55.520,16.100,
+NW.f_FAIL,-,EXTENT,68.920,14.600,71.855,16.600,"substrate tie 0.235 from NWell, p.18"
+NW.f_FAIL,NW.f,FAIL,70.920,15.300,71.155,15.900,
+NW.f_PASS,-,EXTENT,83.855,14.600,86.795,16.600,"substrate tie 0.24 from NWell, p.18"
+NW.f_PASS,NW.f,PASS,83.855,14.600,86.795,16.600,
+NW.f_PASS_TGO,-,EXTENT,98.795,14.600,102.030,16.600,"substrate tie 0.235 from NWell in TGO (NW.f1 applies), p.18"
+NW.f_PASS_TGO,NW.f,PASS,98.795,14.600,102.030,16.600,
+PWB.a_FAIL_width,-,EXTENT,114.030,14.600,114.645,16.600,"PWell.block 0.615 wide, p.20"
+PWB.a_FAIL_width,PWB.a,FAIL,114.030,14.600,114.645,16.600,
+PWB.a_PASS_width,-,EXTENT,0.000,30.600,0.620,32.600,"PWell.block 0.62 wide, p.20"
+PWB.a_PASS_width,PWB.a,PASS,0.000,30.600,0.620,32.600,
+PWB.b_FAIL_space,-,EXTENT,12.620,30.600,15.235,32.600,"PWell.block to PWell.block 0.615, p.20"
+PWB.b_FAIL_space,PWB.b,FAIL,13.620,30.600,14.235,32.600,
+PWB.b_PASS_space,-,EXTENT,27.235,30.600,29.855,32.600,"PWell.block to PWell.block 0.62, p.20"
+PWB.b_PASS_space,PWB.b,PASS,27.235,30.600,29.855,32.600,
+PWB.b_FAIL_notch,-,EXTENT,41.855,30.600,44.470,32.600,"PWell.block notch 0.615, p.20"
+PWB.b_FAIL_notch,PWB.b,FAIL,42.855,31.600,43.470,32.600,
+PWB.b_PASS_notch,-,EXTENT,56.470,30.600,59.090,32.600,"PWell.block notch 0.62, p.20"
+PWB.b_PASS_notch,PWB.b,PASS,56.470,30.600,59.090,32.600,
+PWB.c_FAIL_space,-,EXTENT,71.090,30.600,74.705,32.100,"PWell.block to NWell 0.615, p.20"
+PWB.c_FAIL_space,PWB.c,FAIL,72.590,30.600,73.205,32.100,
+PWB.c_PASS_space,-,EXTENT,86.705,30.600,90.325,32.100,"PWell.block to NWell 0.62, p.20"
+PWB.c_PASS_space,PWB.c,PASS,86.705,30.600,90.325,32.100,
+PWB.c_PASS_overlap,-,EXTENT,102.325,30.600,104.825,32.100,"PWell:block overlapping NWell: allowed by PWB.d, p.20"
+PWB.c_PASS_overlap,PWB.c,PASS,102.325,30.600,104.825,32.100,
+PWB.c_PASS_abut,-,EXTENT,116.825,30.600,119.825,32.100,"PWell:block abutting NWell (space 0, the limit of the PWB.d overlap), p.20"
+PWB.c_PASS_abut,PWB.c,PASS,116.825,30.600,119.825,32.100,
+NBL.a_FAIL_width,-,EXTENT,0.000,44.600,0.995,47.600,"nBuLay 0.995 wide, p.21"
+NBL.a_FAIL_width,NBL.a,FAIL,0.000,44.600,0.995,47.600,
+NBL.a_PASS_width,-,EXTENT,12.995,44.600,13.995,47.600,"nBuLay 1.0 wide, p.21"
+NBL.a_PASS_width,NBL.a,PASS,12.995,44.600,13.995,47.600,
+NBLB.a_FAIL,-,EXTENT,25.995,44.600,29.490,49.600,"nBuLay:block 1.495 wide in nBuLay, p.22"
+NBLB.a_FAIL,NBLB.a,FAIL,26.995,45.600,28.490,48.600,
+NBLB.a_PASS,-,EXTENT,41.490,44.600,44.990,49.600,"nBuLay:block 1.5 wide in nBuLay, p.22"
+NBLB.a_PASS,NBLB.a,PASS,41.490,44.600,44.990,49.600,
+NBLB.b_FAIL_space,-,EXTENT,56.990,44.600,62.985,49.600,"two nBuLay:block 0.995 apart in nBuLay, p.22"
+NBLB.b_FAIL_space,NBLB.b,FAIL,59.490,45.600,60.485,48.600,
+NBLB.b_FAIL_space,NBL.a,MAY,56.990,44.600,62.985,49.600,the nBuLay strip between the blocks is 0.995
+NBLB.b_FAIL_notch,-,EXTENT,74.985,44.600,80.980,50.600,"nBuLay:block U with a 0.995 notch in nBuLay, p.22"
+NBLB.b_FAIL_notch,NBLB.b,FAIL,77.485,47.100,78.480,49.600,
+NBLB.b_FAIL_notch,NBL.a,MAY,74.985,44.600,80.980,50.600,the nBuLay in the notch is 0.995 wide
+NBLB.b_PASS_space,-,EXTENT,92.980,44.600,98.980,49.600,"two nBuLay:block 1.0 apart in nBuLay, p.22"
+NBLB.b_PASS_space,NBLB.b,PASS,92.980,44.600,98.980,49.600,
+NBLB.b_PASS_notch,-,EXTENT,110.980,44.600,116.980,50.600,"nBuLay:block U with a 1.0 notch in nBuLay, p.22"
+NBLB.b_PASS_notch,NBLB.b,PASS,110.980,44.600,116.980,50.600,
+NBLB.c_FAIL,-,EXTENT,0.000,62.600,3.995,66.600,"nBuLay encloses nBuLay:block by 0.995 on the left, p.22"
+NBLB.c_FAIL,NBLB.c,FAIL,0.000,63.600,0.995,65.600,
+NBLB.c_FAIL,NBL.a,MAY,0.000,62.600,3.995,66.600,the nBuLay left of the block is 0.995 wide
+NBLB.c_PASS,-,EXTENT,15.995,62.600,19.995,66.600,"nBuLay encloses nBuLay:block by 1.0 on the left, p.22"
+NBLB.c_PASS,NBLB.c,PASS,15.995,62.600,19.995,66.600,
+NBLB.d_FAIL,-,EXTENT,31.995,62.600,38.490,66.600,"nBuLay:block 1.495 from an unrelated nBuLay, p.22"
+NBLB.d_FAIL,NBLB.d,FAIL,34.995,63.600,36.490,65.600,
+NBLB.d_PASS,-,EXTENT,50.490,62.600,56.990,66.600,"nBuLay:block 1.5 from an unrelated nBuLay, p.22"
+NBLB.d_PASS,NBLB.d,PASS,50.490,62.600,56.990,66.600,

@@ -1,0 +1,93 @@
+# expectations for maximal_5_5_5_9_activ_gate.gds, top cell maximal_5_5_5_9_activ_gate; 5.5 Activ, 5.6 Activ:filler, 5.7 ThickGateOx, 5.8 GatPoly, 5.9 GatPoly:filler
+# coordinates in um, top-cell frame; format: testing/README.md (maximal rules)
+structure,rule,expect,x0,y0,x1,y1,note
+Act.d_FAIL_area,-,EXTENT,0.000,0.000,0.200,0.605,"Activ 0.2 x 0.605, 0.121 / 0.122 um2, p.23"
+Act.d_FAIL_area,Act.d,FAIL,0.000,0.000,0.200,0.605,
+Act.d_PASS_area,-,EXTENT,10.200,0.000,10.400,0.610,"Activ 0.2 x 0.61, 0.121 / 0.122 um2, p.23"
+Act.d_PASS_area,Act.d,PASS,10.200,0.000,10.400,0.610,
+Act.e_FAIL_hole,-,EXTENT,20.400,0.000,21.380,0.990,"Activ hole 0.38 x 0.39, 0.1482 / 0.150 um2, p.23"
+Act.e_FAIL_hole,Act.e,FAIL,20.700,0.300,21.080,0.690,
+Act.e_PASS_hole,-,EXTENT,31.380,0.000,32.280,1.100,"Activ hole 0.3 x 0.5, 0.1482 / 0.150 um2, p.23"
+Act.e_PASS_hole,Act.e,PASS,31.380,0.000,32.280,1.100,
+AFil.a_FAIL_width,-,EXTENT,42.280,0.000,47.285,8.000,"Activ.filler 5.005 wide, p.24"
+AFil.a_FAIL_width,AFil.a,FAIL,42.280,0.000,47.285,8.000,
+AFil.a_PASS_width,-,EXTENT,57.285,0.000,62.285,8.000,"Activ.filler 5.0 wide, p.24"
+AFil.a_PASS_width,AFil.a,PASS,57.285,0.000,62.285,8.000,
+AFil.a1_FAIL_width,-,EXTENT,72.285,0.000,73.280,3.000,"Activ.filler 0.995 wide, p.24"
+AFil.a1_FAIL_width,AFil.a1,FAIL,72.285,0.000,73.280,3.000,
+AFil.a1_PASS_width,-,EXTENT,83.280,0.000,84.280,3.000,"Activ.filler 1.0 wide, p.24"
+AFil.a1_PASS_width,AFil.a1,PASS,83.280,0.000,84.280,3.000,
+AFil.b_FAIL_space,-,EXTENT,94.280,0.000,96.695,3.000,"Activ.filler to Activ.filler 0.415, p.24"
+AFil.b_FAIL_space,AFil.b,FAIL,95.280,0.000,95.695,3.000,
+AFil.b_PASS_space,-,EXTENT,106.695,0.000,109.115,3.000,"Activ.filler to Activ.filler 0.42, p.24"
+AFil.b_PASS_space,AFil.b,PASS,106.695,0.000,109.115,3.000,
+TGO.a_FAIL,-,EXTENT,0.000,18.000,1.565,19.600,"TGO extends 0.265 over Activ on the right, p.25"
+TGO.a_FAIL,TGO.a,FAIL,1.300,18.300,1.565,19.300,
+TGO.a_PASS,-,EXTENT,11.565,18.000,13.135,19.600,"TGO extends 0.27 over Activ on the right, p.25"
+TGO.a_PASS,TGO.a,PASS,11.565,18.000,13.135,19.600,
+TGO.b_FAIL_space,-,EXTENT,23.135,18.000,26.400,20.000,"ThickGateOx to Activ 0.265, p.25"
+TGO.b_FAIL_space,TGO.b,FAIL,25.135,18.000,25.400,20.000,
+TGO.b_PASS_space,-,EXTENT,36.400,18.000,39.670,20.000,"ThickGateOx to Activ 0.27, p.25"
+TGO.b_PASS_space,TGO.b,PASS,36.400,18.000,39.670,20.000,
+TGO.cd_PASS_cross,-,EXTENT,49.670,18.000,52.230,19.800,"Fig. 5.7: c = d = 0.34, Activ crossing the TGO edge, p.25"
+TGO.cd_PASS_cross,TGO.c,PASS,49.670,18.000,52.230,19.800,
+TGO.cd_PASS_cross,TGO.d,PASS,49.670,18.000,52.230,19.800,
+TGO.cd_PASS_cross,TGO.a,PASS,49.670,18.000,52.230,19.800,
+TGO.cd_PASS_cross,TGO.b,PASS,49.670,18.000,52.230,19.800,
+TGO.c_FAIL,-,EXTENT,62.230,18.000,64.845,19.800,"Fig. 5.7: c = 0.335, p.25"
+TGO.c_FAIL,TGO.c,FAIL,63.260,18.400,63.595,19.400,
+TGO.d_FAIL,-,EXTENT,74.845,18.000,77.460,19.800,"Fig. 5.7: d = 0.335, p.25"
+TGO.d_FAIL,TGO.d,FAIL,75.475,18.400,75.810,19.400,
+TGO.e_FAIL_space,-,EXTENT,87.460,18.000,90.315,20.000,"ThickGateOx to ThickGateOx 0.855, p.25"
+TGO.e_FAIL_space,TGO.e,FAIL,88.460,18.000,89.315,20.000,
+TGO.e_PASS_space,-,EXTENT,100.315,18.000,103.175,20.000,"ThickGateOx to ThickGateOx 0.86, p.25"
+TGO.e_PASS_space,TGO.e,PASS,100.315,18.000,103.175,20.000,
+Gat.a3_FAIL,-,EXTENT,113.175,18.000,115.420,19.800,"3.3 V NFET (in TGO), L = 0.445, p.26"
+Gat.a3_FAIL,Gat.a3,FAIL,114.075,18.400,114.520,19.400,
+Gat.a3_PASS,-,EXTENT,0.000,30.000,2.250,31.800,"3.3 V NFET (in TGO), L = 0.45, p.26"
+Gat.a3_PASS,Gat.a3,PASS,0.000,30.000,2.250,31.800,
+Gat.a4_FAIL,-,EXTENT,12.250,30.000,16.445,32.400,"3.3 V PFET (in TGO), L = 0.395, p.26"
+Gat.a4_FAIL,Gat.a4,FAIL,13.450,30.700,13.845,31.700,
+Gat.a4_PASS,-,EXTENT,26.445,30.000,30.645,32.400,"3.3 V PFET (in TGO), L = 0.4, p.26"
+Gat.a4_PASS,Gat.a4,PASS,26.445,30.000,30.645,32.400,
+Gat.a4_PASS,Gat.a3,PASS,26.445,30.000,30.645,32.400,
+Gat.b1_FAIL,-,EXTENT,40.645,30.000,43.590,31.800,"two gates 0.245 apart on one Activ (3.3 V, in TGO), p.26"
+Gat.b1_FAIL,Gat.b1,FAIL,41.995,30.400,42.240,31.400,
+Gat.b1_PASS,-,EXTENT,53.590,30.000,56.540,31.800,"two gates 0.25 apart on one Activ (3.3 V, in TGO), p.26"
+Gat.b1_PASS,Gat.b1,PASS,53.590,30.000,56.540,31.800,
+Gat.b1_PASS_1V2,-,EXTENT,66.540,30.000,68.685,31.400,"two gates 0.245 apart on one Activ (1.2 V), p.26"
+Gat.b1_PASS_1V2,Gat.b1,PASS,66.540,30.000,68.685,31.400,
+Gat.c_FAIL,-,EXTENT,78.685,30.000,79.885,31.375,"NFET, top end cap 0.175, p.26"
+Gat.c_FAIL,Gat.c,FAIL,79.185,31.200,79.385,31.375,
+Gat.c_PASS,-,EXTENT,89.885,30.000,91.085,31.380,"NFET, top end cap 0.18, p.26"
+Gat.c_PASS,Gat.c,PASS,89.885,30.000,91.085,31.380,
+Gat.e_FAIL_area,-,EXTENT,101.085,30.000,101.285,30.445,"GatPoly 0.2 x 0.445, 0.089 / 0.090 um2, p.26"
+Gat.e_FAIL_area,Gat.e,FAIL,101.085,30.000,101.285,30.445,
+Gat.e_PASS_area,-,EXTENT,111.285,30.000,111.485,30.450,"GatPoly 0.2 x 0.45, 0.089 / 0.090 um2, p.26"
+Gat.e_PASS_area,Gat.e,PASS,111.285,30.000,111.485,30.450,
+Gat.f_FAIL_90,-,EXTENT,0.000,42.400,1.200,44.000,"GatPoly with a 90-degree jog on Activ, p.26"
+Gat.f_FAIL_90,Gat.f,FAIL,0.400,43.100,0.800,43.300,
+Gat.f_FAIL_45,-,EXTENT,11.200,42.400,12.400,44.000,"GatPoly with a 45-degree jog on Activ, p.26"
+Gat.f_FAIL_45,Gat.f,FAIL,11.600,43.000,12.000,43.200,
+Gat.f_PASS_bend_off_activ,-,EXTENT,22.400,42.400,24.000,44.200,"GatPoly bent 90 degrees off the Activ, straight across it, p.26"
+Gat.f_PASS_bend_off_activ,Gat.f,PASS,22.400,42.400,24.000,44.200,
+GFil.a_FAIL_width,-,EXTENT,34.000,42.400,39.005,50.400,"GatPoly.filler 5.005 wide, p.27"
+GFil.a_FAIL_width,GFil.a,FAIL,34.000,42.400,39.005,50.400,
+GFil.a_PASS_width,-,EXTENT,49.005,42.400,54.005,50.400,"GatPoly.filler 5.0 wide, p.27"
+GFil.a_PASS_width,GFil.a,PASS,49.005,42.400,54.005,50.400,
+GFil.b_FAIL_width,-,EXTENT,64.005,42.400,64.700,45.400,"GatPoly.filler 0.695 wide, p.27"
+GFil.b_FAIL_width,GFil.b,FAIL,64.005,42.400,64.700,45.400,
+GFil.b_PASS_width,-,EXTENT,74.700,42.400,75.400,45.400,"GatPoly.filler 0.7 wide, p.27"
+GFil.b_PASS_width,GFil.b,PASS,74.700,42.400,75.400,45.400,
+GFil.c_FAIL_space,-,EXTENT,85.400,42.400,88.195,45.400,"GatPoly.filler to GatPoly.filler 0.795, p.27"
+GFil.c_FAIL_space,GFil.c,FAIL,86.400,42.400,87.195,45.400,
+GFil.c_PASS_space,-,EXTENT,98.195,42.400,100.995,45.400,"GatPoly.filler to GatPoly.filler 0.8, p.27"
+GFil.c_PASS_space,GFil.c,PASS,98.195,42.400,100.995,45.400,
+GFil.f_FAIL_space,-,EXTENT,110.995,42.400,115.090,45.400,"GatPoly.filler to TRANS 1.0950000000000002, p.27"
+GFil.f_FAIL_space,GFil.f,FAIL,111.995,42.400,113.090,45.400,
+GFil.f_PASS_space,-,EXTENT,0.000,60.400,4.100,63.400,"GatPoly.filler to TRANS 1.1, p.27"
+GFil.f_PASS_space,GFil.f,PASS,0.000,60.400,4.100,63.400,
+GFil.j_FAIL,-,EXTENT,14.100,60.400,16.100,62.755,"GatPoly:filler end cap 0.175 over Activ:filler, p.27"
+GFil.j_FAIL,GFil.j,FAIL,14.600,62.580,15.600,62.755,
+GFil.j_PASS,-,EXTENT,26.100,60.400,28.100,62.760,"GatPoly:filler end cap 0.18 over Activ:filler, p.27"
+GFil.j_PASS,GFil.j,PASS,26.100,60.400,28.100,62.760,

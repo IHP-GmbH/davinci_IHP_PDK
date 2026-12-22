@@ -1,0 +1,27 @@
+# What the IHP SG13G2 regression harness needs, over and above davinci
+# itself. Kept as lower bounds rather than pins: this is a test harness,
+# not a shipped library, and none of these has broken us on a newer
+# release. ONE EXCEPTION, `klayout`, is pinned; the reason is written
+# beside it below.
+#
+#     pip install -r requirements-test.txt
+#
+# CI installs the engine's verified wheel before the deck dependencies.
+
+# Layout reading and writing in the harness itself: it builds the merged
+# GDS it compares against the golden.
+gdstk>=0.9
+
+# The results tables the regression summarises.
+numpy>=1.24
+pandas>=2.0
+
+# Switch files and the per-testcase progress bar.
+PyYAML>=6.0
+tqdm>=4.60
+
+# Match the provisioned KLayout CLI used for the golden comparisons in drc.yml.
+klayout==0.30.9
+
+# run_drc.py's command line.
+docopt>=0.6

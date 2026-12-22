@@ -1,0 +1,71 @@
+# expectations for maximal_6_10_seal.gds, top cell maximal_6_10_seal; 6.10 Sealring
+# coordinates in um, top-cell frame; format: testing/README.md (maximal rules)
+structure,rule,expect,x0,y0,x1,y1,note
+Seal_PASS_all,-,EXTENT,0.000,0.000,52.000,52.000,"a sealring with every ring at its value, Passiv ring 4.5, p.61-62"
+Seal_PASS_all,Seal.a_Activ,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.a_pSD,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.a_Metal1,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.a_Metal2,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.a_Metal3,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.a_Metal4,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.a_Metal5,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.a_TopMetal1,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.a_TopMetal2,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.c,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.c1.Via1,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.c1.Via2,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.c1.Via3,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.c1.Via4,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.c2,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.c3,PASS,0.000,0.000,52.000,52.000,
+Seal_PASS_all,Seal.e,PASS,0.000,0.000,52.000,52.000,
+Seal.a_Activ_FAIL,-,EXTENT,72.000,0.000,124.000,52.000,"EdgeSeal-Activ ring 3.495 wide, p.61"
+Seal.a_Activ_FAIL,Seal.a_Activ,FAIL,78.750,6.750,82.245,45.250,
+Seal.a_pSD_FAIL,-,EXTENT,144.000,0.000,196.000,52.000,"EdgeSeal-pSD ring 3.495 wide, p.61"
+Seal.a_pSD_FAIL,Seal.a_pSD,FAIL,150.750,6.750,154.245,45.250,
+Seal.a_Metal1_FAIL,-,EXTENT,216.000,0.000,268.000,52.000,"EdgeSeal-Metal1 ring 3.495 wide, p.61"
+Seal.a_Metal1_FAIL,Seal.a_Metal1,FAIL,222.750,6.750,226.245,45.250,
+Seal.a_Metal2_FAIL,-,EXTENT,288.000,0.000,340.000,52.000,"EdgeSeal-Metal2 ring 3.495 wide, p.61"
+Seal.a_Metal2_FAIL,Seal.a_Metal2,FAIL,294.750,6.750,298.245,45.250,
+Seal.a_Metal3_FAIL,-,EXTENT,0.000,72.000,52.000,124.000,"EdgeSeal-Metal3 ring 3.495 wide, p.61"
+Seal.a_Metal3_FAIL,Seal.a_Metal3,FAIL,6.750,78.750,10.245,117.250,
+Seal.a_Metal4_FAIL,-,EXTENT,72.000,72.000,124.000,124.000,"EdgeSeal-Metal4 ring 3.495 wide, p.61"
+Seal.a_Metal4_FAIL,Seal.a_Metal4,FAIL,78.750,78.750,82.245,117.250,
+Seal.a_Metal5_FAIL,-,EXTENT,144.000,72.000,196.000,124.000,"EdgeSeal-Metal5 ring 3.495 wide, p.61"
+Seal.a_Metal5_FAIL,Seal.a_Metal5,FAIL,150.750,78.750,154.245,117.250,
+Seal.a_TopMetal1_FAIL,-,EXTENT,216.000,72.000,268.000,124.000,"EdgeSeal-TopMetal1 ring 3.495 wide, p.61"
+Seal.a_TopMetal1_FAIL,Seal.a_TopMetal1,FAIL,222.750,78.750,226.245,117.250,
+Seal.a_TopMetal2_FAIL,-,EXTENT,288.000,72.000,340.000,124.000,"EdgeSeal-TopMetal2 ring 3.495 wide, p.61"
+Seal.a_TopMetal2_FAIL,Seal.a_TopMetal2,FAIL,294.750,78.750,298.245,117.250,
+Seal.c_FAIL_narrow,-,EXTENT,0.000,144.000,52.000,196.000,"EdgeSeal-Cont ring 0.155 wide (value 0.16), p.61"
+Seal.c_FAIL_narrow,Seal.c,FAIL,8.000,152.000,9.000,188.000,
+Seal.c_FAIL_wide,-,EXTENT,72.000,144.000,124.000,196.000,"EdgeSeal-Cont ring 0.165 wide (value 0.16), p.61"
+Seal.c_FAIL_wide,Seal.c,FAIL,80.000,152.000,81.000,188.000,
+Seal.c1.Via1_FAIL_narrow,-,EXTENT,144.000,144.000,196.000,196.000,"EdgeSeal-Via1 ring 0.185 wide (value 0.19), p.61"
+Seal.c1.Via1_FAIL_narrow,Seal.c1.Via1,FAIL,152.000,152.000,153.000,188.000,
+Seal.c1.Via1_FAIL_wide,-,EXTENT,216.000,144.000,268.000,196.000,"EdgeSeal-Via1 ring 0.195 wide (value 0.19), p.61"
+Seal.c1.Via1_FAIL_wide,Seal.c1.Via1,FAIL,224.000,152.000,225.000,188.000,
+Seal.c1.Via2_FAIL_narrow,-,EXTENT,288.000,144.000,340.000,196.000,"EdgeSeal-Via2 ring 0.185 wide (value 0.19), p.61"
+Seal.c1.Via2_FAIL_narrow,Seal.c1.Via2,FAIL,296.000,152.000,297.000,188.000,
+Seal.c1.Via2_FAIL_wide,-,EXTENT,0.000,216.000,52.000,268.000,"EdgeSeal-Via2 ring 0.195 wide (value 0.19), p.61"
+Seal.c1.Via2_FAIL_wide,Seal.c1.Via2,FAIL,8.000,224.000,9.000,260.000,
+Seal.c1.Via3_FAIL_narrow,-,EXTENT,72.000,216.000,124.000,268.000,"EdgeSeal-Via3 ring 0.185 wide (value 0.19), p.61"
+Seal.c1.Via3_FAIL_narrow,Seal.c1.Via3,FAIL,80.000,224.000,81.000,260.000,
+Seal.c1.Via3_FAIL_wide,-,EXTENT,144.000,216.000,196.000,268.000,"EdgeSeal-Via3 ring 0.195 wide (value 0.19), p.61"
+Seal.c1.Via3_FAIL_wide,Seal.c1.Via3,FAIL,152.000,224.000,153.000,260.000,
+Seal.c1.Via4_FAIL_narrow,-,EXTENT,216.000,216.000,268.000,268.000,"EdgeSeal-Via4 ring 0.185 wide (value 0.19), p.61"
+Seal.c1.Via4_FAIL_narrow,Seal.c1.Via4,FAIL,224.000,224.000,225.000,260.000,
+Seal.c1.Via4_FAIL_wide,-,EXTENT,288.000,216.000,340.000,268.000,"EdgeSeal-Via4 ring 0.195 wide (value 0.19), p.61"
+Seal.c1.Via4_FAIL_wide,Seal.c1.Via4,FAIL,296.000,224.000,297.000,260.000,
+Seal.c2_FAIL_narrow,-,EXTENT,0.000,288.000,52.000,340.000,"EdgeSeal-TopVia1 ring 0.415 wide (value 0.42), p.61"
+Seal.c2_FAIL_narrow,Seal.c2,FAIL,8.000,296.000,9.000,332.000,
+Seal.c2_FAIL_wide,-,EXTENT,72.000,288.000,124.000,340.000,"EdgeSeal-TopVia1 ring 0.425 wide (value 0.42), p.61"
+Seal.c2_FAIL_wide,Seal.c2,FAIL,80.000,296.000,81.000,332.000,
+Seal.c3_FAIL_narrow,-,EXTENT,144.000,288.000,196.000,340.000,"EdgeSeal-TopVia2 ring 0.895 wide (value 0.9), p.61"
+Seal.c3_FAIL_narrow,Seal.c3,FAIL,152.000,296.000,153.000,332.000,
+Seal.c3_FAIL_wide,-,EXTENT,216.000,288.000,268.000,340.000,"EdgeSeal-TopVia2 ring 0.905 wide (value 0.9), p.61"
+Seal.c3_FAIL_wide,Seal.c3,FAIL,224.000,296.000,225.000,332.000,
+Seal.e_FAIL,-,EXTENT,288.000,288.000,339.390,339.390,"Passiv ring outside the sealring 4.195 wide, p.61"
+Seal.e_FAIL,Seal.e,FAIL,288.000,288.000,292.195,339.390,
+Seal.e_PASS,-,EXTENT,0.000,360.000,51.400,411.400,"Passiv ring outside the sealring 4.2 wide, p.61"
+Seal.e_PASS,Seal.e,PASS,0.000,360.000,51.400,411.400,

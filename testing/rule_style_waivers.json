@@ -1,0 +1,13 @@
+{
+  "_README": [
+    "Waivers for testing/check_rule_style.py. Each key names one finding",
+    "the gate would otherwise raise, and the value says why it stands.",
+    "The gate fails on a waiver it did not need, so this list cannot rot.",
+    "A waiver is for a rule id the UPSTREAM KLayout deck spells the same",
+    "way -- the port is faithful and the mismatch is not ours to fix.",
+    "Anything else is a bug to fix, not a line to add here."
+  ],
+  "duplicate": {},
+  "rule_id": {},
+  "comment_id": {}
+}

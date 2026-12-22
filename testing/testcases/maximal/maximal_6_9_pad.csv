@@ -1,0 +1,63 @@
+# expectations for maximal_6_9_pad.gds, top cell maximal_6_9_pad; 6.9 Pad dimensions, 6.9.2 Copper pillar
+# coordinates in um, top-cell frame; format: testing/README.md (maximal rules)
+structure,rule,expect,x0,y0,x1,y1,note
+Pad.aR_FAIL,-,EXTENT,0.000,0.000,34.195,44.200,"Passiv opening 29.995 x 40, p.57"
+Pad.aR_FAIL,Pad.aR,FAIL,2.100,2.100,32.095,42.100,
+Pad.aR_PASS,-,EXTENT,94.195,0.000,128.395,44.200,"Passiv opening 30.0 x 40, p.57"
+Pad.aR_PASS,Pad.aR,PASS,94.195,0.000,128.395,44.200,
+Pad.a1_FAIL,-,EXTENT,188.395,0.000,342.600,159.200,"Passiv opening 150.005 x 155 (metal > 30 wide: exempt from slits, Slt.e), p.57"
+Pad.a1_FAIL,Pad.a1,FAIL,190.495,2.100,340.500,157.100,
+Pad.a1_FAIL,Slt.c.TM2,PASS,188.395,0.000,342.600,159.200,
+Pad.a1_PASS,-,EXTENT,402.600,0.000,556.800,159.200,"Passiv opening 150.0 x 155 (metal > 30 wide: exempt from slits, Slt.e), p.57"
+Pad.a1_PASS,Pad.a1,PASS,402.600,0.000,556.800,159.200,
+Pad.a1_PASS,Slt.c.TM2,PASS,402.600,0.000,556.800,159.200,
+Pad.bR_FAIL,-,EXTENT,616.800,0.000,693.595,34.200,"two pads, metal 8.395 apart, p.57"
+Pad.bR_FAIL,Pad.bR,FAIL,651.000,0.000,659.395,34.200,
+Pad.bR_PASS,-,EXTENT,0.000,219.200,76.800,253.400,"two pads, metal 8.4 apart, p.57"
+Pad.bR_PASS,Pad.bR,PASS,0.000,219.200,76.800,253.400,
+Pad.d_FAIL,-,EXTENT,136.800,219.200,230.495,335.400,"pad metal 7.495 from the EdgeSeal inner edge (others 30), p.57"
+Pad.d_FAIL,Pad.d,FAIL,147.800,260.200,155.295,294.400,
+Pad.d_FAIL,Pad.dR,FAIL,147.800,260.200,155.295,294.400,
+Pad.d_FAIL,Pad.d1R,PASS,136.800,219.200,230.495,335.400,
+Pad.d_PASS,-,EXTENT,290.495,219.200,384.195,335.400,"pad metal 7.5 from the EdgeSeal inner edge (others 30), p.57"
+Pad.d_PASS,Pad.d,PASS,290.495,219.200,384.195,335.400,
+Pad.d_PASS,Pad.dR,FAIL,301.495,260.200,308.995,294.400,
+Pad.d_PASS,Pad.d1R,PASS,290.495,219.200,384.195,335.400,
+Pad.dR_FAIL,-,EXTENT,444.195,219.200,555.390,335.400,"pad metal 24.995 from the EdgeSeal inner edge (others 30), p.57"
+Pad.dR_FAIL,Pad.d,PASS,444.195,219.200,555.390,335.400,
+Pad.dR_FAIL,Pad.dR,FAIL,455.195,260.200,480.190,294.400,
+Pad.dR_FAIL,Pad.d1R,PASS,444.195,219.200,555.390,335.400,
+Pad.dR_PASS,-,EXTENT,0.000,395.400,111.200,511.600,"pad metal 25.0 from the EdgeSeal inner edge (others 30), p.57"
+Pad.dR_PASS,Pad.d,PASS,0.000,395.400,111.200,511.600,
+Pad.dR_PASS,Pad.dR,PASS,0.000,395.400,111.200,511.600,
+Pad.dR_PASS,Pad.d1R,PASS,0.000,395.400,111.200,511.600,
+Pad.d1R_FAIL,-,EXTENT,171.200,395.400,218.595,429.600,"Activ 11.195 from the pad metal, p.57"
+Pad.d1R_FAIL,Pad.d1R,FAIL,205.400,411.500,216.595,413.500,
+Pad.d1R_PASS,-,EXTENT,278.595,395.400,325.995,429.600,"Activ 11.2 from the pad metal, p.57"
+Pad.d1R_PASS,Pad.d1R,PASS,278.595,395.400,325.995,429.600,
+Pad.gR_FAIL,-,EXTENT,385.995,395.400,435.995,445.400,"TopMetal1 encloses a TopVia2 within dfpad by 1.395, p.57"
+Pad.gR_FAIL,Pad.gR,FAIL,386.995,396.400,390.685,400.090,
+Pad.gR_PASS,-,EXTENT,495.995,395.400,545.995,445.400,"TopMetal1 encloses a TopVia2 within dfpad by 1.4, p.57"
+Pad.gR_PASS,Pad.gR,PASS,495.995,395.400,545.995,445.400,
+Pad.gR_PASS,Pad.kR,PASS,495.995,395.400,545.995,445.400,
+Pad.jR_FAIL,-,EXTENT,605.995,395.400,640.195,429.600,"an NFET under the Passiv opening, p.57"
+Pad.jR_FAIL,Pad.jR,FAIL,620.995,410.400,622.195,411.400,
+Pad.jR_FAIL,Pad.d1R,MAY,605.995,395.400,640.195,429.600,"the NFET's Activ is under the pad, not beside it"
+Pad.jR_PASS,-,EXTENT,0.000,571.600,46.600,605.800,"an NFET beside the pad, 11.2 from its metal (not under it), p.57"
+Pad.jR_PASS,Pad.jR,PASS,0.000,571.600,46.600,605.800,
+Pad.jR_PASS,Pad.d1R,PASS,0.000,571.600,46.600,605.800,
+Pad.kR_FAIL,-,EXTENT,106.600,571.600,140.800,605.800,"a TopVia2 under the Passiv opening, p.57"
+Pad.kR_FAIL,Pad.kR,FAIL,122.100,587.100,123.000,588.000,
+Pad.kR_FAIL,Pad.gR,MAY,106.600,571.600,140.800,605.800,TopMetal1 encloses the TopVia2 by 0.5 only
+Padc.d_FAIL,-,EXTENT,200.800,571.600,332.795,703.600,"Cu pillar pad metal 29.995 from the EdgeSeal inner edge, p.60"
+Padc.d_FAIL,Padc.d,FAIL,211.800,612.600,241.795,662.600,
+Padc.d_FAIL,Pad.d,PASS,200.800,571.600,332.795,703.600,
+Padc.d_FAIL,Pad.dR,PASS,200.800,571.600,332.795,703.600,
+Padc.d_FAIL,Pad.d1R,PASS,200.800,571.600,332.795,703.600,
+Padc.d_FAIL,Slt.c.TM2,PASS,200.800,571.600,332.795,703.600,
+Padc.d_PASS,-,EXTENT,392.795,571.600,524.795,703.600,"Cu pillar pad metal 30.0 from the EdgeSeal inner edge, p.60"
+Padc.d_PASS,Padc.d,PASS,392.795,571.600,524.795,703.600,
+Padc.d_PASS,Pad.d,PASS,392.795,571.600,524.795,703.600,
+Padc.d_PASS,Pad.dR,PASS,392.795,571.600,524.795,703.600,
+Padc.d_PASS,Pad.d1R,PASS,392.795,571.600,524.795,703.600,
+Padc.d_PASS,Slt.c.TM2,PASS,392.795,571.600,524.795,703.600,

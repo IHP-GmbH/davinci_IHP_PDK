@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this rule deck in your work, please cite it as below."
+title: "Davinci DRC for IHP SG13G2"
+abstract: >-
+  IHP SG13G2 design-rule checks for Davinci with optional additional checks derived
+  from the SG13G2 Layout Rules and reports viewable in KLayout.
+type: software
+authors:
+  - name: "IHP PDK Authors"
+  - name: "Mabrains LLC"
+  - name: "IHP GmbH"
+contact:
+  - name: "Mabrains LLC"
+    website: "https://github.com/mabrains"
+version: 1.4.0
+date-released: 2026-12-16
+license: Apache-2.0
+repository-code: "https://github.com/mabrains/davinci_IHP_PDK"
+keywords:
+  - design rule checking
+  - DRC
+  - IHP SG13G2
+  - PDK
+  - Davinci
+  - KLayout

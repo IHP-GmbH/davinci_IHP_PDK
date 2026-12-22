@@ -1,0 +1,7 @@
+[flake8]
+# `extend-ignore`, not `ignore`: a bare `ignore` REPLACES flake8's own
+# defaults, which turns W503 (line break before a binary operator) back
+# on -- and the decks are formatted the modern way, breaking before the
+# operator, so the whole rule set trips it. Extending keeps E501 waived
+# and leaves the defaults where they were.
+extend-ignore = E501

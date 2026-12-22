@@ -1,0 +1,31 @@
+# expectations for maximal_7_2_latchup.gds, top cell maximal_7_2_latchup; 7.2.2 Latch-up: substrate and NWell ties
+# coordinates in um, top-cell frame; format: testing/README.md (maximal rules)
+structure,rule,expect,x0,y0,x1,y1,note
+LU.a_FAIL,-,EXTENT,0.000,0.000,22.005,2.400,"P+Activ in NWell, its far edge 20.005 from the NWell tie, p.67"
+LU.a_FAIL,LU.a,FAIL,20.305,0.950,21.305,1.450,
+LU.a_PASS,-,EXTENT,47.005,0.000,69.005,2.400,"P+Activ in NWell, its far edge 20.0 from the NWell tie, p.67"
+LU.a_PASS,LU.a,PASS,47.005,0.000,69.005,2.400,
+LU.c_FAIL,-,EXTENT,94.005,0.000,102.470,2.400,"abutted tie in NWell, the tie 6.005 beyond its contact, p.67"
+LU.c_FAIL,pSD.c,MAY,94.005,0.000,102.470,2.400,"at an abutment the pSD edge lies on the Activ (Fig. 5.10, p.29), so this edge has no pSD enclosure; tolerated"
+LU.c_FAIL,LU.d,MAY,94.005,0.000,102.470,2.400,the abutted tie is also an NWell tie
+LU.c_FAIL,LU.c,FAIL,101.270,0.900,101.770,1.500,
+LU.c_PASS,-,EXTENT,127.470,0.000,135.930,2.400,"abutted tie in NWell, the tie 6.0 beyond its contact, p.67"
+LU.c_PASS,pSD.c,MAY,127.470,0.000,135.930,2.400,"at an abutment the pSD edge lies on the Activ (Fig. 5.10, p.29), so this edge has no pSD enclosure; tolerated"
+LU.c_PASS,LU.d,MAY,127.470,0.000,135.930,2.400,the abutted tie is also an NWell tie
+LU.c_PASS,LU.c,PASS,127.470,0.000,135.930,2.400,
+LU.c1_FAIL,-,EXTENT,160.930,0.000,168.095,0.800,"abutted tie in PWell, the tie 6.005 beyond its contact, p.67"
+LU.c1_FAIL,pSD.c1,MAY,160.930,0.000,168.095,0.800,"at an abutment the pSD edge lies on the Activ (Fig. 5.10, p.29), so this edge has no pSD enclosure; tolerated"
+LU.c1_FAIL,LU.d1,MAY,160.930,0.000,168.095,0.800,the abutted tie is also a substrate tie
+LU.c1_FAIL,LU.c1,FAIL,167.495,0.100,167.995,0.700,
+LU.c1_PASS,-,EXTENT,0.000,27.400,7.160,28.200,"abutted tie in PWell, the tie 6.0 beyond its contact, p.67"
+LU.c1_PASS,pSD.c1,MAY,0.000,27.400,7.160,28.200,"at an abutment the pSD edge lies on the Activ (Fig. 5.10, p.29), so this edge has no pSD enclosure; tolerated"
+LU.c1_PASS,LU.d1,MAY,0.000,27.400,7.160,28.200,the abutted tie is also a substrate tie
+LU.c1_PASS,LU.c1,PASS,0.000,27.400,7.160,28.200,
+LU.d_FAIL,-,EXTENT,32.160,27.400,39.795,29.800,"NWell tie Activ 6.005 beyond its contact, p.67"
+LU.d_FAIL,LU.d,FAIL,38.595,28.300,39.095,28.900,
+LU.d_PASS,-,EXTENT,64.795,27.400,72.425,29.800,"NWell tie Activ 6.0 beyond its contact, p.67"
+LU.d_PASS,LU.d,PASS,64.795,27.400,72.425,29.800,
+LU.d1_FAIL,-,EXTENT,97.425,27.400,103.860,28.200,"PWell tie Activ 6.005 beyond its contact, p.67"
+LU.d1_FAIL,LU.d1,FAIL,103.260,27.500,103.760,28.100,
+LU.d1_PASS,-,EXTENT,128.860,27.400,135.290,28.200,"PWell tie Activ 6.0 beyond its contact, p.67"
+LU.d1_PASS,LU.d1,PASS,128.860,27.400,135.290,28.200,

@@ -1,0 +1,95 @@
+# expectations for maximal_5_14_5_15_cont.gds, top cell maximal_5_14_5_15_cont; 5.14 Cont, 5.15 ContBar
+# coordinates in um, top-cell frame; format: testing/README.md (maximal rules)
+structure,rule,expect,x0,y0,x1,y1,note
+Cnt.b1_FAIL_5x5,-,EXTENT,0.000,0.000,1.980,1.980,"5 x 5 contacts at 0.195 / 0.195, p.33"
+Cnt.b1_FAIL_5x5,Cnt.b1,FAIL,0.200,0.200,1.780,1.780,
+Cnt.b1_FAIL_5x5_x0.195_y0.18,-,EXTENT,9.980,0.000,11.960,1.920,"5 x 5 at 0.195 / 0.18: neither direction 0.20, p.33"
+Cnt.b1_FAIL_5x5_x0.195_y0.18,Cnt.b1,FAIL,10.180,0.200,11.760,1.720,
+Cnt.b1_PASS_5x5,-,EXTENT,19.960,0.000,21.960,2.000,"5 x 5 at 0.20 / 0.20, p.33"
+Cnt.b1_PASS_5x5,Cnt.b1,PASS,19.960,0.000,21.960,2.000,
+Cnt.b1_PASS_5x5_one_direction,-,EXTENT,29.960,0.000,31.960,1.920,"5 x 5 at 0.20 / 0.18: Note 1, p.33"
+Cnt.b1_PASS_5x5_one_direction,Cnt.b1,PASS,29.960,0.000,31.960,1.920,
+Cnt.b1_PASS_4cols,-,EXTENT,39.960,0.000,41.540,1.920,"4 columns x 5 rows at 0.18: not more than 4 columns, p.33"
+Cnt.b1_PASS_4cols,Cnt.b1,PASS,39.960,0.000,41.540,1.920,
+Cnt.b1_PASS_4rows,-,EXTENT,49.540,0.000,51.460,1.580,"5 columns x 4 rows at 0.18: not more than 4 rows, p.33"
+Cnt.b1_PASS_4rows,Cnt.b1,PASS,49.540,0.000,51.460,1.580,
+Cnt.f_FAIL,-,EXTENT,59.460,0.000,60.860,1.400,"Cont on Activ 0.105 from the gate, p.33-34"
+Cnt.f_FAIL,Cnt.f,FAIL,59.955,0.620,60.060,0.780,
+Cnt.f_PASS,-,EXTENT,68.860,0.000,70.260,1.400,"Cont on Activ 0.11 from the gate, p.33-34"
+Cnt.f_PASS,Cnt.f,PASS,68.860,0.000,70.260,1.400,
+CntB.f_FAIL,-,EXTENT,78.260,0.000,79.660,1.400,"ContBar on Activ 0.105 from the gate, p.33-34"
+CntB.f_FAIL,CntB.f,FAIL,78.755,0.450,78.860,0.950,
+CntB.f_PASS,-,EXTENT,87.660,0.000,89.060,1.400,"ContBar on Activ 0.11 from the gate, p.33-34"
+CntB.f_PASS,CntB.f,PASS,87.660,0.000,89.060,1.400,
+Cnt.g_FAIL_field,-,EXTENT,97.060,0.000,97.460,0.400,"on field oxide, nothing under it, p.33-34"
+Cnt.g_FAIL_field,Cnt.g,FAIL,97.180,-0.050,97.340,0.450,
+Cnt.g_FAIL_straddle,-,EXTENT,0.000,10.000,1.200,11.000,"half on the Activ, half off, p.33-34"
+Cnt.g_FAIL_straddle,Cnt.g,FAIL,1.000,10.250,1.080,10.750,
+Cnt.g_FAIL_straddle,Cnt.h,MAY,0.000,10.000,1.200,11.000,the Metal1 covers it
+Cnt.g_PASS_activ,-,EXTENT,9.200,10.000,10.200,11.000,"inside Activ, p.33-34"
+Cnt.g_PASS_activ,Cnt.g,PASS,9.200,10.000,10.200,11.000,
+Cnt.g_PASS_gatpoly,-,EXTENT,18.200,10.000,18.800,11.000,"inside a GatPoly pad off Activ, p.33-34"
+Cnt.g_PASS_gatpoly,Cnt.g,PASS,18.200,10.000,18.800,11.000,
+CntB.g_FAIL_field,-,EXTENT,26.800,10.000,27.160,10.700,"on field oxide, nothing under it, p.33-34"
+CntB.g_FAIL_field,CntB.g,FAIL,26.900,10.100,27.060,10.600,
+CntB.g_FAIL_straddle,-,EXTENT,35.160,10.000,36.340,11.000,"half on the Activ, half off, p.33-34"
+CntB.g_FAIL_straddle,CntB.g,FAIL,36.160,10.250,36.240,10.750,
+CntB.g_FAIL_straddle,CntB.h,MAY,35.160,10.000,36.340,11.000,the Metal1 covers it
+CntB.g_PASS_activ,-,EXTENT,44.340,10.000,45.340,11.000,"inside Activ, p.33-34"
+CntB.g_PASS_activ,CntB.g,PASS,44.340,10.000,45.340,11.000,
+CntB.g_PASS_gatpoly,-,EXTENT,53.340,10.000,53.940,11.000,"inside a GatPoly pad off Activ, p.33-34"
+CntB.g_PASS_gatpoly,CntB.g,PASS,53.340,10.000,53.940,11.000,
+Cnt.h_FAIL_no_metal,-,EXTENT,61.940,10.000,62.940,11.000,"no Metal1 at all, p.33-34"
+Cnt.h_FAIL_no_metal,Cnt.h,FAIL,62.360,10.420,62.520,10.580,
+Cnt.h_FAIL_no_metal,M1.c,MAY,61.940,10.000,62.940,11.000,no Metal1 to enclose it
+Cnt.h_FAIL_no_metal,M1.c1,MAY,61.940,10.000,62.940,11.000,no Metal1 to enclose it
+Cnt.h_FAIL_half_metal,-,EXTENT,70.940,10.000,72.140,11.000,"Metal1 covers the left half only, p.33-34"
+Cnt.h_FAIL_half_metal,Cnt.h,FAIL,71.640,10.420,71.720,10.580,
+Cnt.h_FAIL_half_metal,M1.c,MAY,70.940,10.000,72.140,11.000,Metal1 does not enclose it
+Cnt.h_FAIL_half_metal,M1.c1,MAY,70.940,10.000,72.140,11.000,
+Cnt.h_PASS,-,EXTENT,80.140,10.000,81.140,11.000,"Metal1 encloses it by 0.1, p.33-34"
+Cnt.h_PASS,Cnt.h,PASS,80.140,10.000,81.140,11.000,
+CntB.h_FAIL_no_metal,-,EXTENT,89.140,10.000,90.140,11.000,"no Metal1 at all, p.33-34"
+CntB.h_FAIL_no_metal,CntB.h,FAIL,89.560,10.250,89.720,10.750,
+CntB.h_FAIL_no_metal,M1.c,MAY,89.140,10.000,90.140,11.000,no Metal1 to enclose it
+CntB.h_FAIL_no_metal,M1.c1,MAY,89.140,10.000,90.140,11.000,no Metal1 to enclose it
+CntB.h_FAIL_half_metal,-,EXTENT,98.140,10.000,99.340,11.000,"Metal1 covers the left half only, p.33-34"
+CntB.h_FAIL_half_metal,CntB.h,FAIL,98.840,10.250,98.920,10.750,
+CntB.h_FAIL_half_metal,M1.c,MAY,98.140,10.000,99.340,11.000,Metal1 does not enclose it
+CntB.h_FAIL_half_metal,M1.c1,MAY,98.140,10.000,99.340,11.000,
+CntB.h_PASS,-,EXTENT,0.000,19.000,1.000,20.000,"Metal1 encloses it by 0.1, p.33-34"
+CntB.h_PASS,CntB.h,PASS,0.000,19.000,1.000,20.000,
+Cnt.j_FAIL,-,EXTENT,9.000,19.000,10.500,20.400,"contact on the gate (GatPoly over Activ), p.33-34"
+Cnt.j_FAIL,Cnt.j,FAIL,9.670,19.620,9.830,19.780,
+Cnt.j_FAIL,Cnt.f,MAY,9.000,19.000,10.500,20.400,the contact sits on Activ under GatPoly
+Cnt.j_PASS,-,EXTENT,18.500,19.000,20.000,21.100,"contact on the GatPoly beyond the Activ (0.37 from it), p.33-34"
+Cnt.j_PASS,Cnt.j,PASS,18.500,19.000,20.000,21.100,
+CntB.j_FAIL,-,EXTENT,28.000,19.000,29.500,20.400,"contact on the gate (GatPoly over Activ), p.33-34"
+CntB.j_FAIL,CntB.j,FAIL,28.670,19.450,28.830,19.950,
+CntB.j_FAIL,CntB.f,MAY,28.000,19.000,29.500,20.400,the contact sits on Activ under GatPoly
+CntB.j_PASS,-,EXTENT,37.500,19.000,39.000,21.100,"contact on the GatPoly beyond the Activ (0.37 from it), p.33-34"
+CntB.j_PASS,CntB.j,PASS,37.500,19.000,39.000,21.100,
+CntB.b_FAIL,-,EXTENT,47.000,19.000,47.995,19.900,"ContBar 0.275 from a ContBar, p.34"
+CntB.b_FAIL,CntB.b,FAIL,47.360,19.200,47.635,19.700,
+CntB.b_PASS,-,EXTENT,55.995,19.000,56.995,19.900,"ContBar 0.28 from a ContBar, p.34"
+CntB.b_PASS,CntB.b,PASS,55.995,19.000,56.995,19.900,
+CntB.b2_FAIL,-,EXTENT,64.995,19.000,65.930,19.900,"ContBar 0.215 from a Cont, p.34"
+CntB.b2_FAIL,CntB.b2,FAIL,65.355,19.200,65.570,19.700,
+CntB.b2_PASS,-,EXTENT,73.930,19.000,74.870,19.900,"ContBar 0.22 from a Cont, p.34"
+CntB.b2_PASS,CntB.b2,PASS,73.930,19.000,74.870,19.900,
+CntB.e_FAIL,-,EXTENT,82.870,19.000,84.265,20.040,"ContBar on GatPoly 0.135 from an Activ, p.34"
+CntB.e_FAIL,CntB.e,FAIL,83.130,19.270,83.265,19.770,
+CntB.e_PASS,-,EXTENT,92.265,19.000,93.665,20.040,"ContBar on GatPoly 0.14 from an Activ, p.34"
+CntB.e_PASS,CntB.e,PASS,92.265,19.000,93.665,20.040,
+CntB.g1_FAIL,-,EXTENT,0.000,29.100,1.800,30.100,"ContBar 0.08499999999999999 left of the pSD edge, p.34"
+CntB.g1_FAIL,pSD.c1,MAY,0.000,29.100,1.800,30.100,"at an abutment the pSD edge lies on the Activ (Fig. 5.10, p.29), so this edge has no pSD enclosure; tolerated"
+CntB.g1_FAIL,CntB.g1,FAIL,0.915,29.370,1.000,29.830,
+CntB.g1_PASS,-,EXTENT,9.800,29.100,11.600,30.100,"ContBar 0.09 left of the pSD edge, p.34"
+CntB.g1_PASS,pSD.c1,MAY,9.800,29.100,11.600,30.100,"at an abutment the pSD edge lies on the Activ (Fig. 5.10, p.29), so this edge has no pSD enclosure; tolerated"
+CntB.g1_PASS,CntB.g1,PASS,9.800,29.100,11.600,30.100,
+CntB.g2_FAIL,-,EXTENT,19.600,29.100,21.400,30.100,"ContBar 0.08499999999999999 right of the pSD edge, p.34"
+CntB.g2_FAIL,pSD.c1,MAY,19.600,29.100,21.400,30.100,"at an abutment the pSD edge lies on the Activ (Fig. 5.10, p.29), so this edge has no pSD enclosure; tolerated"
+CntB.g2_FAIL,CntB.g2,FAIL,20.600,29.370,20.685,29.830,
+CntB.g2_PASS,-,EXTENT,29.400,29.100,31.200,30.100,"ContBar 0.09 right of the pSD edge, p.34"
+CntB.g2_PASS,pSD.c1,MAY,29.400,29.100,31.200,30.100,"at an abutment the pSD edge lies on the Activ (Fig. 5.10, p.29), so this edge has no pSD enclosure; tolerated"
+CntB.g2_PASS,CntB.g2,PASS,29.400,29.100,31.200,30.100,

@@ -1,0 +1,56 @@
+name: Unexpected rule result
+description: Report a main-rule difference or a maximal-rule result that differs from the layout manual.
+labels: ["rule mismatch"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For main rules, compare the same layout with the upstream IHP deck.
+        For maximal rules, identify the SG13G2 Layout Rules section and test structure.
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      description: As it appears in the report, e.g. `M1.b` or `cont_drw_Offgrid`.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: The output of `davinci-drc-ihp --version`, plus the KLayout version and IHP-Open-PDK revision for a main rule or the layout manual section for a maximal rule.
+    validations:
+      required: true
+  - type: dropdown
+    id: direction
+    attributes:
+      label: Observed difference
+      options:
+        - Davinci reports it, KLayout does not
+        - KLayout reports it, Davinci does not
+        - Both report it, with different shapes
+        - Maximal rule differs from the manual expectation
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where
+      description: Cell name and coordinates (in µm) of one marker that differs, with expected and actual results. For a maximal rule, name the structure.
+    validations:
+      required: true
+  - type: textarea
+    id: commands
+    attributes:
+      label: Commands
+      description: Give the Davinci command. For a main rule, also give the upstream KLayout command.
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: layout
+    attributes:
+      label: Layout
+      description: A small layout that shows the difference (attach it), or where the full layout is public.
+    validations:
+      required: true

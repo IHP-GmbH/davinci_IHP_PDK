@@ -1,0 +1,29 @@
+# Copyright 2026 IHP PDK Authors; SPDX-License-Identifier: Apache-2.0
+# Frozen round-3 geometry/expectations; only top-cell name changed; coordinates in um.
+# Oracle SHA256: e97e3d521048f013a706c5f9085d6f6dbe1555a351ed12e0da0b81eaca90cf9c
+structure,rule,expect,x0,y0,x1,y1,note
+schottky_missing_None,-,EXTENT,-0.510,-0.510,0.810,1.510,"DRM 6.7 recognition uses exactly the four enclosing layers. No gate oxide, diode recognition label, or tie ring is required."
+schottky_missing_None,CntB.g,MAY,-0.510,-0.510,0.810,1.510,Unrelated to selected frozen checks: Independent device omits full Activ/GatPoly bar cover.
+schottky_missing_None,CntB.h,MAY,-0.510,-0.510,0.810,1.510,Unrelated to selected frozen checks: Independent device omits full Metal1 bar cover.
+schottky_missing_None,M1.c,MAY,-0.510,-0.510,0.810,1.510,Unrelated to selected frozen checks: No enclosing Metal1 was supplied around the independent contact.
+schottky_missing_None,Sdiod.a,MAY,-0.510,-0.510,0.810,1.510,Unrelated to selected frozen checks: Recognition oracle uses 0.50 enclosure rather than the device rule exact 0.25.
+schottky_missing_None,nSDB.e,MAY,-0.510,-0.510,0.810,1.510,Unrelated to selected frozen checks: Schottky recognition omission also removes the complete-device spacing exemption.
+schottky_missing_SalBlock,-,EXTENT,99.490,-0.510,100.810,1.510,"DRM 6.7 recognition uses exactly the four enclosing layers. No gate oxide, diode recognition label, or tie ring is required."
+schottky_missing_SalBlock,CntB.g,MAY,99.490,-0.510,100.810,1.510,Unrelated to selected frozen checks: Independent device omits full Activ/GatPoly bar cover.
+schottky_missing_SalBlock,CntB.h,MAY,99.490,-0.510,100.810,1.510,Unrelated to selected frozen checks: Independent device omits full Metal1 bar cover.
+schottky_missing_SalBlock,M1.c,MAY,99.490,-0.510,100.810,1.510,Unrelated to selected frozen checks: No enclosing Metal1 was supplied around the independent contact.
+schottky_missing_SalBlock,nSDB.e,MAY,99.490,-0.510,100.810,1.510,Unrelated to selected frozen checks: Schottky recognition omission also removes the complete-device spacing exemption.
+schottky_missing_nSD.block,-,EXTENT,199.490,-0.510,200.810,1.510,"DRM 6.7 recognition uses exactly the four enclosing layers. No gate oxide, diode recognition label, or tie ring is required."
+schottky_missing_nSD.block,CntB.g,MAY,199.490,-0.510,200.810,1.510,Unrelated to selected frozen checks: Independent device omits full Activ/GatPoly bar cover.
+schottky_missing_nSD.block,CntB.h,MAY,199.490,-0.510,200.810,1.510,Unrelated to selected frozen checks: Independent device omits full Metal1 bar cover.
+schottky_missing_nSD.block,M1.c,MAY,199.490,-0.510,200.810,1.510,Unrelated to selected frozen checks: No enclosing Metal1 was supplied around the independent contact.
+schottky_missing_PWell.block,-,EXTENT,299.490,-0.510,300.810,1.510,"DRM 6.7 recognition uses exactly the four enclosing layers. No gate oxide, diode recognition label, or tie ring is required."
+schottky_missing_PWell.block,CntB.g,MAY,299.490,-0.510,300.810,1.510,Unrelated to selected frozen checks: Independent device omits full Activ/GatPoly bar cover.
+schottky_missing_PWell.block,CntB.h,MAY,299.490,-0.510,300.810,1.510,Unrelated to selected frozen checks: Independent device omits full Metal1 bar cover.
+schottky_missing_PWell.block,M1.c,MAY,299.490,-0.510,300.810,1.510,Unrelated to selected frozen checks: No enclosing Metal1 was supplied around the independent contact.
+schottky_missing_PWell.block,nSDB.e,MAY,299.490,-0.510,300.810,1.510,Unrelated to selected frozen checks: Schottky recognition omission also removes the complete-device spacing exemption.
+schottky_missing_nBuLay,-,EXTENT,399.490,-0.510,400.810,1.510,"DRM 6.7 recognition uses exactly the four enclosing layers. No gate oxide, diode recognition label, or tie ring is required."
+schottky_missing_nBuLay,CntB.g,MAY,399.490,-0.510,400.810,1.510,Unrelated to selected frozen checks: Independent device omits full Activ/GatPoly bar cover.
+schottky_missing_nBuLay,CntB.h,MAY,399.490,-0.510,400.810,1.510,Unrelated to selected frozen checks: Independent device omits full Metal1 bar cover.
+schottky_missing_nBuLay,M1.c,MAY,399.490,-0.510,400.810,1.510,Unrelated to selected frozen checks: No enclosing Metal1 was supplied around the independent contact.
+schottky_missing_nBuLay,nSDB.e,MAY,399.490,-0.510,400.810,1.510,Unrelated to selected frozen checks: Schottky recognition omission also removes the complete-device spacing exemption.

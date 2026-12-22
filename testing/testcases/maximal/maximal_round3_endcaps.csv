@@ -1,0 +1,160 @@
+# Copyright 2026 IHP PDK Authors; SPDX-License-Identifier: Apache-2.0
+# Frozen round-3 geometry/expectations; only top-cell name changed; coordinates in um.
+# Oracle SHA256: e97e3d521048f013a706c5f9085d6f6dbe1555a351ed12e0da0b81eaca90cf9c
+structure,rule,expect,x0,y0,x1,y1,note
+M1.c1_empty,-,EXTENT,-0.010,-0.010,0.210,2.010,"No cut exists, hence no cut endcap violation."
+M1.c1_empty,M1.c1,PASS,-0.010,-0.010,0.210,2.010,"DRM p.35: No cut exists, hence no cut endcap violation."
+M1.c1_cap0.045_r0,-,EXTENT,99.990,-1.010,100.170,0.215,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M1.c1_cap0.045_r0,M1.c1,FAIL,100.000,0.000,100.160,0.160,DRM p.35: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M1.c1_cap0.045_r0,Cnt.g,MAY,99.990,-1.010,100.170,0.215,Unrelated to selected frozen checks: Independent device omits full Activ/GatPoly contact cover.
+M1.c1_cap0.045_r90,-,EXTENT,198.990,-0.010,200.215,0.170,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M1.c1_cap0.045_r90,M1.c1,FAIL,200.000,0.000,200.160,0.160,DRM p.35: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M1.c1_cap0.045_r90,Cnt.g,MAY,198.990,-0.010,200.215,0.170,Unrelated to selected frozen checks: Independent device omits full Activ/GatPoly contact cover.
+M1.c1_cap0.05_r0,-,EXTENT,299.990,-1.010,300.170,0.220,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M1.c1_cap0.05_r0,M1.c1,PASS,300.000,0.000,300.160,0.160,DRM p.35: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M1.c1_cap0.05_r0,Cnt.g,MAY,299.990,-1.010,300.170,0.220,Unrelated to selected frozen checks: Independent device omits full Activ/GatPoly contact cover.
+M1.c1_cap0.05_r90,-,EXTENT,398.990,-0.010,400.220,0.170,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M1.c1_cap0.05_r90,M1.c1,PASS,400.000,0.000,400.160,0.160,DRM p.35: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M1.c1_cap0.05_r90,Cnt.g,MAY,398.990,-0.010,400.220,0.170,Unrelated to selected frozen checks: Independent device omits full Activ/GatPoly contact cover.
+M1.c1_cap0.055_r0,-,EXTENT,499.990,-1.010,500.170,0.225,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M1.c1_cap0.055_r0,M1.c1,PASS,500.000,0.000,500.160,0.160,DRM p.35: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M1.c1_cap0.055_r0,Cnt.g,MAY,499.990,-1.010,500.170,0.225,Unrelated to selected frozen checks: Independent device omits full Activ/GatPoly contact cover.
+M1.c1_cap0.055_r90,-,EXTENT,598.990,-0.010,600.225,0.170,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M1.c1_cap0.055_r90,M1.c1,PASS,600.000,0.000,600.160,0.160,DRM p.35: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M1.c1_cap0.055_r90,Cnt.g,MAY,598.990,-0.010,600.225,0.170,Unrelated to selected frozen checks: Independent device omits full Activ/GatPoly contact cover.
+M2.c1_empty,-,EXTENT,699.990,-0.010,700.210,2.010,"No cut exists, hence no cut endcap violation."
+M2.c1_empty,M2.c1,PASS,699.990,-0.010,700.210,2.010,"DRM p.36: No cut exists, hence no cut endcap violation."
+M2.c1_cap0.045_r0,-,EXTENT,-0.015,98.990,0.205,100.245,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M2.c1_cap0.045_r0,M2.c1,FAIL,0.000,100.000,0.190,100.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M2.c1_cap0.045_r90,-,EXTENT,98.990,99.985,100.245,100.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M2.c1_cap0.045_r90,M2.c1,FAIL,100.000,100.000,100.190,100.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M2.c1_cap0.05_r0,-,EXTENT,199.985,98.990,200.205,100.250,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M2.c1_cap0.05_r0,M2.c1,PASS,200.000,100.000,200.190,100.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M2.c1_cap0.05_r90,-,EXTENT,298.990,99.985,300.250,100.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M2.c1_cap0.05_r90,M2.c1,PASS,300.000,100.000,300.190,100.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M2.c1_cap0.055_r0,-,EXTENT,399.985,98.990,400.205,100.255,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M2.c1_cap0.055_r0,M2.c1,PASS,400.000,100.000,400.190,100.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M2.c1_cap0.055_r90,-,EXTENT,498.990,99.985,500.255,100.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M2.c1_cap0.055_r90,M2.c1,PASS,500.000,100.000,500.190,100.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M3.c1_empty,-,EXTENT,599.990,99.990,600.210,102.010,"No cut exists, hence no cut endcap violation."
+M3.c1_empty,M3.c1,PASS,599.990,99.990,600.210,102.010,"DRM p.36: No cut exists, hence no cut endcap violation."
+M3.c1_cap0.045_r0,-,EXTENT,699.985,98.990,700.205,100.245,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M3.c1_cap0.045_r0,M3.c1,FAIL,700.000,100.000,700.190,100.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M3.c1_cap0.045_r90,-,EXTENT,-1.010,199.985,0.245,200.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M3.c1_cap0.045_r90,M3.c1,FAIL,0.000,200.000,0.190,200.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M3.c1_cap0.05_r0,-,EXTENT,99.985,198.990,100.205,200.250,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M3.c1_cap0.05_r0,M3.c1,PASS,100.000,200.000,100.190,200.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M3.c1_cap0.05_r90,-,EXTENT,198.990,199.985,200.250,200.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M3.c1_cap0.05_r90,M3.c1,PASS,200.000,200.000,200.190,200.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M3.c1_cap0.055_r0,-,EXTENT,299.985,198.990,300.205,200.255,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M3.c1_cap0.055_r0,M3.c1,PASS,300.000,200.000,300.190,200.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M3.c1_cap0.055_r90,-,EXTENT,398.990,199.985,400.255,200.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M3.c1_cap0.055_r90,M3.c1,PASS,400.000,200.000,400.190,200.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M4.c1_empty,-,EXTENT,499.990,199.990,500.210,202.010,"No cut exists, hence no cut endcap violation."
+M4.c1_empty,M4.c1,PASS,499.990,199.990,500.210,202.010,"DRM p.36: No cut exists, hence no cut endcap violation."
+M4.c1_cap0.045_r0,-,EXTENT,599.985,198.990,600.205,200.245,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M4.c1_cap0.045_r0,M4.c1,FAIL,600.000,200.000,600.190,200.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M4.c1_cap0.045_r90,-,EXTENT,698.990,199.985,700.245,200.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M4.c1_cap0.045_r90,M4.c1,FAIL,700.000,200.000,700.190,200.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M4.c1_cap0.05_r0,-,EXTENT,-0.015,298.990,0.205,300.250,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M4.c1_cap0.05_r0,M4.c1,PASS,0.000,300.000,0.190,300.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M4.c1_cap0.05_r90,-,EXTENT,98.990,299.985,100.250,300.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M4.c1_cap0.05_r90,M4.c1,PASS,100.000,300.000,100.190,300.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M4.c1_cap0.055_r0,-,EXTENT,199.985,298.990,200.205,300.255,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M4.c1_cap0.055_r0,M4.c1,PASS,200.000,300.000,200.190,300.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M4.c1_cap0.055_r90,-,EXTENT,298.990,299.985,300.255,300.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M4.c1_cap0.055_r90,M4.c1,PASS,300.000,300.000,300.190,300.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M5.c1_empty,-,EXTENT,399.990,299.990,400.210,302.010,"No cut exists, hence no cut endcap violation."
+M5.c1_empty,M5.c1,PASS,399.990,299.990,400.210,302.010,"DRM p.36: No cut exists, hence no cut endcap violation."
+M5.c1_cap0.045_r0,-,EXTENT,499.985,298.990,500.205,300.245,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M5.c1_cap0.045_r0,M5.c1,FAIL,500.000,300.000,500.190,300.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M5.c1_cap0.045_r90,-,EXTENT,598.990,299.985,600.245,300.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M5.c1_cap0.045_r90,M5.c1,FAIL,600.000,300.000,600.190,300.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M5.c1_cap0.05_r0,-,EXTENT,699.985,298.990,700.205,300.250,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M5.c1_cap0.05_r0,M5.c1,PASS,700.000,300.000,700.190,300.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M5.c1_cap0.05_r90,-,EXTENT,-1.010,399.985,0.250,400.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M5.c1_cap0.05_r90,M5.c1,PASS,0.000,400.000,0.190,400.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M5.c1_cap0.055_r0,-,EXTENT,99.985,398.990,100.205,400.255,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M5.c1_cap0.055_r0,M5.c1,PASS,100.000,400.000,100.190,400.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M5.c1_cap0.055_r90,-,EXTENT,198.990,399.985,200.255,400.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+M5.c1_cap0.055_r90,M5.c1,PASS,200.000,400.000,200.190,400.190,DRM p.36: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V1.c1_empty,-,EXTENT,299.990,399.990,300.210,402.010,"No cut exists, hence no cut endcap violation."
+V1.c1_empty,V1.c1,PASS,299.990,399.990,300.210,402.010,"DRM p.38: No cut exists, hence no cut endcap violation."
+V1.c1_cap0.045_r0,-,EXTENT,399.980,398.990,400.210,400.245,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V1.c1_cap0.045_r0,V1.c1,FAIL,400.000,400.000,400.190,400.190,DRM p.38: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V1.c1_cap0.045_r0,M2.c,MAY,399.980,398.990,400.210,400.245,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V1.c1_cap0.045_r90,-,EXTENT,498.990,399.980,500.245,400.210,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V1.c1_cap0.045_r90,V1.c1,FAIL,500.000,400.000,500.190,400.190,DRM p.38: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V1.c1_cap0.045_r90,M2.c,MAY,498.990,399.980,500.245,400.210,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V1.c1_cap0.05_r0,-,EXTENT,599.980,398.990,600.210,400.250,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V1.c1_cap0.05_r0,V1.c1,PASS,600.000,400.000,600.190,400.190,DRM p.38: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V1.c1_cap0.05_r0,M2.c,MAY,599.980,398.990,600.210,400.250,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V1.c1_cap0.05_r90,-,EXTENT,698.990,399.980,700.250,400.210,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V1.c1_cap0.05_r90,V1.c1,PASS,700.000,400.000,700.190,400.190,DRM p.38: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V1.c1_cap0.05_r90,M2.c,MAY,698.990,399.980,700.250,400.210,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V1.c1_cap0.055_r0,-,EXTENT,-0.020,498.990,0.210,500.255,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V1.c1_cap0.055_r0,V1.c1,PASS,0.000,500.000,0.190,500.190,DRM p.38: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V1.c1_cap0.055_r0,M2.c,MAY,-0.020,498.990,0.210,500.255,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V1.c1_cap0.055_r90,-,EXTENT,98.990,499.980,100.255,500.210,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V1.c1_cap0.055_r90,V1.c1,PASS,100.000,500.000,100.190,500.190,DRM p.38: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V1.c1_cap0.055_r90,M2.c,MAY,98.990,499.980,100.255,500.210,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V2.c1_empty,-,EXTENT,199.990,499.990,200.210,502.010,"No cut exists, hence no cut endcap violation."
+V2.c1_empty,V2.c1,PASS,199.990,499.990,200.210,502.010,"DRM p.39: No cut exists, hence no cut endcap violation."
+V2.c1_cap0.045_r0,-,EXTENT,299.985,498.990,300.205,500.245,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V2.c1_cap0.045_r0,V2.c1,FAIL,300.000,500.000,300.190,500.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V2.c1_cap0.045_r0,M3.c,MAY,299.985,498.990,300.205,500.245,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V2.c1_cap0.045_r90,-,EXTENT,398.990,499.985,400.245,500.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V2.c1_cap0.045_r90,V2.c1,FAIL,400.000,500.000,400.190,500.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V2.c1_cap0.045_r90,M3.c,MAY,398.990,499.985,400.245,500.205,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V2.c1_cap0.05_r0,-,EXTENT,499.985,498.990,500.205,500.250,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V2.c1_cap0.05_r0,V2.c1,PASS,500.000,500.000,500.190,500.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V2.c1_cap0.05_r0,M3.c,MAY,499.985,498.990,500.205,500.250,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V2.c1_cap0.05_r90,-,EXTENT,598.990,499.985,600.250,500.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V2.c1_cap0.05_r90,V2.c1,PASS,600.000,500.000,600.190,500.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V2.c1_cap0.05_r90,M3.c,MAY,598.990,499.985,600.250,500.205,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V2.c1_cap0.055_r0,-,EXTENT,699.985,498.990,700.205,500.255,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V2.c1_cap0.055_r0,V2.c1,PASS,700.000,500.000,700.190,500.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V2.c1_cap0.055_r0,M3.c,MAY,699.985,498.990,700.205,500.255,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V2.c1_cap0.055_r90,-,EXTENT,-1.010,599.985,0.255,600.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V2.c1_cap0.055_r90,V2.c1,PASS,0.000,600.000,0.190,600.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V2.c1_cap0.055_r90,M3.c,MAY,-1.010,599.985,0.255,600.205,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V3.c1_empty,-,EXTENT,99.990,599.990,100.210,602.010,"No cut exists, hence no cut endcap violation."
+V3.c1_empty,V3.c1,PASS,99.990,599.990,100.210,602.010,"DRM p.39: No cut exists, hence no cut endcap violation."
+V3.c1_cap0.045_r0,-,EXTENT,199.985,598.990,200.205,600.245,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V3.c1_cap0.045_r0,V3.c1,FAIL,200.000,600.000,200.190,600.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V3.c1_cap0.045_r0,M4.c,MAY,199.985,598.990,200.205,600.245,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V3.c1_cap0.045_r90,-,EXTENT,298.990,599.985,300.245,600.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V3.c1_cap0.045_r90,V3.c1,FAIL,300.000,600.000,300.190,600.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V3.c1_cap0.045_r90,M4.c,MAY,298.990,599.985,300.245,600.205,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V3.c1_cap0.05_r0,-,EXTENT,399.985,598.990,400.205,600.250,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V3.c1_cap0.05_r0,V3.c1,PASS,400.000,600.000,400.190,600.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V3.c1_cap0.05_r0,M4.c,MAY,399.985,598.990,400.205,600.250,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V3.c1_cap0.05_r90,-,EXTENT,498.990,599.985,500.250,600.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V3.c1_cap0.05_r90,V3.c1,PASS,500.000,600.000,500.190,600.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V3.c1_cap0.05_r90,M4.c,MAY,498.990,599.985,500.250,600.205,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V3.c1_cap0.055_r0,-,EXTENT,599.985,598.990,600.205,600.255,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V3.c1_cap0.055_r0,V3.c1,PASS,600.000,600.000,600.190,600.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V3.c1_cap0.055_r0,M4.c,MAY,599.985,598.990,600.205,600.255,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V3.c1_cap0.055_r90,-,EXTENT,698.990,599.985,700.255,600.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V3.c1_cap0.055_r90,V3.c1,PASS,700.000,600.000,700.190,600.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V3.c1_cap0.055_r90,M4.c,MAY,698.990,599.985,700.255,600.205,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V4.c1_empty,-,EXTENT,-0.010,699.990,0.210,702.010,"No cut exists, hence no cut endcap violation."
+V4.c1_empty,V4.c1,PASS,-0.010,699.990,0.210,702.010,"DRM p.39: No cut exists, hence no cut endcap violation."
+V4.c1_cap0.045_r0,-,EXTENT,99.985,698.990,100.205,700.245,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V4.c1_cap0.045_r0,V4.c1,FAIL,100.000,700.000,100.190,700.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V4.c1_cap0.045_r0,M5.c,MAY,99.985,698.990,100.205,700.245,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V4.c1_cap0.045_r90,-,EXTENT,198.990,699.985,200.245,700.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V4.c1_cap0.045_r90,V4.c1,FAIL,200.000,700.000,200.190,700.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V4.c1_cap0.045_r90,M5.c,MAY,198.990,699.985,200.245,700.205,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V4.c1_cap0.05_r0,-,EXTENT,299.985,698.990,300.205,700.250,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V4.c1_cap0.05_r0,V4.c1,PASS,300.000,700.000,300.190,700.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V4.c1_cap0.05_r0,M5.c,MAY,299.985,698.990,300.205,700.250,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V4.c1_cap0.05_r90,-,EXTENT,398.990,699.985,400.250,700.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V4.c1_cap0.05_r90,V4.c1,PASS,400.000,700.000,400.190,700.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V4.c1_cap0.05_r90,M5.c,MAY,398.990,699.985,400.250,700.205,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V4.c1_cap0.055_r0,-,EXTENT,499.985,698.990,500.205,700.255,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V4.c1_cap0.055_r0,V4.c1,PASS,500.000,700.000,500.190,700.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V4.c1_cap0.055_r0,M5.c,MAY,499.985,698.990,500.205,700.255,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.
+V4.c1_cap0.055_r90,-,EXTENT,598.990,699.985,600.255,700.205,A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V4.c1_cap0.055_r90,V4.c1,PASS,600.000,700.000,600.190,700.190,DRM p.39: A long metal line has its short end edge 0.045/0.050/0.055 past the cut.
+V4.c1_cap0.055_r90,M5.c,MAY,598.990,699.985,600.255,700.205,Unrelated to selected frozen checks: Endcap oracle has no upper metal enclosure on the opposite side of the via.

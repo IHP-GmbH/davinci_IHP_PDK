@@ -1,0 +1,41 @@
+# The deck as an installable package: `pip install .` from this folder (or a
+# wheel built from it) gives the command `davinci-drc-ihp`, which runs this
+# deck's run_drc.py with the same options. Running `python3 run_drc.py` from
+# the checkout is unchanged.
+#
+# The repository root is mapped to the package `davinci_drc_ihp` (no file
+# moves): the decks each have top-level `rule_decks` and `deck_version`
+# modules, which would collide if installed side by side as they are.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "davinci-drc-ihp"
+dynamic = ["version"]
+description = "IHP SG13G2 design-rule deck for the Davinci DRC engine"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# The engine range must equal deck_version.ENGINE_MIN / ENGINE_BELOW; the
+# runner checks it again at run time and refuses an engine outside it.
+# The engine is the deck's only dependency: besides the standard library
+# the deck imports only the engine.
+dependencies = ["davinci>=1.4.0,<2.0.0"]
+
+[project.scripts]
+davinci-drc-ihp = "davinci_drc_ihp.drc_cli:main"
+
+[tool.setuptools]
+package-dir = { "davinci_drc_ihp" = "." }
+packages = ["davinci_drc_ihp", "davinci_drc_ihp.rule_decks",
+            "davinci_drc_ihp.rule_decks.beol", "davinci_drc_ihp.rule_decks.feol",
+            "davinci_drc_ihp.rule_decks.forbidden", "davinci_drc_ihp.rule_decks.maximal",
+            "davinci_drc_ihp.rule_decks.geometry", "davinci_drc_ihp.rule_decks.pin"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+"davinci_drc_ihp.rule_decks" = ["*.json"]
+
+[tool.setuptools.dynamic]
+version = { attr = "davinci_drc_ihp.deck_version.__version__" }

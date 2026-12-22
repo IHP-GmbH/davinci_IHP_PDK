@@ -1,0 +1,26 @@
+name: Security report
+description: A security problem in the runner, the reports, the installed command or CI
+title: "Security: "
+labels: ["security"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What you found
+      description: What goes wrong, and what it lets someone do.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: The output of `davinci-drc-ihp --version`, or the commit.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps or input that show it
+      description: The command, and the layout or --drc_json file (attach a small one if you can).
+    validations:
+      required: true

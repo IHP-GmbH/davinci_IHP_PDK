@@ -1,0 +1,284 @@
+# expectations for maximal_5_16_5_26_metal_via.gds, top cell maximal_5_16_5_26_metal_via; 5.16-5.17 Metal(n) c/c1/d, 5.18 Metal(n):filler, 5.19-5.20 Via(n) b1/c1, 5.23 / 5.26 TopMetal fillers
+# coordinates in um, top-cell frame; format: testing/README.md (maximal rules)
+structure,rule,expect,x0,y0,x1,y1,note
+M1.c_FAIL,-,EXTENT,0.000,0.000,1.000,2.000,"Metal1 line from x=0.425, Cont at x 0.42-0.58, p.35"
+M1.c_FAIL,M1.c,FAIL,0.420,0.920,0.580,1.080,
+M1.c_FAIL,Cnt.h,MAY,0.000,0.000,1.000,2.000,the Cont is not fully covered
+M1.c_PASS,-,EXTENT,9.000,0.000,10.000,2.000,"Metal1 line from x=0.42, Cont at x 0.42-0.58, p.35"
+M1.c_PASS,M1.c,PASS,9.000,0.000,10.000,2.000,
+M1.c_PASS,M1.c1,PASS,9.000,0.000,10.000,2.000,
+M1.c1_FAIL_lineend,-,EXTENT,18.000,0.000,19.000,2.000,"0.16 Metal1 line ending 0.045 past the Cont, p.35"
+M1.c1_FAIL_lineend,M1.c1,FAIL,18.420,1.580,18.580,1.625,
+M1.c1_FAIL_corner,-,EXTENT,27.000,0.000,28.200,1.200,"Cont at a Metal1 corner, both corner sides 0.045, p.35 Note 1"
+M1.c1_FAIL_corner,M1.c1,FAIL,27.375,0.620,27.580,0.825,
+M1.c1_PASS_lineend,-,EXTENT,36.200,0.000,37.200,2.000,"0.16 Metal1 line ending 0.05 past the Cont, p.35"
+M1.c1_PASS_lineend,M1.c1,PASS,36.200,0.000,37.200,2.000,
+M1.c1_PASS_lineend,M1.c,PASS,36.200,0.000,37.200,2.000,
+M1.c1_PASS_corner,-,EXTENT,45.200,0.000,46.400,1.200,"Cont at a Metal1 corner, both corner sides 0.05, p.35 Note 1"
+M1.c1_PASS_corner,M1.c1,PASS,45.200,0.000,46.400,1.200,
+M1.c1_PASS_corner_one_side,-,EXTENT,54.400,0.000,55.600,1.200,"Cont at a Metal1 corner: top 0.05 (endcap), left 0 (M1.c), Note 1 p.35"
+M1.c1_PASS_corner_one_side,M1.c1,PASS,54.400,0.000,55.600,1.200,
+M1.c1_PASS_corner_one_side,M1.c,PASS,54.400,0.000,55.600,1.200,
+M1.c1_PASS_line_middle,-,EXTENT,63.600,0.000,64.600,3.000,"Cont in the middle of a 0.16 Metal1 line: no endcap, p.35"
+M1.c1_PASS_line_middle,M1.c1,PASS,63.600,0.000,64.600,3.000,
+M1.c1_PASS_line_middle,M1.c,PASS,63.600,0.000,64.600,3.000,
+M1.d_FAIL_area,-,EXTENT,72.600,0.000,72.800,0.445,"Metal1 0.2 x 0.445, 0.089 / 0.090 um2, p.35"
+M1.d_FAIL_area,M1.d,FAIL,72.600,0.000,72.800,0.445,
+M1.d_PASS_area,-,EXTENT,80.800,0.000,81.000,0.450,"Metal1 0.2 x 0.45, 0.089 / 0.090 um2, p.35"
+M1.d_PASS_area,M1.d,PASS,80.800,0.000,81.000,0.450,
+M2.c_FAIL,-,EXTENT,89.000,0.000,89.390,1.600,"Metal2 line 0.2 wide from x=0.1, Via1 at x 0.1-0.29, p.36"
+M2.c_FAIL,M2.c,FAIL,89.100,0.700,89.290,0.890,
+M2.c_PASS,-,EXTENT,97.390,0.000,97.780,1.600,"Metal2 line 0.2 wide from x=0.095, Via1 at x 0.1-0.29, p.36"
+M2.c_PASS,M2.c,PASS,97.390,0.000,97.780,1.600,
+M2.c_PASS,M2.c1,PASS,97.390,0.000,97.780,1.600,
+M2.c1_FAIL_lineend,-,EXTENT,105.780,0.000,106.170,0.990,"0.2 Metal2 line ending 0.045 past Via1, p.36"
+M2.c1_FAIL_lineend,M2.c1,FAIL,105.880,0.890,106.070,0.935,
+M2.c1_FAIL_corner,-,EXTENT,114.170,0.000,115.170,0.990,"Via1 at an Metal2 corner, both corner sides 0.045, p.36 Note 1"
+M2.c1_FAIL_corner,M2.c1,FAIL,114.225,0.700,114.460,0.935,
+M2.c1_PASS_lineend,-,EXTENT,0.000,11.000,0.390,11.990,"0.2 Metal2 line ending 0.05 past Via1, p.36"
+M2.c1_PASS_lineend,M2.c1,PASS,0.000,11.000,0.390,11.990,
+M2.c1_PASS_lineend,M2.c,PASS,0.000,11.000,0.390,11.990,
+M2.c1_PASS_corner,-,EXTENT,8.390,11.000,9.390,11.990,"Via1 at an Metal2 corner, both corner sides 0.05, p.36 Note 1"
+M2.c1_PASS_corner,M2.c1,PASS,8.390,11.000,9.390,11.990,
+M2.c1_PASS_corner_one_side,-,EXTENT,17.390,11.000,18.390,11.990,"Via1 at an Metal2 corner: top 0.05, left 0.005, p.36 Note 1"
+M2.c1_PASS_corner_one_side,M2.c1,PASS,17.390,11.000,18.390,11.990,
+M2.c1_PASS_corner_one_side,M2.c,PASS,17.390,11.000,18.390,11.990,
+M2.d_FAIL_area,-,EXTENT,26.390,11.000,26.590,11.715,"Metal2 0.2 x 0.715, 0.143 / 0.144 um2, p.36"
+M2.d_FAIL_area,M2.d,FAIL,26.390,11.000,26.590,11.715,
+M2.d_PASS_area,-,EXTENT,34.590,11.000,34.790,11.720,"Metal2 0.2 x 0.72, 0.143 / 0.144 um2, p.36"
+M2.d_PASS_area,M2.d,PASS,34.590,11.000,34.790,11.720,
+M3.c_FAIL,-,EXTENT,42.790,11.000,43.180,12.600,"Metal3 line 0.2 wide from x=0.1, Via2 at x 0.1-0.29, p.36"
+M3.c_FAIL,M3.c,FAIL,42.890,11.700,43.080,11.890,
+M3.c_PASS,-,EXTENT,51.180,11.000,51.570,12.600,"Metal3 line 0.2 wide from x=0.095, Via2 at x 0.1-0.29, p.36"
+M3.c_PASS,M3.c,PASS,51.180,11.000,51.570,12.600,
+M3.c_PASS,M3.c1,PASS,51.180,11.000,51.570,12.600,
+M3.c1_FAIL_lineend,-,EXTENT,59.570,11.000,59.960,11.990,"0.2 Metal3 line ending 0.045 past Via2, p.36"
+M3.c1_FAIL_lineend,M3.c1,FAIL,59.670,11.890,59.860,11.935,
+M3.c1_FAIL_corner,-,EXTENT,67.960,11.000,68.960,11.990,"Via2 at an Metal3 corner, both corner sides 0.045, p.36 Note 1"
+M3.c1_FAIL_corner,M3.c1,FAIL,68.015,11.700,68.250,11.935,
+M3.c1_PASS_lineend,-,EXTENT,76.960,11.000,77.350,11.990,"0.2 Metal3 line ending 0.05 past Via2, p.36"
+M3.c1_PASS_lineend,M3.c1,PASS,76.960,11.000,77.350,11.990,
+M3.c1_PASS_lineend,M3.c,PASS,76.960,11.000,77.350,11.990,
+M3.c1_PASS_corner,-,EXTENT,85.350,11.000,86.350,11.990,"Via2 at an Metal3 corner, both corner sides 0.05, p.36 Note 1"
+M3.c1_PASS_corner,M3.c1,PASS,85.350,11.000,86.350,11.990,
+M3.c1_PASS_corner_one_side,-,EXTENT,94.350,11.000,95.350,11.990,"Via2 at an Metal3 corner: top 0.05, left 0.005, p.36 Note 1"
+M3.c1_PASS_corner_one_side,M3.c1,PASS,94.350,11.000,95.350,11.990,
+M3.c1_PASS_corner_one_side,M3.c,PASS,94.350,11.000,95.350,11.990,
+M3.d_FAIL_area,-,EXTENT,103.350,11.000,103.550,11.715,"Metal3 0.2 x 0.715, 0.143 / 0.144 um2, p.36"
+M3.d_FAIL_area,M3.d,FAIL,103.350,11.000,103.550,11.715,
+M3.d_PASS_area,-,EXTENT,111.550,11.000,111.750,11.720,"Metal3 0.2 x 0.72, 0.143 / 0.144 um2, p.36"
+M3.d_PASS_area,M3.d,PASS,111.550,11.000,111.750,11.720,
+M4.c_FAIL,-,EXTENT,0.000,20.600,0.390,22.200,"Metal4 line 0.2 wide from x=0.1, Via3 at x 0.1-0.29, p.36"
+M4.c_FAIL,M4.c,FAIL,0.100,21.300,0.290,21.490,
+M4.c_PASS,-,EXTENT,8.390,20.600,8.780,22.200,"Metal4 line 0.2 wide from x=0.095, Via3 at x 0.1-0.29, p.36"
+M4.c_PASS,M4.c,PASS,8.390,20.600,8.780,22.200,
+M4.c_PASS,M4.c1,PASS,8.390,20.600,8.780,22.200,
+M4.c1_FAIL_lineend,-,EXTENT,16.780,20.600,17.170,21.590,"0.2 Metal4 line ending 0.045 past Via3, p.36"
+M4.c1_FAIL_lineend,M4.c1,FAIL,16.880,21.490,17.070,21.535,
+M4.c1_FAIL_corner,-,EXTENT,25.170,20.600,26.170,21.590,"Via3 at an Metal4 corner, both corner sides 0.045, p.36 Note 1"
+M4.c1_FAIL_corner,M4.c1,FAIL,25.225,21.300,25.460,21.535,
+M4.c1_PASS_lineend,-,EXTENT,34.170,20.600,34.560,21.590,"0.2 Metal4 line ending 0.05 past Via3, p.36"
+M4.c1_PASS_lineend,M4.c1,PASS,34.170,20.600,34.560,21.590,
+M4.c1_PASS_lineend,M4.c,PASS,34.170,20.600,34.560,21.590,
+M4.c1_PASS_corner,-,EXTENT,42.560,20.600,43.560,21.590,"Via3 at an Metal4 corner, both corner sides 0.05, p.36 Note 1"
+M4.c1_PASS_corner,M4.c1,PASS,42.560,20.600,43.560,21.590,
+M4.c1_PASS_corner_one_side,-,EXTENT,51.560,20.600,52.560,21.590,"Via3 at an Metal4 corner: top 0.05, left 0.005, p.36 Note 1"
+M4.c1_PASS_corner_one_side,M4.c1,PASS,51.560,20.600,52.560,21.590,
+M4.c1_PASS_corner_one_side,M4.c,PASS,51.560,20.600,52.560,21.590,
+M4.d_FAIL_area,-,EXTENT,60.560,20.600,60.760,21.315,"Metal4 0.2 x 0.715, 0.143 / 0.144 um2, p.36"
+M4.d_FAIL_area,M4.d,FAIL,60.560,20.600,60.760,21.315,
+M4.d_PASS_area,-,EXTENT,68.760,20.600,68.960,21.320,"Metal4 0.2 x 0.72, 0.143 / 0.144 um2, p.36"
+M4.d_PASS_area,M4.d,PASS,68.760,20.600,68.960,21.320,
+M5.c_FAIL,-,EXTENT,76.960,20.600,77.350,22.200,"Metal5 line 0.2 wide from x=0.1, Via4 at x 0.1-0.29, p.36"
+M5.c_FAIL,M5.c,FAIL,77.060,21.300,77.250,21.490,
+M5.c_PASS,-,EXTENT,85.350,20.600,85.740,22.200,"Metal5 line 0.2 wide from x=0.095, Via4 at x 0.1-0.29, p.36"
+M5.c_PASS,M5.c,PASS,85.350,20.600,85.740,22.200,
+M5.c_PASS,M5.c1,PASS,85.350,20.600,85.740,22.200,
+M5.c1_FAIL_lineend,-,EXTENT,93.740,20.600,94.130,21.590,"0.2 Metal5 line ending 0.045 past Via4, p.36"
+M5.c1_FAIL_lineend,M5.c1,FAIL,93.840,21.490,94.030,21.535,
+M5.c1_FAIL_corner,-,EXTENT,102.130,20.600,103.130,21.590,"Via4 at an Metal5 corner, both corner sides 0.045, p.36 Note 1"
+M5.c1_FAIL_corner,M5.c1,FAIL,102.185,21.300,102.420,21.535,
+M5.c1_PASS_lineend,-,EXTENT,111.130,20.600,111.520,21.590,"0.2 Metal5 line ending 0.05 past Via4, p.36"
+M5.c1_PASS_lineend,M5.c1,PASS,111.130,20.600,111.520,21.590,
+M5.c1_PASS_lineend,M5.c,PASS,111.130,20.600,111.520,21.590,
+M5.c1_PASS_corner,-,EXTENT,0.000,30.200,1.000,31.190,"Via4 at an Metal5 corner, both corner sides 0.05, p.36 Note 1"
+M5.c1_PASS_corner,M5.c1,PASS,0.000,30.200,1.000,31.190,
+M5.c1_PASS_corner_one_side,-,EXTENT,9.000,30.200,10.000,31.190,"Via4 at an Metal5 corner: top 0.05, left 0.005, p.36 Note 1"
+M5.c1_PASS_corner_one_side,M5.c1,PASS,9.000,30.200,10.000,31.190,
+M5.c1_PASS_corner_one_side,M5.c,PASS,9.000,30.200,10.000,31.190,
+M5.d_FAIL_area,-,EXTENT,18.000,30.200,18.200,30.915,"Metal5 0.2 x 0.715, 0.143 / 0.144 um2, p.36"
+M5.d_FAIL_area,M5.d,FAIL,18.000,30.200,18.200,30.915,
+M5.d_PASS_area,-,EXTENT,26.200,30.200,26.400,30.920,"Metal5 0.2 x 0.72, 0.143 / 0.144 um2, p.36"
+M5.d_PASS_area,M5.d,PASS,26.200,30.200,26.400,30.920,
+V1.c1_FAIL_lineend,-,EXTENT,34.400,30.200,34.790,31.190,"Metal1 line ending 0.045 past Via1, p.38-39"
+V1.c1_FAIL_lineend,V1.c1,FAIL,34.500,31.090,34.690,31.135,
+V1.c1_FAIL_corner,-,EXTENT,42.790,30.200,43.790,31.190,"Via1 at a Metal1 corner, both corner sides 0.045, p.38-39 Note 2"
+V1.c1_FAIL_corner,V1.c1,FAIL,42.845,30.900,43.080,31.135,
+V1.c1_PASS_lineend,-,EXTENT,51.790,30.200,52.180,31.190,"Metal1 line ending 0.05 past Via1, p.38-39"
+V1.c1_PASS_lineend,V1.c1,PASS,51.790,30.200,52.180,31.190,
+V1.c1_PASS_corner,-,EXTENT,60.180,30.200,61.180,31.190,"Via1 at a Metal1 corner, both corner sides 0.05, p.38-39 Note 2"
+V1.c1_PASS_corner,V1.c1,PASS,60.180,30.200,61.180,31.190,
+V1.c1_PASS_corner_one_side,-,EXTENT,69.180,30.200,70.180,31.190,"Via1 at a Metal1 corner: top 0.05, left 0.01, Note 2 p.38-39"
+V1.c1_PASS_corner_one_side,V1.c1,PASS,69.180,30.200,70.180,31.190,
+V2.c1_FAIL_lineend,-,EXTENT,78.180,30.200,78.570,31.190,"Metal2 line ending 0.045 past Via2, p.38-39"
+V2.c1_FAIL_lineend,V2.c1,FAIL,78.280,31.090,78.470,31.135,
+V2.c1_FAIL_corner,-,EXTENT,86.570,30.200,87.570,31.190,"Via2 at a Metal2 corner, both corner sides 0.045, p.38-39 Note 2"
+V2.c1_FAIL_corner,V2.c1,FAIL,86.625,30.900,86.860,31.135,
+V2.c1_PASS_lineend,-,EXTENT,95.570,30.200,95.960,31.190,"Metal2 line ending 0.05 past Via2, p.38-39"
+V2.c1_PASS_lineend,V2.c1,PASS,95.570,30.200,95.960,31.190,
+V2.c1_PASS_corner,-,EXTENT,103.960,30.200,104.960,31.190,"Via2 at a Metal2 corner, both corner sides 0.05, p.38-39 Note 2"
+V2.c1_PASS_corner,V2.c1,PASS,103.960,30.200,104.960,31.190,
+V2.c1_PASS_corner_one_side,-,EXTENT,112.960,30.200,113.960,31.190,"Via2 at a Metal2 corner: top 0.05, left 0.005, Note 2 p.38-39"
+V2.c1_PASS_corner_one_side,V2.c1,PASS,112.960,30.200,113.960,31.190,
+V3.c1_FAIL_lineend,-,EXTENT,0.000,39.190,0.390,40.180,"Metal3 line ending 0.045 past Via3, p.38-39"
+V3.c1_FAIL_lineend,V3.c1,FAIL,0.100,40.080,0.290,40.125,
+V3.c1_FAIL_corner,-,EXTENT,8.390,39.190,9.390,40.180,"Via3 at a Metal3 corner, both corner sides 0.045, p.38-39 Note 2"
+V3.c1_FAIL_corner,V3.c1,FAIL,8.445,39.890,8.680,40.125,
+V3.c1_PASS_lineend,-,EXTENT,17.390,39.190,17.780,40.180,"Metal3 line ending 0.05 past Via3, p.38-39"
+V3.c1_PASS_lineend,V3.c1,PASS,17.390,39.190,17.780,40.180,
+V3.c1_PASS_corner,-,EXTENT,25.780,39.190,26.780,40.180,"Via3 at a Metal3 corner, both corner sides 0.05, p.38-39 Note 2"
+V3.c1_PASS_corner,V3.c1,PASS,25.780,39.190,26.780,40.180,
+V3.c1_PASS_corner_one_side,-,EXTENT,34.780,39.190,35.780,40.180,"Via3 at a Metal3 corner: top 0.05, left 0.005, Note 2 p.38-39"
+V3.c1_PASS_corner_one_side,V3.c1,PASS,34.780,39.190,35.780,40.180,
+V4.c1_FAIL_lineend,-,EXTENT,43.780,39.190,44.170,40.180,"Metal4 line ending 0.045 past Via4, p.38-39"
+V4.c1_FAIL_lineend,V4.c1,FAIL,43.880,40.080,44.070,40.125,
+V4.c1_FAIL_corner,-,EXTENT,52.170,39.190,53.170,40.180,"Via4 at a Metal4 corner, both corner sides 0.045, p.38-39 Note 2"
+V4.c1_FAIL_corner,V4.c1,FAIL,52.225,39.890,52.460,40.125,
+V4.c1_PASS_lineend,-,EXTENT,61.170,39.190,61.560,40.180,"Metal4 line ending 0.05 past Via4, p.38-39"
+V4.c1_PASS_lineend,V4.c1,PASS,61.170,39.190,61.560,40.180,
+V4.c1_PASS_corner,-,EXTENT,69.560,39.190,70.560,40.180,"Via4 at a Metal4 corner, both corner sides 0.05, p.38-39 Note 2"
+V4.c1_PASS_corner,V4.c1,PASS,69.560,39.190,70.560,40.180,
+V4.c1_PASS_corner_one_side,-,EXTENT,78.560,39.190,79.560,40.180,"Via4 at a Metal4 corner: top 0.05, left 0.005, Note 2 p.38-39"
+V4.c1_PASS_corner_one_side,V4.c1,PASS,78.560,39.190,79.560,40.180,
+V1.b1_FAIL_4x4,-,EXTENT,87.560,39.190,89.375,41.005,"4 x 4 Via1 at 0.285 / 0.285, p.38-39"
+V1.b1_FAIL_4x4,V1.b1,FAIL,87.660,39.290,89.275,40.905,
+V1.b1_FAIL_4x4_x0.285_y0.22,-,EXTENT,97.375,39.190,99.190,40.810,"4 x 4 Via1 at 0.285 / 0.22, p.38-39"
+V1.b1_FAIL_4x4_x0.285_y0.22,V1.b1,FAIL,97.475,39.290,99.090,40.710,
+V1.b1_PASS_4x4,-,EXTENT,107.190,39.190,109.020,41.020,"4 x 4 Via1 at 0.29 / 0.29, p.38-39"
+V1.b1_PASS_4x4,V1.b1,PASS,107.190,39.190,109.020,41.020,
+V1.b1_PASS_4x4_one_direction,-,EXTENT,117.020,39.190,118.850,40.810,"4 x 4 Via1 at 0.29 / 0.22, p.38-39"
+V1.b1_PASS_4x4_one_direction,V1.b1,PASS,117.020,39.190,118.850,40.810,
+V1.b1_PASS_3cols,-,EXTENT,0.000,49.020,1.210,50.640,"3 x 4 Via1 at 0.22 / 0.22, p.38-39"
+V1.b1_PASS_3cols,V1.b1,PASS,0.000,49.020,1.210,50.640,
+V1.b1_PASS_3rows,-,EXTENT,9.210,49.020,10.830,50.230,"4 x 3 Via1 at 0.22 / 0.22, p.38-39"
+V1.b1_PASS_3rows,V1.b1,PASS,9.210,49.020,10.830,50.230,
+V2.b1_FAIL_4x4,-,EXTENT,18.830,49.020,20.645,50.835,"4 x 4 Via2 at 0.285 / 0.285, p.38-39"
+V2.b1_FAIL_4x4,V2.b1,FAIL,18.930,49.120,20.545,50.735,
+V2.b1_FAIL_4x4_x0.285_y0.22,-,EXTENT,28.645,49.020,30.460,50.640,"4 x 4 Via2 at 0.285 / 0.22, p.38-39"
+V2.b1_FAIL_4x4_x0.285_y0.22,V2.b1,FAIL,28.745,49.120,30.360,50.540,
+V2.b1_PASS_4x4,-,EXTENT,38.460,49.020,40.290,50.850,"4 x 4 Via2 at 0.29 / 0.29, p.38-39"
+V2.b1_PASS_4x4,V2.b1,PASS,38.460,49.020,40.290,50.850,
+V2.b1_PASS_4x4_one_direction,-,EXTENT,48.290,49.020,50.120,50.640,"4 x 4 Via2 at 0.29 / 0.22, p.38-39"
+V2.b1_PASS_4x4_one_direction,V2.b1,PASS,48.290,49.020,50.120,50.640,
+V2.b1_PASS_3cols,-,EXTENT,58.120,49.020,59.330,50.640,"3 x 4 Via2 at 0.22 / 0.22, p.38-39"
+V2.b1_PASS_3cols,V2.b1,PASS,58.120,49.020,59.330,50.640,
+V2.b1_PASS_3rows,-,EXTENT,67.330,49.020,68.950,50.230,"4 x 3 Via2 at 0.22 / 0.22, p.38-39"
+V2.b1_PASS_3rows,V2.b1,PASS,67.330,49.020,68.950,50.230,
+V3.b1_FAIL_4x4,-,EXTENT,76.950,49.020,78.765,50.835,"4 x 4 Via3 at 0.285 / 0.285, p.38-39"
+V3.b1_FAIL_4x4,V3.b1,FAIL,77.050,49.120,78.665,50.735,
+V3.b1_FAIL_4x4_x0.285_y0.22,-,EXTENT,86.765,49.020,88.580,50.640,"4 x 4 Via3 at 0.285 / 0.22, p.38-39"
+V3.b1_FAIL_4x4_x0.285_y0.22,V3.b1,FAIL,86.865,49.120,88.480,50.540,
+V3.b1_PASS_4x4,-,EXTENT,96.580,49.020,98.410,50.850,"4 x 4 Via3 at 0.29 / 0.29, p.38-39"
+V3.b1_PASS_4x4,V3.b1,PASS,96.580,49.020,98.410,50.850,
+V3.b1_PASS_4x4_one_direction,-,EXTENT,106.410,49.020,108.240,50.640,"4 x 4 Via3 at 0.29 / 0.22, p.38-39"
+V3.b1_PASS_4x4_one_direction,V3.b1,PASS,106.410,49.020,108.240,50.640,
+V3.b1_PASS_3cols,-,EXTENT,116.240,49.020,117.450,50.640,"3 x 4 Via3 at 0.22 / 0.22, p.38-39"
+V3.b1_PASS_3cols,V3.b1,PASS,116.240,49.020,117.450,50.640,
+V3.b1_PASS_3rows,-,EXTENT,0.000,58.850,1.620,60.060,"4 x 3 Via3 at 0.22 / 0.22, p.38-39"
+V3.b1_PASS_3rows,V3.b1,PASS,0.000,58.850,1.620,60.060,
+V4.b1_FAIL_4x4,-,EXTENT,9.620,58.850,11.435,60.665,"4 x 4 Via4 at 0.285 / 0.285, p.38-39"
+V4.b1_FAIL_4x4,V4.b1,FAIL,9.720,58.950,11.335,60.565,
+V4.b1_FAIL_4x4_x0.285_y0.22,-,EXTENT,19.435,58.850,21.250,60.470,"4 x 4 Via4 at 0.285 / 0.22, p.38-39"
+V4.b1_FAIL_4x4_x0.285_y0.22,V4.b1,FAIL,19.535,58.950,21.150,60.370,
+V4.b1_PASS_4x4,-,EXTENT,29.250,58.850,31.080,60.680,"4 x 4 Via4 at 0.29 / 0.29, p.38-39"
+V4.b1_PASS_4x4,V4.b1,PASS,29.250,58.850,31.080,60.680,
+V4.b1_PASS_4x4_one_direction,-,EXTENT,39.080,58.850,40.910,60.470,"4 x 4 Via4 at 0.29 / 0.22, p.38-39"
+V4.b1_PASS_4x4_one_direction,V4.b1,PASS,39.080,58.850,40.910,60.470,
+V4.b1_PASS_3cols,-,EXTENT,48.910,58.850,50.120,60.470,"3 x 4 Via4 at 0.22 / 0.22, p.38-39"
+V4.b1_PASS_3cols,V4.b1,PASS,48.910,58.850,50.120,60.470,
+V4.b1_PASS_3rows,-,EXTENT,58.120,58.850,59.740,60.060,"4 x 3 Via4 at 0.22 / 0.22, p.38-39"
+V4.b1_PASS_3rows,V4.b1,PASS,58.120,58.850,59.740,60.060,
+M1Fil.a1_FAIL_width,-,EXTENT,67.740,58.850,68.735,61.850,"Metal1.filler 0.995 wide, p.37"
+M1Fil.a1_FAIL_width,M1Fil.a1,FAIL,67.740,58.850,68.735,61.850,
+M1Fil.a1_PASS_width,-,EXTENT,76.735,58.850,77.735,61.850,"Metal1.filler 1.0 wide, p.37"
+M1Fil.a1_PASS_width,M1Fil.a1,PASS,76.735,58.850,77.735,61.850,
+M1Fil.b_FAIL_space,-,EXTENT,85.735,58.850,88.150,61.850,"Metal1.filler to Metal1.filler 0.415, p.37"
+M1Fil.b_FAIL_space,M1Fil.b,FAIL,86.735,58.850,87.150,61.850,
+M1Fil.b_PASS_space,-,EXTENT,96.150,58.850,98.570,61.850,"Metal1.filler to Metal1.filler 0.42, p.37"
+M1Fil.b_PASS_space,M1Fil.b,PASS,96.150,58.850,98.570,61.850,
+M1Fil.d_FAIL_space,-,EXTENT,106.570,58.850,110.565,61.850,"Metal1.filler to TRANS 0.995, p.37"
+M1Fil.d_FAIL_space,M1Fil.d,FAIL,107.570,58.850,108.565,61.850,
+M1Fil.d_PASS_space,-,EXTENT,0.000,69.850,4.000,72.850,"Metal1.filler to TRANS 1.0, p.37"
+M1Fil.d_PASS_space,M1Fil.d,PASS,0.000,69.850,4.000,72.850,
+M2Fil.a1_FAIL_width,-,EXTENT,12.000,69.850,12.995,72.850,"Metal2.filler 0.995 wide, p.37"
+M2Fil.a1_FAIL_width,M2Fil.a1,FAIL,12.000,69.850,12.995,72.850,
+M2Fil.a1_PASS_width,-,EXTENT,20.995,69.850,21.995,72.850,"Metal2.filler 1.0 wide, p.37"
+M2Fil.a1_PASS_width,M2Fil.a1,PASS,20.995,69.850,21.995,72.850,
+M2Fil.b_FAIL_space,-,EXTENT,29.995,69.850,32.410,72.850,"Metal2.filler to Metal2.filler 0.415, p.37"
+M2Fil.b_FAIL_space,M2Fil.b,FAIL,30.995,69.850,31.410,72.850,
+M2Fil.b_PASS_space,-,EXTENT,40.410,69.850,42.830,72.850,"Metal2.filler to Metal2.filler 0.42, p.37"
+M2Fil.b_PASS_space,M2Fil.b,PASS,40.410,69.850,42.830,72.850,
+M2Fil.d_FAIL_space,-,EXTENT,50.830,69.850,54.825,72.850,"Metal2.filler to TRANS 0.995, p.37"
+M2Fil.d_FAIL_space,M2Fil.d,FAIL,51.830,69.850,52.825,72.850,
+M2Fil.d_PASS_space,-,EXTENT,62.825,69.850,66.825,72.850,"Metal2.filler to TRANS 1.0, p.37"
+M2Fil.d_PASS_space,M2Fil.d,PASS,62.825,69.850,66.825,72.850,
+M3Fil.a1_FAIL_width,-,EXTENT,74.825,69.850,75.820,72.850,"Metal3.filler 0.995 wide, p.37"
+M3Fil.a1_FAIL_width,M3Fil.a1,FAIL,74.825,69.850,75.820,72.850,
+M3Fil.a1_PASS_width,-,EXTENT,83.820,69.850,84.820,72.850,"Metal3.filler 1.0 wide, p.37"
+M3Fil.a1_PASS_width,M3Fil.a1,PASS,83.820,69.850,84.820,72.850,
+M3Fil.b_FAIL_space,-,EXTENT,92.820,69.850,95.235,72.850,"Metal3.filler to Metal3.filler 0.415, p.37"
+M3Fil.b_FAIL_space,M3Fil.b,FAIL,93.820,69.850,94.235,72.850,
+M3Fil.b_PASS_space,-,EXTENT,103.235,69.850,105.655,72.850,"Metal3.filler to Metal3.filler 0.42, p.37"
+M3Fil.b_PASS_space,M3Fil.b,PASS,103.235,69.850,105.655,72.850,
+M3Fil.d_FAIL_space,-,EXTENT,113.655,69.850,117.650,72.850,"Metal3.filler to TRANS 0.995, p.37"
+M3Fil.d_FAIL_space,M3Fil.d,FAIL,114.655,69.850,115.650,72.850,
+M3Fil.d_PASS_space,-,EXTENT,0.000,80.850,4.000,83.850,"Metal3.filler to TRANS 1.0, p.37"
+M3Fil.d_PASS_space,M3Fil.d,PASS,0.000,80.850,4.000,83.850,
+M4Fil.a1_FAIL_width,-,EXTENT,12.000,80.850,12.995,83.850,"Metal4.filler 0.995 wide, p.37"
+M4Fil.a1_FAIL_width,M4Fil.a1,FAIL,12.000,80.850,12.995,83.850,
+M4Fil.a1_PASS_width,-,EXTENT,20.995,80.850,21.995,83.850,"Metal4.filler 1.0 wide, p.37"
+M4Fil.a1_PASS_width,M4Fil.a1,PASS,20.995,80.850,21.995,83.850,
+M4Fil.b_FAIL_space,-,EXTENT,29.995,80.850,32.410,83.850,"Metal4.filler to Metal4.filler 0.415, p.37"
+M4Fil.b_FAIL_space,M4Fil.b,FAIL,30.995,80.850,31.410,83.850,
+M4Fil.b_PASS_space,-,EXTENT,40.410,80.850,42.830,83.850,"Metal4.filler to Metal4.filler 0.42, p.37"
+M4Fil.b_PASS_space,M4Fil.b,PASS,40.410,80.850,42.830,83.850,
+M4Fil.d_FAIL_space,-,EXTENT,50.830,80.850,54.825,83.850,"Metal4.filler to TRANS 0.995, p.37"
+M4Fil.d_FAIL_space,M4Fil.d,FAIL,51.830,80.850,52.825,83.850,
+M4Fil.d_PASS_space,-,EXTENT,62.825,80.850,66.825,83.850,"Metal4.filler to TRANS 1.0, p.37"
+M4Fil.d_PASS_space,M4Fil.d,PASS,62.825,80.850,66.825,83.850,
+M5Fil.a1_FAIL_width,-,EXTENT,74.825,80.850,75.820,83.850,"Metal5.filler 0.995 wide, p.37"
+M5Fil.a1_FAIL_width,M5Fil.a1,FAIL,74.825,80.850,75.820,83.850,
+M5Fil.a1_PASS_width,-,EXTENT,83.820,80.850,84.820,83.850,"Metal5.filler 1.0 wide, p.37"
+M5Fil.a1_PASS_width,M5Fil.a1,PASS,83.820,80.850,84.820,83.850,
+M5Fil.b_FAIL_space,-,EXTENT,92.820,80.850,95.235,83.850,"Metal5.filler to Metal5.filler 0.415, p.37"
+M5Fil.b_FAIL_space,M5Fil.b,FAIL,93.820,80.850,94.235,83.850,
+M5Fil.b_PASS_space,-,EXTENT,103.235,80.850,105.655,83.850,"Metal5.filler to Metal5.filler 0.42, p.37"
+M5Fil.b_PASS_space,M5Fil.b,PASS,103.235,80.850,105.655,83.850,
+M5Fil.d_FAIL_space,-,EXTENT,113.655,80.850,117.650,83.850,"Metal5.filler to TRANS 0.995, p.37"
+M5Fil.d_FAIL_space,M5Fil.d,FAIL,114.655,80.850,115.650,83.850,
+M5Fil.d_PASS_space,-,EXTENT,0.000,91.850,4.000,94.850,"Metal5.filler to TRANS 1.0, p.37"
+M5Fil.d_PASS_space,M5Fil.d,PASS,0.000,91.850,4.000,94.850,
+TM1Fil.a_FAIL_width,-,EXTENT,12.000,91.850,16.995,99.850,"TopMetal1.filler 4.995 wide, p.42"
+TM1Fil.a_FAIL_width,TM1Fil.a,FAIL,12.000,91.850,16.995,99.850,
+TM1Fil.a_PASS_width,-,EXTENT,24.995,91.850,29.995,99.850,"TopMetal1.filler 5.0 wide, p.42"
+TM1Fil.a_PASS_width,TM1Fil.a,PASS,24.995,91.850,29.995,99.850,
+TM1Fil.b_FAIL_space,-,EXTENT,37.995,91.850,50.990,99.850,"TopMetal1.filler to TopMetal1.filler 2.995, p.42"
+TM1Fil.b_FAIL_space,TM1Fil.b,FAIL,42.995,91.850,45.990,99.850,
+TM1Fil.b_PASS_space,-,EXTENT,58.990,91.850,71.990,99.850,"TopMetal1.filler to TopMetal1.filler 3.0, p.42"
+TM1Fil.b_PASS_space,TM1Fil.b,PASS,58.990,91.850,71.990,99.850,
+TM1Fil.d_FAIL_space,-,EXTENT,79.990,91.850,91.885,99.850,"TopMetal1.filler to TRANS 4.8950000000000005, p.42"
+TM1Fil.d_FAIL_space,TM1Fil.d,FAIL,84.990,91.850,89.885,99.850,
+TM1Fil.d_PASS_space,-,EXTENT,99.885,91.850,111.785,99.850,"TopMetal1.filler to TRANS 4.9, p.42"
+TM1Fil.d_PASS_space,TM1Fil.d,PASS,99.885,91.850,111.785,99.850,
+TM2Fil.a_FAIL_width,-,EXTENT,0.000,107.850,4.995,115.850,"TopMetal2.filler 4.995 wide, p.45"
+TM2Fil.a_FAIL_width,TM2Fil.a,FAIL,0.000,107.850,4.995,115.850,
+TM2Fil.a_PASS_width,-,EXTENT,12.995,107.850,17.995,115.850,"TopMetal2.filler 5.0 wide, p.45"
+TM2Fil.a_PASS_width,TM2Fil.a,PASS,12.995,107.850,17.995,115.850,
+TM2Fil.b_FAIL_space,-,EXTENT,25.995,107.850,38.990,115.850,"TopMetal2.filler to TopMetal2.filler 2.995, p.45"
+TM2Fil.b_FAIL_space,TM2Fil.b,FAIL,30.995,107.850,33.990,115.850,
+TM2Fil.b_PASS_space,-,EXTENT,46.990,107.850,59.990,115.850,"TopMetal2.filler to TopMetal2.filler 3.0, p.45"
+TM2Fil.b_PASS_space,TM2Fil.b,PASS,46.990,107.850,59.990,115.850,
+TM2Fil.d_FAIL_space,-,EXTENT,67.990,107.850,79.885,115.850,"TopMetal2.filler to TRANS 4.8950000000000005, p.45"
+TM2Fil.d_FAIL_space,TM2Fil.d,FAIL,72.990,107.850,77.885,115.850,
+TM2Fil.d_PASS_space,-,EXTENT,87.885,107.850,99.785,115.850,"TopMetal2.filler to TRANS 4.9, p.45"
+TM2Fil.d_PASS_space,TM2Fil.d,PASS,87.885,107.850,99.785,115.850,
